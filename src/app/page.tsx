@@ -7,11 +7,13 @@ import { Quote } from "@/components/Quote";
 import { accepted, customers, papers, questions, steps } from "@/content/recycling";
 import { dial, site } from "@/content/site";
 import { testimonials } from "@/content/testimonials";
-import computers from "@/images/computers.jpg";
-import crate from "@/images/crate.jpg";
-import ram from "@/images/ram.jpg";
-import row from "@/images/row.jpg";
-import tablets from "@/images/tablets.jpg";
+import box from "@/images/box.jpg";
+import ipads from "@/images/ipads.jpg";
+import label from "@/images/label.jpg";
+import older from "@/images/older.jpg";
+import rows from "@/images/rows.jpg";
+import stacks from "@/images/stacks.jpg";
+import upright from "@/images/upright.jpg";
 import wall from "@/images/wall.jpg";
 import styles from "./page.module.css";
 
@@ -38,12 +40,12 @@ export default function HomePage() {
             {site.place}
           </p>
           <h1>
-            We recycle <br />
-            old electronics.
+            Recycle old tech. <br />
+            Get money back.
           </h1>
           <p className={styles.lead}>
-            Clearing out an office, or just a drawer? Tell us what you have. What still works gets
-            used again, and the rest is taken apart for its materials.
+            New equipment leaves a closet full of the old. We collect it, destroy the data, list
+            every item by serial number, and pay you for what still has value.
           </p>
           <div className={styles.actions}>
             <Link className="button light" href="/contact?i=pickup">
@@ -61,31 +63,29 @@ export default function HomePage() {
             <div>
               <Image
                 className={styles.box}
-                src={crate}
-                alt={`A carton printed with the name ${site.name}, packed with old laptops and tablets`}
-                sizes="(max-width: 64rem) 60vw, 34vw"
+                src={box}
+                alt="A white cardboard box packed with used laptops"
+                sizes="(max-width: 64rem) 46vw, 24vw"
                 loading="eager"
                 fetchPriority="high"
               />
               <Image
-                src={computers}
+                src={label}
                 alt=""
-                style={{ objectPosition: "50% 72%" }}
-                sizes="(max-width: 64rem) 46vw, 24vw"
+                style={{ objectPosition: "56% 50%" }}
+                sizes="(max-width: 64rem) 77vw, 40vw"
               />
             </div>
             <div>
               <Image
-                src={tablets}
+                src={ipads}
                 alt=""
-                style={{ objectPosition: "50% 66%" }}
                 sizes="(max-width: 64rem) 46vw, 24vw"
                 loading="eager"
               />
               <Image
-                src={ram}
+                src={older}
                 alt=""
-                style={{ objectPosition: "50% 34%" }}
                 sizes="(max-width: 64rem) 46vw, 24vw"
               />
             </div>
@@ -93,15 +93,15 @@ export default function HomePage() {
           <ul className={styles.chips}>
             <li>
               <Icon name="truck" />
-              Pickup
+              Free pickup
             </li>
             <li>
               <Icon name="lock" />
               Drives wiped
             </li>
             <li>
-              <Icon name="reuse" />
-              Reused first
+              <Icon name="money" />
+              You get paid
             </li>
           </ul>
         </div>
@@ -136,7 +136,7 @@ export default function HomePage() {
             <h2 id="how" className="heading">
               How it works
             </h2>
-            <p className="muted">Four steps, and the first one takes a minute.</p>
+            <p className="muted">You send one message. The lifting and the paperwork are ours.</p>
           </div>
           <ol className={styles.steps}>
             {steps.map(({ title, text, icon }, index) => (
@@ -157,10 +157,10 @@ export default function HomePage() {
         <section className="wrap" aria-labelledby="who">
           <div className={styles.head}>
             <h2 id="who" className="heading">
-              Big clear-outs and small ones
+              From one office to a whole district
             </h2>
             <p className="muted">
-              Whoever you are, it starts the same way: you tell us what you have.
+              Ten laptops or ten pallets, it starts with the same message.
             </p>
           </div>
           <ul className={styles.customers}>
@@ -178,47 +178,49 @@ export default function HomePage() {
           </ul>
         </section>
 
-        <section className="wrap" aria-labelledby="reuse">
+        <section className="wrap" aria-labelledby="worth">
           <div className={styles.head}>
-            <h2 id="reuse" className="heading">
-              Reuse first, recycle the rest
+            <h2 id="worth" className="heading">
+              What pays, and what recycles free
             </h2>
             <p className="muted">
-              A working laptop does more good on someone’s desk than in a shredder.
+              Newer business equipment usually has resale value. The older things can go with it, at
+              no charge.
             </p>
           </div>
           <div className={styles.fates}>
             <article>
               <Image
-                src={tablets}
-                alt="Tablets fanned out on a table, the top one switched on and showing its home screen"
-                style={{ objectPosition: "50% 64%" }}
+                src={stacks}
+                alt="Two neat stacks of black business laptops on a shelf"
+                style={{ objectPosition: "50% 45%" }}
                 sizes="(max-width: 64rem) 94vw, 46vw"
               />
               <span className="disc">
-                <Icon name="reuse" />
+                <Icon name="money" />
               </span>
-              <h3>If it works, it gets used again</h3>
+              <h3>Usually worth money</h3>
               <p>
-                Newer laptops, tablets, phones, memory and drives often have years left in them. We
-                test them, wipe them and pass them on. If yours are worth something, we tell you
-                first.
+                Business laptops up to about five years old do best: MacBook, ThinkPad, Latitude,
+                EliteBook. Newer desktops, servers, iPads, phones and network gear can pay too. The
+                newer it is and the better it looks, the more you get.
               </p>
             </article>
             <article className={styles.dark}>
               <Image
-                src={ram}
-                alt="Sticks of RAM lying side by side, memory chips and gold contacts in close-up"
-                style={{ objectPosition: "50% 34%" }}
+                src={upright}
+                alt="A row of older silver laptops standing on their sides, scuffed along the edges"
+                style={{ objectPosition: "50% 36%" }}
                 sizes="(max-width: 64rem) 94vw, 46vw"
               />
               <span className="disc">
                 <Icon name="recycle" />
               </span>
-              <h3>If it doesn’t, it gets taken apart</h3>
+              <h3>Recycled free</h3>
               <p>
-                Cracked screens, dead boards and tangled cables still hold copper, aluminum, gold
-                and glass. They are sorted and broken down, so those materials can be used again.
+                Older, damaged or home-use equipment rarely sells again. We take it on the same trip
+                anyway. It is sorted and taken apart, so its metal, glass and plastic can be used
+                again.
               </p>
             </article>
           </div>
@@ -228,11 +230,11 @@ export default function HomePage() {
           <div className={styles.papers}>
             <div className={styles.head}>
               <h2 id="papers" className="heading">
-                Paperwork, if you need it
+                Paperwork for your records
               </h2>
               <p>
-                Some organizations have to show where every machine went. Tell us when you book, and
-                we will have it ready.
+                Auditors want to know where every machine went. It is free for businesses: ask when
+                you book, and we will have it ready.
               </p>
             </div>
             <ul>
@@ -249,15 +251,17 @@ export default function HomePage() {
 
         <section className={`wrap ${styles.years}`}>
           <Image
-            src={row}
-            alt={`An old desktop computer with ${site.name} recycling on its screen, then a laptop, an iPad, a phone, a stick of RAM and an SSD on a wooden table`}
-            sizes="(max-width: 64rem) 100vw, 56vw"
+            src={rows}
+            alt="Long warehouse shelves filled with stacks of silver laptops"
+            style={{ objectPosition: "50% 42%" }}
+            sizes="(max-width: 64rem) 94vw, 56vw"
           />
           <div>
             <h2 className="heading">More than two decades in electronics</h2>
             <p className="prose muted">
-              {site.name} knows these machines from the inside: which parts still have years in
-              them, which hold your data, and which need careful handling.
+              {site.name} knows this equipment from the inside: what still has value, what holds
+              your data, and what needs careful handling. The trade calls it IT asset disposition,
+              or ITAD.
             </p>
             <Link className="button quiet" href="/about">
               About us
@@ -310,7 +314,8 @@ export default function HomePage() {
           <div className={styles.close}>
             <h2 className="title">Clearing out? Start with a list.</h2>
             <p className="lead muted">
-              Write down roughly what you have, and we will tell you what happens next.
+              Write down roughly what you have. We will tell you what it could be worth, and when we
+              can collect it.
             </p>
             <div className={styles.actions}>
               <Link className="button" href="/contact?i=pickup">

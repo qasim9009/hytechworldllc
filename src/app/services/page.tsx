@@ -8,7 +8,7 @@ import styles from "./services.module.css";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Pickup, data wiping, reuse and recycling for old computers, phones, servers and other electronics, with the full list of what we take.",
+    "Pickup, data destruction, buyback and recycling for old laptops, servers, iPads and network gear, with the full list of what we take.",
   alternates: { canonical: "/services" },
 };
 
@@ -18,8 +18,8 @@ export default function ServicesPage() {
       <div className={styles.intro}>
         <h1 className="title">What we do with old electronics</h1>
         <p className="lead muted">
-          We collect it, wipe it, and find out what still works. Only what is past saving gets taken
-          apart.
+          We collect it, destroy the data, and pay you for what still has value. The rest is
+          recycled, free of charge.
         </p>
       </div>
 

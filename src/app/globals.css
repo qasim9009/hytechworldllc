@@ -2,15 +2,15 @@
 
 :root {
   --white: #fff;
-  --soft: #f6f6f5; /* round buttons, panels, form fields */
-  --line: #e9e8e6;
-  --ink: #121110;
-  --muted: #69645f;
-  --icon: #554c45; /* the warm grey-brown of the line icons */
-  --black: #000; /* only ever "you are here" or "do this" */
+  --soft: #f1f6f2; /* round buttons, panels, form fields */
+  --line: #dde8e0;
+  --ink: #13231a;
+  --muted: #55665b;
+  --icon: #2a7d50;
+  --green: #2a7d50; /* only ever "you are here" or "do this" */
   --alert: #a12d1c;
-  --shade: #6f6861; /* behind photographs while they load */
-  --dark: #4b4540; /* the warm brown of the dark panels */
+  --shade: #5f8a72; /* behind photographs while they load */
+  --dark: #1d4a33; /* the deep green of the dark panels */
 
   --sans: var(--font-aileron), "Helvetica Neue", Helvetica, Arial, sans-serif;
 
@@ -127,7 +127,7 @@ h3 {
   text-wrap: balance;
 }
 
-/* A white ring inside a black one, so it shows on photographs and on white. */
+/* A white ring inside a dark one, so it shows on photographs and on white. */
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
@@ -135,7 +135,7 @@ h3 {
 }
 
 ::selection {
-  background: var(--ink);
+  background: var(--green);
   color: var(--white);
 }
 
@@ -216,7 +216,7 @@ h3 {
   padding: 0.5rem 1.5rem;
   border: 0;
   border-radius: 999px;
-  background: var(--black);
+  background: var(--green);
   color: var(--white);
   font-size: 1rem;
   line-height: 1.2;
@@ -246,12 +246,12 @@ h3 {
 
 @media (hover: hover) {
   .button:hover {
-    background: #3a342f;
+    background: #1f6440;
   }
 
   .button.quiet:hover,
   .button.light:hover {
-    background: var(--black);
+    background: var(--green);
     color: var(--white);
   }
 }

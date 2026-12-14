@@ -6,7 +6,7 @@
   border: 1px solid var(--line);
   border-radius: 999px;
   background: var(--white);
-  box-shadow: 0 0.75rem 2rem rgb(40 32 26 / 0.1);
+  box-shadow: 0 0.75rem 2rem rgb(10 38 24 / 0.12);
 }
 
 .list li {
@@ -36,7 +36,7 @@
 }
 
 .link[aria-current="page"] {
-  background: var(--black);
+  background: var(--green);
   color: var(--white);
 }
 
@@ -57,7 +57,7 @@
     bottom: anchor(--here bottom);
     left: anchor(--here left);
     border-radius: 999px;
-    background: var(--black);
+    background: var(--green);
     transition:
       left 0.45s var(--ease),
       right 0.45s var(--ease);

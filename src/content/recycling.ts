@@ -1,99 +1,100 @@
 import type { StaticImageData } from "next/image";
 import type { IconName } from "@/components/Icon";
-import computers from "@/images/computers.jpg";
-import crate from "@/images/crate.jpg";
-import ram from "@/images/ram.jpg";
-import ssd from "@/images/ssd.jpg";
+import box from "@/images/box.jpg";
+import floor from "@/images/floor.jpg";
+import label from "@/images/label.jpg";
+import older from "@/images/older.jpg";
+import stacks from "@/images/stacks.jpg";
 
 /**
  * Everything the website and the flyer say about the recycling itself.
  *
- * CHECK WITH THE COMPANY: this was written from how recycling companies usually
- * work. Every line has to be something this company really does, above all
- * pickup, data wiping, the paperwork, and what is and isn't taken.
+ * CHECK WITH THE COMPANY: the services follow what IT recyclers usually offer.
+ * Every line has to be something this company really does, above all the free
+ * pickup, paying for equipment, data destruction and the certificates.
  */
 
 export type AcceptedId =
-  | "computers"
-  | "phones"
-  | "screens"
+  | "laptops"
+  | "desktops"
+  | "ipads"
   | "servers"
+  | "network"
+  | "screens"
   | "drives"
-  | "printers"
-  | "cables"
-  | "audio";
+  | "printers";
 
 /** What can be handed over: homepage, services page, contact form and flyer. */
 export const accepted: {
   id: AcceptedId;
   name: string;
-  /** One word, for the round icons and the form. */
+  /** One word, for the round icons on the homepage. */
   short: string;
   examples: string;
   icon: IconName;
 }[] = [
   {
-    id: "computers",
-    name: "Computers",
-    short: "Computers",
-    examples: "Laptops, desktops, all-in-ones",
+    id: "laptops",
+    name: "Laptops",
+    short: "Laptops",
+    examples: "PCs, MacBooks, Chromebooks",
     icon: "laptop",
   },
   {
-    id: "phones",
-    name: "Phones and tablets",
-    short: "Phones",
-    examples: "Smartphones, iPads, e-readers",
-    icon: "phone",
+    id: "desktops",
+    name: "Desktops",
+    short: "Desktops",
+    examples: "Towers, mini PCs, all-in-ones",
+    icon: "tower",
+  },
+  {
+    id: "ipads",
+    name: "iPads and phones",
+    short: "iPads",
+    examples: "iPads, other tablets, smartphones",
+    icon: "tablet",
+  },
+  {
+    id: "servers",
+    name: "Servers",
+    short: "Servers",
+    examples: "Rack servers, storage, UPS units",
+    icon: "server",
+  },
+  {
+    id: "network",
+    name: "Network gear",
+    short: "Network",
+    examples: "Switches, routers, access points",
+    icon: "network",
   },
   {
     id: "screens",
-    name: "Flat screens",
+    name: "Screens",
     short: "Screens",
     examples: "Monitors and flat TVs",
     icon: "monitor",
   },
   {
-    id: "servers",
-    name: "Servers and networking",
-    short: "Servers",
-    examples: "Servers, switches, routers",
-    icon: "server",
-  },
-  {
     id: "drives",
     name: "Drives and memory",
     short: "Drives",
-    examples: "SSDs, hard drives, RAM",
+    examples: "Hard drives, SSDs, RAM",
     icon: "ssd",
   },
   {
     id: "printers",
-    name: "Printers",
+    name: "Printers and cables",
     short: "Printers",
-    examples: "Printers, scanners, copiers",
+    examples: "Printers, scanners, cords, consoles",
     icon: "printer",
-  },
-  {
-    id: "cables",
-    name: "Cables and chargers",
-    short: "Cables",
-    examples: "Cords, adapters, docks",
-    icon: "plug",
-  },
-  {
-    id: "audio",
-    name: "Audio, cameras and games",
-    short: "Audio",
-    examples: "Speakers, cameras, consoles",
-    icon: "speaker",
   },
 ];
 
 /** What needs a specialist instead: services page and flyer. */
 export const refused: { name: string; icon: IconName }[] = [
-  { name: "Tube TVs and tube monitors", icon: "tube" },
-  { name: "Fridges and other large appliances", icon: "fridge" },
+  { name: "Tube, plasma and projection TVs", icon: "tube" },
+  { name: "Fridges, washers, air conditioners", icon: "fridge" },
   { name: "Light bulbs, paint and chemicals", icon: "bulb" },
   { name: "Swollen or leaking batteries", icon: "battery" },
 ];
@@ -101,107 +102,112 @@ export const refused: { name: string; icon: IconName }[] = [
 export const steps: { title: string; text: string; icon: IconName }[] = [
   {
     title: "Tell us what you have",
-    text: "A rough list is enough: what it is, and how many.",
+    text: "Laptops, servers, phones, network gear. A rough list is enough for a rough idea of what it is worth.",
     icon: "list",
   },
   {
-    title: "Hand it over",
-    text: "We collect it or you bring it to us, on a day we have agreed.",
+    title: "We collect it",
+    text: "We come to you, load it and take it away. For larger business loads, pickup is free.",
     icon: "truck",
   },
   {
-    title: "We wipe the drives",
-    text: "Anything that stores data is erased, or destroyed if it can’t be.",
+    title: "We list it and wipe it",
+    text: "Every item goes on a list with its serial number. Drives are wiped, or destroyed if they can’t be.",
     icon: "lock",
   },
   {
-    title: "It gets a next life",
-    text: "What works is used again. The rest is taken apart for its materials.",
-    icon: "recycle",
+    title: "You get paid",
+    text: "What still has resale value is sold on, and you are paid for it. The rest is recycled free.",
+    icon: "money",
   },
 ];
 
 export const customers: { name: string; text: string; icon: IconName }[] = [
   {
-    name: "Offices",
-    text: "Old laptops, docks and screens after an upgrade or a move.",
+    name: "Businesses",
+    text: "New laptops for the team? We take the old ones, wipe them, and pay you for those that still have value.",
     icon: "office",
   },
   {
-    name: "Schools",
-    text: "Retired Chromebooks, tablets and the computers from the lab.",
+    name: "Schools and universities",
+    text: "Chromebooks, laptops and lab computers, listed by serial number, with money back for the next budget.",
     icon: "school",
   },
   {
-    name: "Clinics and law firms",
-    text: "Machines that held private records, wiped before anything else happens.",
+    name: "Law and finance",
+    text: "Client files have to stay private. Every drive is wiped or destroyed, and a certificate says so.",
     icon: "shield",
   },
   {
+    name: "Clinics and hospitals",
+    text: "For machines that held patient records, we write down who had each one and what became of its drive.",
+    icon: "clinic",
+  },
+  {
     name: "Government and nonprofits",
-    text: "Equipment that has to be signed off before it can leave the building.",
+    text: "Old equipment signed off properly, and money back where there is still value in it.",
     icon: "columns",
   },
   {
-    name: "Server rooms",
-    text: "Servers, switches and everything behind them when a room closes.",
+    name: "Warehouses and data centers",
+    text: "Servers, switches and whole racks, from one room or from several sites at once.",
     icon: "server",
-  },
-  {
-    name: "Homes",
-    text: "The drawer of old phones, and the tower in the basement.",
-    icon: "home",
   },
 ];
 
 export const papers: { name: string; text: string; icon: IconName }[] = [
   {
-    name: "A list of what we took",
-    text: "Each item by make, model and serial number.",
+    name: "A list of every item",
+    text: "Make, model and serial number.",
     icon: "list",
   },
   {
-    name: "A data record",
-    text: "Which drives were wiped, which were destroyed, and when.",
-    icon: "lock",
+    name: "Certificates",
+    text: "For the data destroyed and the equipment recycled.",
+    icon: "certificate",
   },
   {
-    name: "A recycling certificate",
-    text: "One signed page to keep with your files.",
-    icon: "certificate",
+    name: "What it sold for",
+    text: "Which items had value, and what you were paid.",
+    icon: "money",
+  },
+  {
+    name: "Who had it, and when",
+    text: "Each step from your door to the end.",
+    icon: "truck",
   },
 ];
 
 export const questions: { ask: string; answer: string }[] = [
   {
-    ask: "Does it cost anything?",
+    ask: "Is it really free?",
     answer:
-      "That depends on what you have and how much of it. We tell you before anything moves, so nothing on the day comes as a surprise.",
+      "For larger business loads, yes: the pickup, the data destruction and the recycling. And if some of your equipment still has resale value, we pay you.",
   },
   {
-    ask: "What happens to my data?",
+    ask: "How much will I get for it?",
     answer:
-      "Drives are erased, and destroyed if they can’t be. Before you hand anything over, back up what you want to keep and sign out of your accounts. Nobody can reuse an iPhone or iPad while Activation Lock is on.",
+      "That depends on the make, the age and the condition. Recent business laptops and network gear do best. Send us a list, and we will give you an estimate before anything moves.",
   },
   {
-    ask: "Does it have to work?",
+    ask: "How is the data destroyed?",
     answer:
-      "No. Old, broken and incomplete are all fine. There are a few things we can’t take, and they are listed on the services page.",
+      "A drive that can be used again is overwritten from end to end. One that can’t is physically destroyed. Either way, you can have a certificate that lists it.",
   },
   {
-    ask: "How much do I need to have?",
+    ask: "Is there a minimum?",
     answer:
-      "One phone or a whole office. With a small amount it is usually easiest to bring it to us. With a lot, ask for a pickup.",
+      "Pickups are for larger loads, such as the laptops of a whole office. If you have less, bring it to us, even if it is one phone. Call first, so that someone is there to meet you.",
   },
   {
-    ask: "Will you come to me?",
+    ask: "Where do you collect?",
     answer:
-      "Tell us where you are and what you have, and we will tell you if we can collect it, and when.",
+      "We are in Springfield, Virginia, with Northern Virginia and Washington, D.C. close by. If you are further away, tell us where, and we will say if we can come.",
   },
   {
-    ask: "Is any of it worth money?",
+    ask: "What should I do before I hand it over?",
     answer:
-      "Sometimes. Newer equipment that still works can be. If yours is, we tell you before we take it.",
+      "Back up what you want to keep, and sign out of your accounts. On iPhones and iPads, turn off Activation Lock as well, or nobody will be able to use them again.",
   },
 ];
 
@@ -224,7 +230,7 @@ export const services: Service[] = [
     id: "pickup",
     name: "Pickup",
     icon: "truck",
-    text: "Too much to carry, or nobody to carry it? We can collect from offices, schools and homes.",
+    text: "We come to your office, school or server room, pack what needs packing and load it ourselves. For larger business loads it is free.",
     listTitle: "What helps us plan it",
     list: [
       "What there is, and roughly how many",
@@ -232,51 +238,66 @@ export const services: Service[] = [
       "Stairs, an elevator or a loading dock",
       "Any days that don’t suit you",
     ],
-    photo: crate,
-    photoAlt:
-      "A carton printed with the name HyTechWorldLLC, packed with old laptops and tablets, with memory and drives on the floor beside it",
-    focus: "18% 50%",
+    photo: box,
+    photoAlt: "A white cardboard box packed with laptops, standing in the back of a car",
+    focus: "50% 24%",
     link: { label: "Book a pickup", href: "/contact?i=pickup" },
   },
   {
     id: "data",
-    name: "Data wiping",
+    name: "Data destruction",
     icon: "lock",
-    text: "Every computer, phone and drive that holds data is erased. If a drive can’t be erased, it is destroyed.",
-    listTitle: "Before you hand it over",
+    text: "Every drive is wiped, so nothing on it can be read again. If a drive can’t be wiped, it is physically destroyed.",
+    listTitle: "How we keep track",
     list: [
-      "Back up anything you want to keep",
-      "Sign out of iCloud, Google and Microsoft",
-      "Turn off Activation Lock on Apple devices",
-      "Tell us if you need a written record",
+      "Each drive logged by serial number",
+      "Wiped from end to end, or destroyed",
+      "A certificate that lists every drive",
+      "A record of who had it, and when",
     ],
-    photo: ssd,
-    photoAlt: "A slim M.2 solid state drive resting on a larger 2.5-inch one",
-    focus: "50% 47%",
+    photo: floor,
+    photoAlt: "Dozens of used laptops in low stacks, spread across a dark floor",
+    focus: "50% 62%",
     link: { label: "Ask about data", href: "/contact?i=question" },
   },
   {
-    id: "reuse",
-    name: "Reuse",
-    icon: "reuse",
-    text: "The best thing that can happen to a working laptop is a few more years of work. We test it, wipe it and pass it on.",
-    listTitle: "Often good for another round",
+    id: "list",
+    name: "Equipment list",
+    icon: "list",
+    text: "We write down each item as it comes in, so you know exactly what left the building and what became of it.",
+    listTitle: "What the list shows",
     list: [
-      "Laptops and desktops from recent years",
-      "iPads and smartphones that switch on",
-      "RAM and SSDs",
-      "Servers and network gear",
+      "Make, model and serial number",
+      "The condition it arrived in",
+      "Whether it was sold or recycled",
+      "What you were paid for it",
     ],
-    photo: computers,
-    photoAlt:
-      "An open laptop seen close from the side, its screen lit and its keyboard half in shadow",
-    focus: "50% 70%",
+    photo: label,
+    photoAlt: "A stack of laptops on a warehouse shelf, above its own barcode label",
+    focus: "62% 100%",
+  },
+  {
+    id: "buyback",
+    name: "Buyback",
+    icon: "money",
+    text: "If your old equipment still has a market, we pay you for it. That can cover part of what the new equipment costs.",
+    listTitle: "What usually sells",
+    list: [
+      "Business laptops up to five years old",
+      "iPads and recent smartphones",
+      "Servers, RAM and SSDs",
+      "Cisco, Meraki and Aruba network gear",
+    ],
+    photo: stacks,
+    photoAlt: "Two neat stacks of black business laptops on a shelf",
+    focus: "42% 50%",
+    link: { label: "Get an estimate", href: "/contact?i=estimate" },
   },
   {
     id: "recycling",
     name: "Recycling",
     icon: "recycle",
-    text: "What can’t be used again is sorted and taken apart, so the materials inside can be.",
+    text: "What nobody can use again is taken apart and sorted, so the materials inside can go into something new.",
     listTitle: "What is in the pile",
     list: [
       "Copper, from cables and coils",
@@ -284,8 +305,8 @@ export const services: Service[] = [
       "Gold and silver, from circuit boards",
       "Glass and plastic, from screens and shells",
     ],
-    photo: ram,
-    photoAlt: "Sticks of RAM lying side by side, memory chips and gold contacts in close-up",
-    focus: "50% 34%",
+    photo: older,
+    photoAlt: "A tall pile of older iPads, their wide charging ports facing out",
+    focus: "70% 42%",
   },
 ];

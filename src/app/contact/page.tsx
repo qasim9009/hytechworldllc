@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { Suspense } from "react";
 import { ContactRows } from "@/components/ContactRows";
-import crate from "@/images/crate.jpg";
+import carton from "@/images/carton.jpg";
 import { ContactForm, ContactFormFromUrl } from "./ContactForm";
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Book a pickup for your old electronics, arrange a drop-off, or ask HyTechWorldLLC a question.",
+    "Book a pickup for your old IT equipment, ask what it is worth, or arrange a drop-off with HyTechWorldLLC.",
   alternates: { canonical: "/contact" },
 };
 
@@ -19,12 +19,12 @@ export default function ContactPage() {
       <div className={styles.intro}>
         <h1 className="title">Contact us</h1>
         <p className="lead muted">
-          Tell us what you want to get rid of, and we will come back to you with a plan.
+          Tell us what you have. We will come back with a rough value and a day for the pickup.
         </p>
         <ContactRows />
         <Image
           className={styles.photo}
-          src={crate}
+          src={carton}
           alt=""
           sizes="(max-width: 64rem) 1px, 46vw"
           loading="eager"

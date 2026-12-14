@@ -7,7 +7,7 @@ import { site } from "@/content/site";
  * the server (which never trusts the browser).
  */
 
-export type Intent = "pickup" | "dropoff" | "question";
+export type Intent = "pickup" | "estimate" | "dropoff" | "question";
 export type ItemId = AcceptedId | "other";
 
 export type Message = {
@@ -24,12 +24,16 @@ export type Errors = Partial<Record<Field, string>>;
 
 export const intents: { id: Intent; label: string }[] = [
   { id: "pickup", label: "Book a pickup" },
+  { id: "estimate", label: "Get an estimate" },
   { id: "dropoff", label: "Drop it off" },
   { id: "question", label: "Ask a question" },
 ];
 
+/** Everything but a plain question starts with a list of equipment. */
+export const needsList = (intent: Intent | "") => intent !== "" && intent !== "question";
+
 export const items: { id: ItemId; label: string; icon: IconName }[] = [
-  ...accepted.map(({ id, short, icon }) => ({ id, label: short, icon })),
+  ...accepted.map(({ id, name, icon }) => ({ id, label: name, icon })),
   { id: "other", label: "Something else", icon: "more" },
 ];
 
@@ -59,10 +63,9 @@ export function checkMessage(message: Message): Errors {
 
   if (!message.intent) errors.intent = "Choose one, so we know where to start.";
   if (!message.details) {
-    errors.details =
-      message.intent === "pickup" || message.intent === "dropoff"
-        ? "Tell us what you have. A rough list is fine."
-        : "Write your message here.";
+    errors.details = needsList(message.intent)
+      ? "Tell us what you have. A rough list is fine."
+      : "Write your message here.";
   }
   if (!message.name) errors.name = "Enter your name.";
   if (!message.email) errors.email = "Enter your email, so we can reply.";
@@ -77,8 +80,8 @@ export function subjectOf(message: Message): string {
     .map((id) => items.find((item) => item.id === id)?.label)
     .filter(Boolean)
     .join(", ");
-  const kind =
-    message.intent === "pickup" ? "Pickup" : message.intent === "dropoff" ? "Drop-off" : "Question";
+  const kinds = { pickup: "Pickup", estimate: "Estimate", dropoff: "Drop-off", question: "Question" };
+  const kind = kinds[message.intent || "question"];
 
   return `${kind}${what ? `: ${what}` : ""}${message.name ? ` (${message.name})` : ""}`;
 }

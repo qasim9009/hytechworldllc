@@ -11,7 +11,7 @@ export const site = {
   /** The small line under the name at the top of every page. */
   tagline: "Electronics recycling",
   description:
-    "HyTechWorldLLC recycles computers, phones, servers and other old electronics in Springfield, Virginia. Pickup, data wiping and reuse, from a company with more than two decades in electronics.",
+    "HyTechWorldLLC collects old laptops, iPads, servers and other IT equipment in Springfield, Virginia. We destroy the data, pay for what still has value and recycle the rest.",
 
   /** The live address. Shared links and the flyer's QR code point here. */
   url: "https://www.hytechworldllc.com",

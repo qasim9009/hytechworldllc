@@ -47,11 +47,22 @@
   background: var(--white);
 }
 
+/* Green on the green wall would disappear. */
+:global(body:has([data-photo-top])) .book {
+  background: var(--white);
+  color: var(--ink);
+}
+
 @media (hover: hover) {
+  :global(body:has([data-photo-top])) .book:hover {
+    background: var(--green);
+    color: var(--white);
+  }
+
   :global(body) .brand:hover .disc,
   :global(body) .call:hover {
-    border-color: var(--black);
-    background: var(--black);
+    border-color: var(--green);
+    background: var(--green);
     color: var(--white);
   }
 }

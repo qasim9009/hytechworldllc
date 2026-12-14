@@ -27,8 +27,8 @@
 
 @media (hover: hover) {
   a.row:hover :global(.disc) {
-    border-color: var(--black);
-    background: var(--black);
+    border-color: var(--green);
+    background: var(--green);
     color: var(--white);
   }
 }

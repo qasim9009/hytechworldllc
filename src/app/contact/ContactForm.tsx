@@ -9,6 +9,7 @@ import {
   intents,
   items,
   mailtoFor,
+  needsList,
   readMessage,
   type Errors,
   type Field,
@@ -23,7 +24,7 @@ type Progress =
   | { step: "failed"; mailto: string }
   | { step: "sent"; replyTo: string };
 
-/** Links elsewhere on the site arrive as /contact?i=pickup&item=phones. */
+/** Links elsewhere on the site arrive as /contact?i=pickup&item=laptops. */
 export function ContactFormFromUrl() {
   const params = useSearchParams();
   const { intent, items: chosen } = readMessage({
@@ -113,7 +114,7 @@ export function ContactForm({
         aria-describedby={errors.intent ? "intent-error" : undefined}
       >
         <legend className={styles.label}>I want to</legend>
-        <div className={`${styles.choices} ${styles.oneLine}`}>
+        <div className={`${styles.choices} ${styles.reasons}`}>
           {intents.map(({ id, label }) => (
             <label key={id} className={styles.chip}>
               <input
@@ -127,7 +128,7 @@ export function ContactForm({
                   clearError("details");
                 }}
               />
-                            {label}
+              {label}
             </label>
           ))}
         </div>
@@ -147,8 +148,8 @@ export function ContactForm({
                   checked={chosen.includes(id)}
                   onChange={() => toggle(id)}
                 />
-                                <Icon name={icon} />
-                                {label}
+                <Icon name={icon} />
+                {label}
               </label>
             ))}
           </div>
@@ -157,13 +158,19 @@ export function ContactForm({
 
       <div className={styles.field}>
         <label className={styles.label} htmlFor="details">
-          {intent === "pickup" || intent === "dropoff" ? "What do you have?" : "Your message"}
+          {needsList(intent) ? "What do you have?" : "Your message"}
         </label>
         <div id="details-hint" className={styles.hint}>
           {intent === "pickup" && (
             <p>
               A rough list is fine: what it is, and how many. Add your ZIP code, and tell us about
               any stairs.
+            </p>
+          )}
+          {intent === "estimate" && (
+            <p>
+              Make, model and how many, as far as you know. Say if anything is cracked or won’t
+              switch on.
             </p>
           )}
           {intent === "dropoff" && <p>A rough list is fine: what it is, and how many.</p>}

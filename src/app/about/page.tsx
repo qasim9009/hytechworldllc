@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { site } from "@/content/site";
-import row from "@/images/row.jpg";
+import shelves from "@/images/shelves.jpg";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "HyTechWorldLLC recycles old electronics in Springfield, Virginia, with more than two decades of working with them.",
+    "HyTechWorldLLC recycles IT equipment in Springfield, Virginia, and pays for what still has value. More than two decades in electronics.",
   alternates: { canonical: "/about" },
 };
 
@@ -28,16 +28,16 @@ export default function AboutPage() {
       <div className={styles.intro}>
         <h1 className="title">About us</h1>
         <p className="lead">
-          {site.name} recycles electronics. We have worked with them for more than two decades, so
-          we know what is inside them and what still has years left.
+          {site.name} recycles IT equipment for businesses, schools and homes. We have worked with
+          it for more than two decades, so we know what is inside and what still has value.
         </p>
       </div>
 
       <Image
         className={styles.photo}
-        src={row}
-        alt={`An old desktop computer with ${site.name} recycling on its screen, then a laptop, an iPad, a phone, a stick of RAM and an SSD, lined up from largest to smallest on a wooden table`}
-        sizes="(max-width: 48rem) 130vw, 100vw"
+        src={shelves}
+        alt="Warehouse shelves with neat stacks of silver laptops, each above its own barcode label"
+        sizes="100vw"
         loading="eager"
         fetchPriority="high"
       />
@@ -51,9 +51,10 @@ export default function AboutPage() {
               leaves a pile behind.
             </p>
             <p>
-              Most of that pile isn’t trash. Some of it still works and only needs a new owner. The
-              rest is full of metal and glass that can be used again. Our job is to know which is
-              which.
+              The trade calls our work IT asset disposition, or ITAD. In plain words: your old
+              equipment leaves the building, its data is destroyed, and you are paid for whatever
+              still has value. The rest is taken apart, so its metal, glass and plastic can be used
+              again.
             </p>
           </div>
           <div className={styles.actions}>

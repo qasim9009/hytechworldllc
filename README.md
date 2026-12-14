@@ -12,8 +12,8 @@ Then open http://localhost:3000
 
 ## Check with the company
 
-1. `src/content/recycling.ts`: what they take, what they refuse, pickup, data wiping and paperwork.
-   It was written from how recycling companies usually work, so every line has to be true for them.
+1. `src/content/recycling.ts`: free pickup, paying for equipment, data destruction, certificates, and
+   what they take. It follows what IT recyclers usually offer, so every line has to be true for them.
 2. `src/content/testimonials.ts`: the quotes are samples. Replace them with real ones.
 
 ## Change things
@@ -21,7 +21,8 @@ Then open http://localhost:3000
 - Phone numbers, email, address and opening hours: `src/content/site.ts`. The round call button and
   the flyer use the first number in the list.
 - Logo: `src/components/Logo.tsx`. It appears in the header and on the flyer.
-- Photos: `src/images`. To use your own, save it there under the same file name.
+- Photos: `src/images`. To swap one, save the new one there under the same file name.
+- Colours: the list at the top of `src/app/globals.css`.
 
 ## The flyer
 

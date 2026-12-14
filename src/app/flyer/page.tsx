@@ -55,7 +55,7 @@ export default function FlyerPage() {
             <section>
               <div className={styles.line}>
                 <h3>We take</h3>
-                <p>Working or broken, any brand</p>
+                <p>Working or broken. If it still has value, we pay you.</p>
               </div>
               <ul className={styles.accepted}>
                 {accepted.map(({ id, name, examples, icon }) => (
@@ -91,7 +91,7 @@ export default function FlyerPage() {
 
             <section className={styles.contact}>
               <div>
-                <p>Call first, and we will agree on a day.</p>
+                <p>Call first. Larger business loads are collected free.</p>
                 <p className={styles.number}>{number}</p>
                 <p>
                   {site.email}
