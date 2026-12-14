@@ -1,0 +1,154 @@
+.intro > * + * {
+  margin-top: 1.25rem;
+}
+
+.list {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.75rem);
+  margin-top: clamp(2.25rem, 5vw, 4.5rem);
+}
+
+/* The photograph sits just inside the panel, its corners drawn to match. */
+.panel {
+  --inset: 0.5rem;
+
+  display: grid;
+  padding: var(--inset);
+  border-radius: var(--round-card);
+  background: var(--soft);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: calc(var(--round-card) - var(--inset));
+  background: var(--shade);
+}
+
+.photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  display: grid;
+  align-content: center;
+  gap: 1.75rem;
+  padding: 1.5rem 0.875rem 1.125rem;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.name .muted {
+  margin-top: 0.15rem;
+  text-wrap: balance;
+}
+
+.panel :global(.disc),
+.more :global(.disc) {
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--white);
+}
+
+.body h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.tell {
+  margin-top: 0.5rem;
+}
+
+.tell li {
+  display: flex;
+  gap: 0.75rem;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.4;
+}
+
+.tell svg {
+  flex: none;
+  width: 1.125rem;
+  height: 1.4em;
+  color: var(--icon);
+}
+
+.before {
+  font-size: 0.9375rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.actions :global(.button) {
+  flex: 1 1 auto;
+}
+
+.more {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(1.5rem, 1rem + 3vw, 4rem);
+  border-radius: var(--round-card);
+  background: var(--soft);
+}
+
+.more p {
+  margin-block: 1rem 1.75rem;
+}
+
+.discs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+@media (min-width: 48rem) {
+  .body {
+    padding: 2.25rem 2rem 2rem;
+  }
+
+  .tell {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
+  }
+
+  .actions :global(.button) {
+    flex: none;
+  }
+
+  .more {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+@media (min-width: 64rem) {
+  .panel {
+    --inset: 0.75rem;
+
+    grid-template-columns: 5fr 7fr;
+  }
+
+  .photo {
+    min-height: 30rem;
+    aspect-ratio: auto;
+  }
+
+  .body {
+    padding: 2.5rem clamp(2rem, 4vw, 4.5rem);
+  }
+}

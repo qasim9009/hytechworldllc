@@ -1,0 +1,104 @@
+.header {
+  position: absolute;
+  z-index: 5;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.name,
+.tagline {
+  display: block;
+}
+
+.name {
+  letter-spacing: -0.012em;
+}
+
+.tagline {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+/* On the homepage the header lies on the photograph. */
+:global(body:has([data-photo-top])) .header {
+  color: var(--white);
+}
+
+:global(body:has([data-photo-top])) .tagline {
+  color: rgb(255 255 255 / 0.86);
+}
+
+:global(body:has([data-photo-top])) .disc {
+  border-color: transparent;
+  background: var(--white);
+}
+
+@media (hover: hover) {
+  :global(body) .brand:hover .disc,
+  :global(body) .call:hover {
+    border-color: var(--black);
+    background: var(--black);
+    color: var(--white);
+  }
+}
+
+/* ---------------------------------------------- phones: the floating menu */
+
+.nav {
+  position: fixed;
+  z-index: 10;
+  left: 50%;
+  bottom: calc(0.875rem + env(safe-area-inset-bottom));
+  width: calc(100% - 1.5rem);
+  max-width: 27rem;
+  translate: -50% 0;
+}
+
+/* The page dissolves into white as it passes behind the menu. */
+.nav::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -1.75rem -50vw calc(-0.875rem - env(safe-area-inset-bottom));
+  background: linear-gradient(rgb(255 255 255 / 0), rgb(255 255 255 / 0.9) 62%);
+  pointer-events: none;
+}
+
+@media (min-width: 48rem) {
+  .header {
+    gap: 0.5rem;
+    padding-top: clamp(1rem, 1.8vw, 1.75rem);
+  }
+
+  .nav {
+    position: static;
+    width: auto;
+    max-width: none;
+    margin-left: auto;
+    translate: none;
+  }
+
+  .nav::before {
+    display: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .brand {
+    font-size: 1.0625rem;
+  }
+}

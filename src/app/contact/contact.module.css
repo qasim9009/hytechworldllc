@@ -1,0 +1,249 @@
+.contact {
+  display: grid;
+  gap: 3rem;
+}
+
+.intro > * + * {
+  margin-top: 1.25rem;
+}
+
+.intro ul {
+  margin-top: 2rem;
+}
+
+.photo {
+  display: none;
+}
+
+/* ------------------------------------------------------------------- form */
+
+.form {
+  display: grid;
+  gap: 1.875rem;
+}
+
+.label {
+  display: block;
+  font-size: 1rem;
+}
+
+/* Choices look like the menu: the black one is the one you picked. */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0 1.125rem;
+  border-radius: 999px;
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 1rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+/* Three short choices that share one line, even on a phone. */
+.oneLine {
+  gap: 0.375rem;
+}
+
+.oneLine .chip {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding: 0 0.75rem;
+  font-size: 0.9375rem;
+}
+
+.chip svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  margin-left: -0.25rem;
+  color: var(--icon);
+  transition: color 0.2s;
+}
+
+.chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chip:has(:checked) {
+  background: var(--black);
+  box-shadow: none;
+  color: var(--white);
+}
+
+.chip:has(:checked) svg {
+  color: inherit;
+}
+
+.chip:has(:focus-visible) {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .chip:not(:has(:checked)):hover {
+    background: var(--line);
+  }
+}
+
+@media (forced-colors: active) {
+  .chip:has(:checked) {
+    outline: 3px solid Highlight;
+  }
+}
+
+.hint {
+  max-width: 52ch;
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+
+.field input,
+.field textarea {
+  display: block;
+  width: 100%;
+  min-height: 3.5rem;
+  margin-top: 0.625rem;
+  padding: 0.875rem 1.125rem;
+  border: 1px solid #918b85;
+  border-radius: 1.125rem;
+  background: var(--white);
+  font-size: max(1rem, var(--size-body)); /* below 16px, iPhones zoom in on focus */
+  line-height: 1.5;
+}
+
+.field textarea {
+  min-height: 9.5rem;
+  resize: vertical;
+  field-sizing: content;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  outline: none;
+  border-color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--alert);
+  box-shadow: 0 0 0 1px var(--alert);
+}
+
+.error {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  color: var(--alert);
+}
+
+.failed {
+  display: grid;
+  justify-items: start;
+  gap: 1.125rem;
+  margin-bottom: 1.25rem;
+  padding: 1.375rem;
+  border-radius: var(--round-card);
+  background: var(--soft);
+}
+
+.failed p a {
+  white-space: nowrap;
+}
+
+.send {
+  width: 100%;
+  min-height: 3.5rem;
+}
+
+.send[aria-disabled="true"] {
+  background: var(--soft);
+  color: var(--muted);
+  cursor: progress;
+}
+
+.sent:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.sent > * + * {
+  margin-top: 1rem;
+}
+
+.sent :global(.disc) {
+  width: 4.75rem;
+  height: 4.75rem;
+  border-color: var(--black);
+  background: var(--black);
+  color: var(--white);
+}
+
+.sent :global(.disc) svg {
+  width: 40%;
+  height: 40%;
+}
+
+@media (min-width: 48rem) {
+  .oneLine .chip {
+    flex: none;
+    padding: 0 1.375rem;
+    font-size: 1rem;
+  }
+
+  .form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1.25rem;
+  }
+
+  .form > * {
+    grid-column: 1 / -1;
+  }
+
+  .form > .half {
+    grid-column: auto;
+  }
+
+  .send {
+    width: auto;
+    min-width: 12rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .contact {
+    grid-template-columns: 5fr 6fr;
+    align-items: start;
+    gap: clamp(3rem, 8vw, 9rem);
+  }
+
+  .photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    margin-top: 2.75rem;
+    object-fit: cover;
+    object-position: 22% 50%;
+    border-radius: var(--round-card);
+  }
+
+  .form,
+  .sent {
+    padding-top: 0.75rem;
+  }
+}

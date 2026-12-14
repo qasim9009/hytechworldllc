@@ -1,0 +1,65 @@
+.intro > * + * {
+  margin-top: 1.25rem;
+}
+
+.photo {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
+  margin-top: clamp(2rem, 4.5vw, 4rem);
+  object-fit: cover;
+  object-position: 0% 50%;
+  border-radius: var(--round-card);
+}
+
+.more {
+  display: grid;
+  gap: 3.5rem;
+  margin-top: clamp(2rem, 5vw, 5rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  margin-top: 2rem;
+}
+
+.since {
+  margin-top: 1rem;
+}
+
+.since > div {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  align-items: baseline;
+  padding-block: 0.95rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.since dt {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 48rem) {
+  .photo {
+    aspect-ratio: 2 / 1;
+    object-position: 50% 78%;
+  }
+}
+
+@media (min-width: 64rem) {
+  .photo {
+    aspect-ratio: 2.3 / 1;
+  }
+
+  .more {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 6vw, 7rem);
+  }
+
+  .since > div {
+    grid-template-columns: 7rem 1fr;
+  }
+}

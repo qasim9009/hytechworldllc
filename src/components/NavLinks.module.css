@@ -1,0 +1,95 @@
+.list {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  padding: 0.375rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: 0 0.75rem 2rem rgb(40 32 26 / 0.1);
+}
+
+.list li {
+  flex: 1 1 auto;
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 3.375rem;
+  padding: 0.3rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.6875rem;
+  line-height: 1.1;
+  letter-spacing: -0.005em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.link svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.link[aria-current="page"] {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* Where the browser can follow the current link, one black pill slides
+   between the links instead of jumping. */
+@supports (anchor-name: --a) and (left: anchor(--a left)) {
+  .link[aria-current="page"] {
+    anchor-name: --here;
+    background: none;
+  }
+
+  .list::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: anchor(--here top);
+    right: anchor(--here right);
+    bottom: anchor(--here bottom);
+    left: anchor(--here left);
+    border-radius: 999px;
+    background: var(--black);
+    transition:
+      left 0.45s var(--ease),
+      right 0.45s var(--ease);
+  }
+}
+
+@media (hover: hover) {
+  .link:not([aria-current="page"]):hover {
+    color: var(--ink);
+  }
+}
+
+@media (min-width: 48rem) {
+  .list {
+    padding: 0.3125rem;
+    border-color: transparent;
+    box-shadow: 0 0 0 1px var(--line);
+  }
+
+  .link {
+    min-height: 2.75rem;
+    padding: 0 0.875rem;
+    font-size: 0.9375rem;
+  }
+
+  .link svg {
+    display: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .link {
+    padding: 0 1.125rem;
+  }
+}

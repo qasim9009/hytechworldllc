@@ -1,0 +1,9 @@
+.missing p {
+  margin-block: 1.25rem 2rem;
+}
+
+.missing div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}

@@ -1,0 +1,337 @@
+/*
+ * The photograph stays put and the white sheet slides up over it, like the
+ * opening screen of an app. The words scroll away with the page.
+ */
+.stage {
+  --hero: clamp(22rem, 100vw, 28rem);
+}
+
+.photo {
+  position: sticky;
+  top: 0;
+  height: var(--hero);
+  margin-bottom: calc(var(--hero) * -1);
+  overflow: hidden;
+  background: var(--shade);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 94.7% 50%; /* phones: from the laptop rightwards */
+  animation: settle 1.5s var(--ease) both;
+}
+
+/* Keeps white words readable on the lightest part of the wall. */
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgb(36 31 27 / 0.56), rgb(36 31 27 / 0.3) 42%, rgb(36 31 27 / 0) 66%);
+}
+
+.words {
+  position: relative;
+  z-index: 1;
+  height: calc(var(--hero) - var(--round-sheet));
+  padding-top: 5.25rem;
+  color: var(--white);
+}
+
+.words h1 {
+  font-size: var(--size-display);
+  line-height: 1.06;
+  letter-spacing: -0.034em;
+}
+
+.words :global(.button) {
+  display: none;
+}
+
+.sheet {
+  position: relative;
+  z-index: 2;
+  padding-top: 1.75rem;
+  border-radius: var(--round-sheet) var(--round-sheet) 0 0;
+  background: var(--white);
+  animation: rise 0.9s var(--ease) both;
+}
+
+@keyframes settle {
+  from {
+    scale: 1.05;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 2.5rem;
+  }
+}
+
+/* -------------------------------------------------------------- categories */
+
+.trade {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem 0.625rem;
+  margin-top: 1.25rem;
+}
+
+.grid a {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  border-radius: 1.25rem;
+  font-size: 0.875rem;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+}
+
+.round {
+  width: min(100%, 4.75rem);
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.round svg {
+  width: 36%;
+  height: 36%;
+}
+
+.grid a:active .round {
+  border-color: var(--black);
+  background: var(--black);
+  color: var(--white);
+}
+
+@media (hover: hover) {
+  .grid a:hover .round {
+    border-color: var(--black);
+    background: var(--black);
+    color: var(--white);
+  }
+}
+
+/* -------------------------------------------------------- sell to, buy from */
+
+.deals {
+  display: grid;
+  gap: 2.75rem;
+  margin-top: 2.25rem;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 13.5rem;
+  padding: 1.375rem;
+  overflow: hidden;
+  border-radius: var(--round-card);
+  background: #4b4540;
+  color: var(--white);
+}
+
+.card img {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: 58%;
+  height: 100%;
+  object-fit: cover;
+  mask-image: linear-gradient(90deg, transparent 22%, #000 92%);
+}
+
+.card h2 {
+  max-width: 8.5em;
+  font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
+  line-height: 1.14;
+  letter-spacing: -0.024em;
+}
+
+.card p {
+  margin-block: 0.5rem 1.25rem;
+  font-size: 0.9375rem;
+  color: rgb(255 255 255 / 0.88);
+}
+
+.card :global(.button) {
+  margin-top: auto;
+}
+
+.steps {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+
+.steps :global(.disc) {
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 0.9375rem;
+}
+
+/* ------------------------------------------------------------ two decades */
+
+.years {
+  display: grid;
+  gap: 1.75rem;
+  margin-top: var(--section);
+}
+
+.crate {
+  width: 100%;
+  height: auto;
+  border-radius: var(--round-card);
+}
+
+.yearsText > * + * {
+  margin-top: 1.25rem;
+}
+
+.yearsText :global(.button) {
+  margin-top: 1.75rem;
+}
+
+/* ------------------------------------------------------------ testimonials */
+
+.said {
+  margin-top: var(--section);
+}
+
+.said > :global(.button) {
+  margin-top: 1rem;
+}
+
+/* ------------------------------------------------------------------- close */
+
+.close {
+  display: grid;
+  gap: 2.25rem;
+  margin-top: var(--section);
+}
+
+.close h2 {
+  max-width: 10em;
+}
+
+.close :global(.button) {
+  margin-top: 1.75rem;
+}
+
+/* ---------------------------------------------------------- larger screens */
+
+/* The headline fits on one line above the devices. */
+@media (min-width: 37.5rem) {
+  .stage {
+    --hero: 27.5rem;
+  }
+
+  .photo img {
+    object-position: 100% 50%;
+  }
+
+  .words h1 {
+    font-size: clamp(2.5rem, 6vw, 3rem);
+  }
+
+  .words br {
+    display: none;
+  }
+
+  .card {
+    min-height: 15rem;
+    padding: 1.75rem;
+  }
+
+  .card img {
+    mask-image: linear-gradient(90deg, transparent, #000 60%);
+  }
+}
+
+@media (min-width: 48rem) {
+  .stage {
+    --hero: 30rem;
+  }
+
+  .sheet {
+    padding-top: 2.25rem;
+  }
+
+  .grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    margin-top: 1.5rem;
+  }
+
+  .round {
+    width: min(100%, 6.5rem);
+  }
+
+  .words {
+    padding-top: 5.75rem;
+  }
+}
+
+/* The headline stands on the bare wall, beside the devices. */
+@media (min-width: 64rem) {
+  .stage {
+    --hero: clamp(27.5rem, min(43vw, 78svh), 52rem);
+  }
+
+  .words {
+    padding-top: clamp(6.25rem, 8.6vw, 10rem);
+  }
+
+  .words h1 {
+    font-size: clamp(3rem, 0.5rem + 4.1vw, 5.25rem);
+  }
+
+  .words br {
+    display: inline;
+  }
+
+  .words :global(.button) {
+    display: inline-flex;
+    margin-top: clamp(1.25rem, 2.2vw, 2rem);
+  }
+
+  .deals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.25rem, 2vw, 2rem);
+    margin-top: 3.5rem;
+  }
+
+  .card {
+    min-height: clamp(17rem, 23vw, 22rem);
+    padding: clamp(1.75rem, 2.4vw, 2.5rem);
+  }
+
+  .years {
+    grid-template-columns: 7fr 5fr;
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 5.5rem);
+  }
+
+  .close {
+    grid-template-columns: 7fr 5fr;
+    align-items: end;
+    gap: clamp(2.5rem, 5vw, 5.5rem);
+  }
+}

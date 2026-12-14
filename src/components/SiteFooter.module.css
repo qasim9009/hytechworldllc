@@ -1,0 +1,73 @@
+.footer {
+  margin-top: var(--section);
+  padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)); /* room for the floating menu */
+  font-size: var(--size-small);
+  color: var(--muted);
+}
+
+.inner {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.inner::before {
+  content: "";
+  height: 1px;
+  margin-bottom: 0.75rem;
+  background: var(--line);
+}
+
+.inner ul {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+}
+
+.inner a {
+  display: inline-block;
+  padding-block: 0.75rem;
+  text-decoration: none;
+}
+
+.inner a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.inner address {
+  margin-top: 0.75rem;
+  font-style: normal;
+  text-wrap: balance;
+}
+
+@media (min-width: 48rem) {
+  .footer {
+    padding-bottom: 2rem;
+  }
+
+  .inner {
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    column-gap: 2rem;
+  }
+
+  .inner::before {
+    grid-column: 1 / -1;
+  }
+
+  .inner address {
+    margin-top: 0;
+  }
+}
+
+/* On tablets the menu above already lists the pages. */
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .contact {
+    grid-column: 1 / -1;
+  }
+
+  .inner nav {
+    display: none;
+  }
+}

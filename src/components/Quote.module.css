@@ -1,0 +1,53 @@
+.quote {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2rem;
+  height: 100%;
+  padding: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  border-radius: var(--round-card);
+  background: var(--soft);
+}
+
+.quote blockquote {
+  font-size: clamp(1.25rem, 1.12rem + 0.55vw, 1.625rem);
+  line-height: 1.34;
+  letter-spacing: -0.018em;
+  text-wrap: pretty;
+}
+
+.quote figcaption {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.detail {
+  display: block;
+  font-size: var(--size-small);
+  color: var(--muted);
+}
+
+.sample {
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: var(--white);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.large {
+  gap: clamp(2.5rem, 6vw, 5rem);
+  padding: clamp(1.75rem, 1rem + 3.4vw, 4.5rem);
+}
+
+.large blockquote {
+  max-width: 24em;
+  font-size: clamp(1.625rem, 1.3rem + 1.6vw, 2.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.026em;
+}
