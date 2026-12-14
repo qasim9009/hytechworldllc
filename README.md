@@ -1,6 +1,7 @@
 # HyTechWorldLLC website
 
-A React website, built with Next.js.
+A React website for an electronics recycling company, built with Next.js. It is live at
+https://www.hytechworldllc.com
 
 ## See it on your computer
 
@@ -9,19 +10,28 @@ A React website, built with Next.js.
 
 Then open http://localhost:3000
 
-## Before it goes live
+## Check with the company
 
-1. `src/content/testimonials.ts`: replace the sample quotes with real ones.
-2. `src/content/trade.ts`: check the list of what you buy and sell.
+1. `src/content/recycling.ts`: what they take, what they refuse, pickup, data wiping and paperwork.
+   It was written from how recycling companies usually work, so every line has to be true for them.
+2. `src/content/testimonials.ts`: the quotes are samples. Replace them with real ones.
 
-Your phone numbers, email and address are in `src/content/site.ts`, along with an empty space for
-opening hours. The round call button at the top dials the first number in the list.
+## Change things
 
-Photos are in `src/images`. To use your own, save it there under the same file name.
+- Phone numbers, email, address and opening hours: `src/content/site.ts`. The round call button and
+  the flyer use the first number in the list.
+- Logo: `src/components/Logo.tsx`. It appears in the header and on the flyer.
+- Photos: `src/images`. To use your own, save it there under the same file name.
 
-## Put it on Vercel
+## The flyer
 
-Import this repository at https://vercel.com/new. No settings are needed.
+`/flyer` is one letter-size page, made from the same lists as the website, so it never goes out of
+date. `/flyer?print=1` opens the print window by itself. The QR code leads to the contact page of the
+address in `src/content/site.ts`.
+
+## Put changes online
+
+The site runs on Vercel. No settings are needed beyond the contact form below.
 
 ## Contact form
 

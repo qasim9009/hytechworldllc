@@ -4,7 +4,8 @@
  * BEFORE LAUNCH: every entry below is a made-up sample that shows how the page
  * will look. Each one carries `sample: true`, which prints a "Sample" tag next
  * to it on the site. Replace them with words your customers really said (and
- * agreed to have published), then delete the `sample: true` line.
+ * agreed to have published), then delete the `sample: true` line. The first real
+ * one also appears on the homepage.
  */
 export type Testimonial = {
   quote: string;
@@ -16,35 +17,36 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "I sent a photo of a box of old RAM and got a straight price back. No haggling, no waiting around.",
+      "We were closing an office and had a room full of old laptops. One list, one pickup, and the room was empty.",
     name: "Customer name",
-    detail: "Sold RAM",
+    detail: "Office clear-out",
     sample: true,
   },
   {
     quote:
-      "We were closing an office and had a room full of laptops. One list, one price, one trip.",
+      "They asked about the hard drives before I did. That told me what I needed to know.",
     name: "Customer name",
-    detail: "Sold computers",
-    sample: true,
-  },
-  {
-    quote: "The iPad was exactly as described. That is all I ever wanted from a used one.",
-    name: "Customer name",
-    detail: "Bought an iPad",
+    detail: "Clinic, old computers",
     sample: true,
   },
   {
     quote:
-      "They asked what machine the drive was for before they sold me anything. It saved me buying the wrong one.",
+      "I brought in a box of phones and cables I had moved from house to house for ten years.",
     name: "Customer name",
-    detail: "Bought an SSD",
+    detail: "Home drop-off",
     sample: true,
   },
   {
-    quote: "I have sold to them and bought from them. Both times it was easy.",
+    quote: "We had forty tablets in a closet. Now we have a closet.",
     name: "Customer name",
-    detail: "Bought and sold",
+    detail: "School, retired tablets",
+    sample: true,
+  },
+  {
+    quote:
+      "They said straight away what they could not take, so I did not carry an old TV down three floors for nothing.",
+    name: "Customer name",
+    detail: "Home drop-off",
     sample: true,
   },
 ];

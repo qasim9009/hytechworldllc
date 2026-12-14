@@ -9,7 +9,7 @@ import styles from "./contact.module.css";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Selling or buying iPads, computers, RAM or SSDs? Send HyTechWorldLLC a list and we will come back to you with a price.",
+    "Book a pickup for your old electronics, arrange a drop-off, or ask HyTechWorldLLC a question.",
   alternates: { canonical: "/contact" },
 };
 
@@ -19,7 +19,7 @@ export default function ContactPage() {
       <div className={styles.intro}>
         <h1 className="title">Contact us</h1>
         <p className="lead muted">
-          Tell us what you have, or what you need, and we will come back to you with a price.
+          Tell us what you want to get rid of, and we will come back to you with a plan.
         </p>
         <ContactRows />
         <Image

@@ -56,6 +56,10 @@
   }
 }
 
+.book {
+  display: none;
+}
+
 /* ---------------------------------------------- phones: the floating menu */
 
 .nav {
@@ -100,5 +104,9 @@
 @media (min-width: 64rem) {
   .brand {
     font-size: 1.0625rem;
+  }
+
+  .book {
+    display: inline-flex;
   }
 }

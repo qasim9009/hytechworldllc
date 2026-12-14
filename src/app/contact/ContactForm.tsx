@@ -4,7 +4,6 @@ import { useSearchParams } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { Icon } from "@/components/Icon";
 import { dial, site } from "@/content/site";
-import { categories } from "@/content/trade";
 import {
   checkMessage,
   intents,
@@ -24,7 +23,7 @@ type Progress =
   | { step: "failed"; mailto: string }
   | { step: "sent"; replyTo: string };
 
-/** Links elsewhere on the site arrive as /contact?i=sell&item=ram. */
+/** Links elsewhere on the site arrive as /contact?i=pickup&item=phones. */
 export function ContactFormFromUrl() {
   const params = useSearchParams();
   const { intent, items: chosen } = readMessage({
@@ -91,8 +90,6 @@ export function ContactForm({
     }
   }
 
-  const hints = intent === "other" ? [] : categories.filter(({ id }) => chosen.includes(id));
-
   if (progress.step === "sent") {
     return (
       <div className={styles.sent} tabIndex={-1} ref={focusOnArrival}>
@@ -137,7 +134,7 @@ export function ContactForm({
         <FieldError field="intent" errors={errors} />
       </fieldset>
 
-      {intent !== "other" && (
+      {intent !== "question" && (
         <fieldset>
           <legend className={styles.label}>What is it?</legend>
           <div className={styles.choices}>
@@ -160,18 +157,16 @@ export function ContactForm({
 
       <div className={styles.field}>
         <label className={styles.label} htmlFor="details">
-          {intent === "sell"
-            ? "What do you have?"
-            : intent === "buy"
-              ? "What do you need?"
-              : "Your message"}
+          {intent === "pickup" || intent === "dropoff" ? "What do you have?" : "Your message"}
         </label>
         <div id="details-hint" className={styles.hint}>
-          {hints.map(({ id, name, hint }) => (
-            <p key={id}>
-              {name}: {hint}.
+          {intent === "pickup" && (
+            <p>
+              A rough list is fine: what it is, and how many. Add your ZIP code, and tell us about
+              any stairs.
             </p>
-          ))}
+          )}
+          {intent === "dropoff" && <p>A rough list is fine: what it is, and how many.</p>}
         </div>
         <textarea
           id="details"

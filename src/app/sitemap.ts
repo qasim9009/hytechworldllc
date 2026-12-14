@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
-import { nav } from "@/content/site";
-import { siteUrl } from "@/lib/url";
+import { nav, site } from "@/content/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", ...nav.map(({ href }) => href)].map((path) => ({ url: `${siteUrl()}${path}` }));
+  return [...nav.map(({ href }) => href), "/flyer"].map((path) => ({ url: `${site.url}${path}` }));
 }

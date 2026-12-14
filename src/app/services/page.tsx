@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
-import { categories, others, type Category } from "@/content/trade";
+import { accepted, refused, services, type Service } from "@/content/recycling";
 import styles from "./services.module.css";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "We buy and sell iPads, laptops and desktops, RAM and SSDs. What we trade, and what to tell us so we can give you a price.",
+    "Pickup, data wiping, reuse and recycling for old computers, phones, servers and other electronics, with the full list of what we take.",
   alternates: { canonical: "/services" },
 };
 
@@ -16,46 +16,82 @@ export default function ServicesPage() {
   return (
     <div className="wrap page">
       <div className={styles.intro}>
-        <h1 className="title">What we buy and sell</h1>
+        <h1 className="title">What we do with old electronics</h1>
         <p className="lead muted">
-          Each of these goes both ways. If you have it, we may buy it. If you need it, we may have
-          it.
+          We collect it, wipe it, and find out what still works. Only what is past saving gets taken
+          apart.
         </p>
       </div>
 
       <div className={styles.list}>
-        {categories.map((category, index) => (
-          <CategoryPanel key={category.id} category={category} first={index === 0} />
+        {services.map((service, index) => (
+          <ServicePanel key={service.id} service={service} first={index === 0} />
         ))}
+      </div>
 
-        <section id="more" className={styles.more} aria-labelledby="more-name">
-          <div>
-            <h2 id="more-name" className="heading">
-              Anything like that
-            </h2>
-            <p className="prose">
-              Phones, graphics cards, monitors, hard drives. If it is consumer electronics and it
-              isn’t listed here, ask us anyway.
-            </p>
-            <Link className="button" href="/contact?item=other">
-              Ask about something else
-            </Link>
-          </div>
-          <div className={styles.discs}>
-            {others.map(({ name, icon }) => (
-              <span key={name} className="disc">
+      <section id="take" className={styles.take} aria-labelledby="take-name">
+        <div className={styles.head}>
+          <h2 id="take-name" className="heading">
+            What we take
+          </h2>
+          <p className="muted">
+            Working or broken, any brand. If it isn’t on the list, <Link href="/contact?i=question">ask us</Link>.
+          </p>
+        </div>
+        <ul className={styles.accepted}>
+          {accepted.map(({ id, name, examples, icon }) => (
+            <li key={id}>
+              <span className="disc">
                 <Icon name={icon} />
               </span>
-            ))}
+              <div>
+                <h3>{name}</h3>
+                <p className="muted">{examples}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <div className={styles.refused}>
+          <div>
+            <h2 className={styles.small}>What we can’t take</h2>
+            <p className="muted">
+              These need a specialist. Your city or county can tell you who collects them.
+            </p>
           </div>
-        </section>
-      </div>
+          <ul>
+            {refused.map(({ name, icon }) => (
+              <li key={name}>
+                <span className={`disc ${styles.no}`}>
+                  <Icon name={icon} />
+                  <span className={styles.cross}>
+                    <Icon name="plus" />
+                  </span>
+                </span>
+                {name}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className={styles.flyer}>
+          <p>Want this list on a wall? It fits on one page.</p>
+          <div className={styles.actions}>
+            <Link className="button" href="/flyer?print=1">
+              Print the flyer
+            </Link>
+            <Link className="button quiet" href="/flyer">
+              Preview
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
 
-function CategoryPanel({ category, first }: { category: Category; first: boolean }) {
-  const { id, name, icon, summary, tellUs, before, photo, photoAlt, focus } = category;
+function ServicePanel({ service, first }: { service: Service; first: boolean }) {
+  const { id, name, icon, text, listTitle, list, photo, photoAlt, focus, link } = service;
 
   return (
     <section id={id} className={styles.panel} aria-labelledby={`${id}-name`}>
@@ -70,22 +106,22 @@ function CategoryPanel({ category, first }: { category: Category; first: boolean
       </div>
 
       <div className={styles.body}>
-        <div className={styles.name}>
-          <span className="disc">
-            <Icon name={icon} />
-          </span>
-          <div>
+        <div>
+          <div className={styles.name}>
+            <span className="disc">
+              <Icon name={icon} />
+            </span>
             <h2 id={`${id}-name`} className="heading">
               {name}
             </h2>
-            <p className="muted">{summary}</p>
           </div>
+          <p className={styles.text}>{text}</p>
         </div>
 
         <div>
-          <h3>What to tell us</h3>
-          <ul className={styles.tell}>
-            {tellUs.map((item) => (
+          <h3 className={styles.listTitle}>{listTitle}</h3>
+          <ul className={styles.ticks}>
+            {list.map((item) => (
               <li key={item}>
                 <Icon name="check" />
                 {item}
@@ -94,16 +130,11 @@ function CategoryPanel({ category, first }: { category: Category; first: boolean
           </ul>
         </div>
 
-        <p className={`prose muted ${styles.before}`}>{before}</p>
-
-        <div className={styles.actions}>
-          <Link className="button" href={`/contact?i=sell&item=${id}`}>
-            Sell to us<span className="visuallyHidden">: {name}</span>
+        {link && (
+          <Link className="button" href={link.href}>
+            {link.label}
           </Link>
-          <Link className="button light" href={`/contact?i=buy&item=${id}`}>
-            Buy from us<span className="visuallyHidden">: {name}</span>
-          </Link>
-        </div>
+        )}
       </div>
     </section>
   );

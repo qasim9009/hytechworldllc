@@ -15,6 +15,9 @@ export function SiteFooter() {
           <li>
             <a href={emailHref}>{site.email}</a>
           </li>
+          <li>
+            <Link href="/flyer">Flyer to print</Link>
+          </li>
         </ul>
         <nav aria-label="Footer">
           <ul>

@@ -6,7 +6,7 @@ import styles from "./testimonials.module.css";
 
 export const metadata: Metadata = {
   title: "Testimonials",
-  description: "What people say after buying from HyTechWorldLLC, or selling to us.",
+  description: "What people say after handing their old electronics to HyTechWorldLLC.",
   alternates: { canonical: "/testimonials" },
 };
 
@@ -24,11 +24,11 @@ export default function TestimonialsPage() {
       </ul>
 
       <section className={styles.yours}>
-        <h2 className="heading">Traded with us?</h2>
+        <h2 className="heading">Recycled with us?</h2>
         <p className="prose muted">
           Tell us how it went. With your permission we will add it to this page.
         </p>
-        <Link className="button" href="/contact?i=other">
+        <Link className="button" href="/contact?i=question">
           Write to us
         </Link>
       </section>

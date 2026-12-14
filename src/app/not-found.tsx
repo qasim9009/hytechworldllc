@@ -16,7 +16,7 @@ export default function NotFound() {
           Go to the homepage
         </Link>
         <Link className="button quiet" href="/services">
-          See what we trade
+          See what we take
         </Link>
       </div>
     </div>

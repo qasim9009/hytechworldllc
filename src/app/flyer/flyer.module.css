@@ -1,0 +1,316 @@
+/*
+ * A letter page, 8.5 by 11 inches: 51 by 66em, where 1em is 16px at full size.
+ * Every size inside it is in em, so the whole page shrinks to fit a phone.
+ */
+@page {
+  size: letter;
+  margin: 0;
+}
+
+.desk {
+  min-height: 100%;
+}
+
+.tools {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.tools p {
+  max-width: 34em;
+  margin-top: 0.625rem;
+  text-wrap: pretty;
+}
+
+.print {
+  justify-self: start;
+  gap: 0.625rem;
+}
+
+.table {
+  margin-top: 2rem;
+}
+
+.fit {
+  max-width: 51rem;
+  margin-inline: auto;
+  container-type: inline-size;
+}
+
+.paper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 51em;
+  height: 66em;
+  padding: 2em 2em 0;
+  overflow: hidden;
+  background: var(--white);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 1.5rem 4rem rgb(40 32 26 / 0.12);
+  font-size: calc(100cqw / 51);
+  line-height: 1.35;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.paper :global(.disc) {
+  width: 3.1em;
+  height: 3.1em;
+  border-width: max(1px, 0.0625em);
+}
+
+.paper :global(.disc) svg {
+  width: 48%;
+  height: 48%;
+}
+
+.paper h3 {
+  font-size: 1.75em;
+  line-height: 1.1;
+  letter-spacing: -0.024em;
+}
+
+/* ------------------------------------------------------------------ banner */
+
+.banner {
+  position: relative;
+  height: 16.5em;
+  padding: 1.75em 2em;
+  overflow: hidden;
+  border-radius: 1.75em;
+  background: var(--dark);
+  color: var(--white);
+}
+
+.banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-size: 1.1em;
+}
+
+.brand :global(.disc) {
+  width: 2.2em;
+  height: 2.2em;
+  border: 0;
+  background: var(--white);
+}
+
+.banner h2 {
+  position: relative;
+  margin-top: 0.3em;
+  font-size: 3.6em;
+  line-height: 0.98;
+  letter-spacing: -0.038em;
+}
+
+/* ---------------------------------------------------------------- the lists */
+
+.line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  color: var(--muted);
+}
+
+.line h3 {
+  color: var(--ink);
+}
+
+.accepted {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75em 2em;
+  margin-top: 1em;
+}
+
+.accepted li {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  color: var(--muted);
+}
+
+.accepted strong {
+  display: block;
+  font-size: 1.15em;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+}
+
+.refused {
+  padding-top: 1.25em;
+  border-top: max(1px, 0.0625em) solid var(--line);
+}
+
+.paper .refused h3 {
+  font-size: 1.3em;
+}
+
+.refused ul {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1em;
+  margin-top: 0.75em;
+}
+
+.refused li {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+  font-size: 0.9375em;
+  line-height: 1.25;
+}
+
+.refused .no {
+  position: relative;
+  width: 2.8em;
+  height: 2.8em;
+}
+
+/* A small cross on the corner, which leaves the icon readable. */
+.cross {
+  position: absolute;
+  right: -0.35em;
+  bottom: -0.25em;
+  display: grid;
+  place-items: center;
+  width: 1.35em;
+  height: 1.35em;
+  border: 0.14em solid var(--white);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  rotate: 45deg;
+}
+
+.paper .cross svg {
+  width: 80%;
+  height: 80%;
+  stroke-width: 2.8;
+}
+
+/* ----------------------------------------------------------------- contact */
+
+.contact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25em 1.5em 1.25em 2em;
+  border-radius: 1.75em;
+  background: var(--soft);
+}
+
+.number {
+  margin-block: 0.02em 0.12em;
+  font-size: 3em;
+  line-height: 1.15;
+  letter-spacing: -0.036em;
+  white-space: nowrap;
+}
+
+.contact figure {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  text-align: right;
+}
+
+.contact figcaption {
+  order: -1;
+}
+
+.contact figure svg {
+  width: 8.25em;
+  height: 8.25em;
+  padding: 0.75em;
+  border-radius: 0.75em;
+  background: var(--white);
+}
+
+/* ------------------------------------------------------- numbers to tear off */
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  height: 9.5em;
+  margin-inline: -2em;
+  border-top: max(1px, 0.0625em) dashed #a39c95;
+}
+
+.tabs li {
+  display: grid;
+  place-items: center;
+  padding-bottom: 1em; /* most printers leave the very edge blank */
+}
+
+/* The outer two keep their words clear of the sides for the same reason. */
+.tabs li:first-child {
+  padding-left: 1em;
+}
+
+.tabs li:last-child {
+  padding-right: 1em;
+}
+
+.tabs li + li {
+  border-left: max(1px, 0.0625em) dashed #a39c95;
+}
+
+.tabs span {
+  font-size: 0.8125em;
+  line-height: 1.4;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+.tabs strong {
+  display: block;
+  font-weight: 600;
+}
+
+@media (min-width: 48rem) {
+  .tools {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+@media print {
+  .desk,
+  .table {
+    max-width: none;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .tools {
+    display: none;
+  }
+
+  .fit {
+    max-width: none;
+    container-type: normal;
+  }
+
+  /* A hair shorter than the sheet: rounding up would add a blank second page. */
+  .paper {
+    height: calc(66em - 2px);
+    box-shadow: none;
+    font-size: 16px;
+  }
+}

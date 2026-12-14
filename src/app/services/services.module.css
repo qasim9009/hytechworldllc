@@ -37,8 +37,13 @@
 .body {
   display: grid;
   align-content: center;
+  justify-items: start;
   gap: 1.75rem;
   padding: 1.5rem 0.875rem 1.125rem;
+}
+
+.body > div {
+  width: 100%;
 }
 
 .name {
@@ -47,28 +52,28 @@
   gap: 1rem;
 }
 
-.name .muted {
-  margin-top: 0.15rem;
-  text-wrap: balance;
-}
-
-.panel :global(.disc),
-.more :global(.disc) {
+.panel :global(.disc) {
   width: 3.5rem;
   height: 3.5rem;
   background: var(--white);
 }
 
-.body h3 {
+.text {
+  max-width: 34em;
+  margin-top: 1rem;
+  text-wrap: pretty;
+}
+
+.listTitle {
   font-size: 1rem;
   font-weight: 600;
 }
 
-.tell {
+.ticks {
   margin-top: 0.5rem;
 }
 
-.tell li {
+.ticks li {
   display: flex;
   gap: 0.75rem;
   padding-block: 0.7rem;
@@ -76,40 +81,129 @@
   line-height: 1.4;
 }
 
-.tell svg {
+.ticks svg {
   flex: none;
   width: 1.125rem;
   height: 1.4em;
   color: var(--icon);
 }
 
-.before {
+/* ------------------------------------------------------------ what we take */
+
+.take {
+  margin-top: var(--section);
+}
+
+.head {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.head p a {
+  text-underline-offset: 0.2em;
+}
+
+.accepted {
+  display: grid;
+  margin-top: 1rem;
+}
+
+.accepted li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.accepted h3 {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.accepted p {
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.refused {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+
+.small {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.small + p {
+  margin-top: 0.4rem;
   font-size: 0.9375rem;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.625rem;
-}
-
-.actions :global(.button) {
-  flex: 1 1 auto;
-}
-
-.more {
+.refused ul {
   display: grid;
-  gap: 2rem;
-  padding: clamp(1.5rem, 1rem + 3vw, 4rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
+}
+
+.refused li {
+  display: grid;
+  align-content: start;
+  gap: 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.no {
+  position: relative;
+}
+
+/* A small cross on the corner, which leaves the icon readable. */
+.cross {
+  position: absolute;
+  right: -0.375rem;
+  bottom: -0.25rem;
+  display: grid;
+  place-items: center;
+  width: 1.375rem;
+  height: 1.375rem;
+  border: 2px solid var(--white);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--white);
+  rotate: 45deg;
+}
+
+.cross svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  stroke-width: 2.6;
+}
+
+.flyer {
+  display: grid;
+  justify-items: start;
+  gap: 1.25rem;
+  margin-top: 3rem;
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
   border-radius: var(--round-card);
   background: var(--soft);
 }
 
-.more p {
-  margin-block: 1rem 1.75rem;
+.flyer p {
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
 }
 
-.discs {
+.flyer :global(.quiet) {
+  background: var(--white);
+}
+
+.actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.625rem;
@@ -120,17 +214,29 @@
     padding: 2.25rem 2rem 2rem;
   }
 
-  .tell {
+  .ticks {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 2.5rem;
   }
 
-  .actions :global(.button) {
-    flex: none;
+  .accepted {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
   }
 
-  .more {
+  .accepted li {
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: 1.5rem;
+  }
+
+  .refused ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .flyer {
     grid-template-columns: 1fr auto;
     align-items: center;
   }
@@ -144,11 +250,35 @@
   }
 
   .photo {
-    min-height: 30rem;
+    min-height: 28rem;
     aspect-ratio: auto;
   }
 
   .body {
     padding: 2.5rem clamp(2rem, 4vw, 4.5rem);
+  }
+
+  .head {
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+  }
+
+  .refused {
+    grid-template-columns: 4fr 8fr;
+    align-items: start;
+    gap: 3rem;
+  }
+}
+
+@media (min-width: 80rem) {
+  .accepted {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .accepted li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.75rem;
+    padding: 1.5rem;
   }
 }

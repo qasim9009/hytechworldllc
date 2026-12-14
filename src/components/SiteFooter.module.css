@@ -61,13 +61,13 @@
   }
 }
 
-/* On tablets the menu above already lists the pages. */
-@media (min-width: 48rem) and (max-width: 63.99rem) {
-  .contact {
-    grid-column: 1 / -1;
-  }
-
+/* Below this the floating menu, or the one at the top, already lists the pages. */
+@media (max-width: 63.99rem) {
   .inner nav {
     display: none;
+  }
+
+  .contact {
+    grid-column: 1 / -1;
   }
 }

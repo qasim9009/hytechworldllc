@@ -1,14 +1,14 @@
 import type { IconName } from "@/components/Icon";
+import { accepted, type AcceptedId } from "@/content/recycling";
 import { site } from "@/content/site";
-import { categories, type CategoryId } from "@/content/trade";
 
 /*
  * The contact form's rules, shared by the browser (to answer instantly) and
  * the server (which never trusts the browser).
  */
 
-export type Intent = "sell" | "buy" | "other";
-export type ItemId = CategoryId | "other";
+export type Intent = "pickup" | "dropoff" | "question";
+export type ItemId = AcceptedId | "other";
 
 export type Message = {
   intent: Intent | "";
@@ -23,13 +23,13 @@ export type Field = "intent" | "details" | "name" | "email";
 export type Errors = Partial<Record<Field, string>>;
 
 export const intents: { id: Intent; label: string }[] = [
-  { id: "sell", label: "Sell to you" },
-  { id: "buy", label: "Buy from you" },
-  { id: "other", label: "Ask a question" },
+  { id: "pickup", label: "Book a pickup" },
+  { id: "dropoff", label: "Drop it off" },
+  { id: "question", label: "Ask a question" },
 ];
 
 export const items: { id: ItemId; label: string; icon: IconName }[] = [
-  ...categories.map(({ id, name, icon }) => ({ id, label: name, icon })),
+  ...accepted.map(({ id, short, icon }) => ({ id, label: short, icon })),
   { id: "other", label: "Something else", icon: "more" },
 ];
 
@@ -60,11 +60,9 @@ export function checkMessage(message: Message): Errors {
   if (!message.intent) errors.intent = "Choose one, so we know where to start.";
   if (!message.details) {
     errors.details =
-      message.intent === "sell"
+      message.intent === "pickup" || message.intent === "dropoff"
         ? "Tell us what you have. A rough list is fine."
-        : message.intent === "buy"
-          ? "Tell us what you need. A rough list is fine."
-          : "Write your message here.";
+        : "Write your message here.";
   }
   if (!message.name) errors.name = "Enter your name.";
   if (!message.email) errors.email = "Enter your email, so we can reply.";
@@ -80,7 +78,7 @@ export function subjectOf(message: Message): string {
     .filter(Boolean)
     .join(", ");
   const kind =
-    message.intent === "sell" ? "Selling" : message.intent === "buy" ? "Buying" : "Question";
+    message.intent === "pickup" ? "Pickup" : message.intent === "dropoff" ? "Drop-off" : "Question";
 
   return `${kind}${what ? `: ${what}` : ""}${message.name ? ` (${message.name})` : ""}`;
 }
