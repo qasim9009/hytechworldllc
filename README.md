@@ -20,7 +20,9 @@ Then open http://localhost:3000
 
 - Phone numbers, email, address and opening hours: `src/content/site.ts`. The round call button and
   the flyer use the first number in the list.
-- Logo: `src/components/Logo.tsx`. It appears in the header and on the flyer.
+- Logo: `src/components/Logo.tsx`. It appears in the header and on the flyer. The
+  browser tab, the phone icon and the share picture have their own copies, in
+  `src/app/icon.svg`, `apple-icon.png` and `opengraph-image.jpg`.
 - Photos: `src/images`. To swap one, save the new one there under the same file name.
 - Colours: the list at the top of `src/app/globals.css`.
 

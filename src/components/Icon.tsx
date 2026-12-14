@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 
 /* One hand-drawn set: 24 by 24, one line weight, round ends. */
 const shapes = {
-  mark: <path strokeWidth="2.2" d="M7.5 5.5v13M16.5 5.5v13M7.5 12h9" />,
 
   home: (
     <path d="M4 10.7 12 4l8 6.7v7.8a1.5 1.5 0 0 1-1.5 1.5h-4v-5.4h-5V20h-4A1.5 1.5 0 0 1 4 18.5z" />

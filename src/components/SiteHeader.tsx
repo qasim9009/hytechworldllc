@@ -11,7 +11,7 @@ export function SiteHeader() {
   return (
     <header className={`wrap ${styles.header}`}>
       <Link href="/" className={styles.brand}>
-        <Logo className={styles.disc} />
+        <Logo className={styles.logo} />
         <span>
           <span className={styles.name}>{site.name}</span>{" "}
           <span className={styles.tagline}>{site.tagline}</span>
@@ -25,7 +25,7 @@ export function SiteHeader() {
       <Link href="/contact?i=pickup" className={`button ${styles.book}`}>
         Book a pickup
       </Link>
-      <a href={dial(number)} className={`disc ${styles.disc} ${styles.call}`}>
+      <a href={dial(number)} className={`disc ${styles.call}`}>
         <Icon name="call" />
         <span className="visuallyHidden">Call {number}</span>
       </a>
