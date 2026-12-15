@@ -11,6 +11,7 @@
   --alert: #a12d1c;
   --shade: #5f8a72; /* behind photographs while they load */
   --dark: #1d4a33; /* the deep green of the dark panels */
+  --lime: #a8ec2d; /* the bright green of the logo, only ever on dark green */
 
   --sans: var(--font-aileron), "Helvetica Neue", Helvetica, Arial, sans-serif;
 

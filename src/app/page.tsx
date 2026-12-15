@@ -6,7 +6,7 @@ import { Icon } from "@/components/Icon";
 import { Greeting } from "@/components/mascot/Greeting";
 import { Scene } from "@/components/mascot/Scene";
 import { Quote } from "@/components/Quote";
-import { accepted, customers, papers, questions, scenes, steps } from "@/content/recycling";
+import { accepted, customers, leaders, papers, questions, scenes, steps } from "@/content/recycling";
 import { dial, site, textTo } from "@/content/site";
 import { testimonials } from "@/content/testimonials";
 import box from "@/images/box.jpg";
@@ -43,21 +43,33 @@ export default function HomePage() {
           </p>
           <h1>
             Recycle old tech. <br />
-            Get money back.
+            <span className={styles.lime}>Get cash for it.</span>
           </h1>
           <p className={styles.lead}>
-            Drop it off, have us pick it up, or fill one of our collection bins. We destroy the
-            data, and pay you for what still has value.
+            Free pickup, or drop it off in Springfield. Every hard drive wiped or destroyed. Cash
+            for what still has value, and free recycling for the rest.
           </p>
           <div className={styles.actions}>
-            <Link className="button light" href="/contact?i=pickup">
-              Book a pickup
+            <Link className={`button light ${styles.go}`} href="/contact?i=pickup">
+              Book a free pickup
+              <Icon name="arrow" />
             </Link>
             <a className={`button ${styles.glass}`} href={dial(number)}>
               Call <span className={styles.us}>us</span>
               <span className={styles.number}>{number}</span>
             </a>
           </div>
+          <ul className={styles.facts}>
+            <li>
+              <strong>20+</strong> years in electronics
+            </li>
+            <li>
+              <strong>$0</strong> to pick up or drop off
+            </li>
+            <li>
+              <strong>100%</strong> of drives wiped or destroyed
+            </li>
+          </ul>
         </div>
 
         <div className={styles.collage}>
@@ -86,15 +98,21 @@ export default function HomePage() {
           <ul className={styles.chips}>
             <li>
               <Icon name="truck" />
-              Free pickup
+              <span>
+                <strong>Free pickup</strong> Or drop it off
+              </span>
             </li>
             <li>
               <Icon name="lock" />
-              Drives wiped
+              <span>
+                <strong>Data destroyed</strong> Every drive, every time
+              </span>
             </li>
             <li>
               <Icon name="money" />
-              You get paid
+              <span>
+                <strong>Cash offers</strong> For what still has value
+              </span>
             </li>
           </ul>
         </div>
@@ -188,16 +206,53 @@ export default function HomePage() {
             </h2>
             <p className="muted">Ten laptops or ten pallets, it starts with the same message.</p>
           </div>
-          <ul className={styles.customers}>
-            {customers.map(({ name, text, icon }) => (
-              <li key={name}>
-                <span className="disc">
+          <ul className={styles.who}>
+            {leaders.map(({ name, text, icon, photo, photoAlt, points, next }, index) => (
+              <li key={name} className={index ? styles.mint : styles.deep}>
+                <Image
+                  src={photo}
+                  alt={photoAlt}
+                  sizes={
+                    index
+                      ? "(max-width: 48rem) 94vw, (max-width: 64rem) 46vw, 20vw"
+                      : "(max-width: 48rem) 94vw, 48vw"
+                  }
+                />
+                <div className={styles.about}>
+                  <span className={styles.mark}>
+                    <Icon name={icon} />
+                  </span>
+                  <h3>{name}</h3>
+                  <p>{text}</p>
+                  <ul className={styles.points}>
+                    {points.map((point) => (
+                      <li key={point}>
+                        <Icon name="check" />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                  <Link className={`button ${index ? "" : "light"} ${styles.go}`} href={next.href}>
+                    {next.label}
+                    <Icon name="arrow" />
+                  </Link>
+                </div>
+              </li>
+            ))}
+            {customers.map(({ name, text, icon, next }) => (
+              <li key={name} className={styles.tile}>
+                <span className={styles.ghost}>
                   <Icon name={icon} />
                 </span>
-                <div>
-                  <h3>{name}</h3>
-                  <p className="muted">{text}</p>
-                </div>
+                <span className={styles.mark}>
+                  <Icon name={icon} />
+                </span>
+                <h3 id={`who-${icon}`}>{name}</h3>
+                <p>{text}</p>
+                <Link className={styles.next} href={next.href} aria-describedby={`who-${icon}`}>
+                  {next.label}
+                  <Icon name="arrow" />
+                </Link>
               </li>
             ))}
           </ul>

@@ -2,7 +2,9 @@ import type { StaticImageData } from "next/image";
 import type { IconName } from "@/components/Icon";
 import type { SceneId } from "@/components/mascot/Scene";
 import { local, site } from "@/content/site";
+import carton from "@/images/carton.jpg";
 import floor from "@/images/floor.jpg";
+import shelves from "@/images/shelves.jpg";
 
 /**
  * Everything the website and the flyer say about the recycling itself.
@@ -140,46 +142,77 @@ export const steps: { title: string; text: string; icon: IconName }[] = [
   },
 ];
 
-export const customers: { name: string; text: string; icon: IconName }[] = [
+export type Customer = {
+  name: string;
+  text: string;
+  icon: IconName;
+  /** The next step that suits this kind of customer best. */
+  next: { label: string; href: string };
+};
+
+/** The two the home page leads with: from one office to a whole district. */
+export const leaders: (Customer & { photo: StaticImageData; photoAlt: string; points: string[] })[] =
+  [
+    {
+      name: "Businesses",
+      text: "New laptops for the team? We take the old ones and pay you for those that still have value.",
+      icon: "office",
+      photo: shelves,
+      photoAlt: "Warehouse shelves stacked with closed business laptops",
+      points: [
+        "Free pickup from your office",
+        "Every drive wiped or destroyed",
+        "A certificate for your records",
+      ],
+      next: { label: "Get an offer", href: "/contact?i=offer" },
+    },
+    {
+      name: "Schools and universities",
+      text: "Chromebooks, laptops, tablets and lab computers, from one classroom to the whole district.",
+      icon: "school",
+      photo: carton,
+      photoAlt: "A tall stack of retired iPads, seen from the side",
+      points: ["Every device listed by serial number", "Money back for the next budget"],
+      next: { label: "Plan a pickup", href: "/contact?i=pickup" },
+    },
+  ];
+
+export const customers: Customer[] = [
   {
     name: "Homes",
     text: "A drawer of old phones, or a garage full of computers. Drop it off, or we come and get it.",
     icon: "home",
-  },
-  {
-    name: "Businesses",
-    text: "New laptops for the team? We take the old ones, wipe them, and pay you for those that still have value.",
-    icon: "office",
-  },
-  {
-    name: "Schools and universities",
-    text: "Chromebooks, laptops and lab computers, listed by serial number, with money back for the next budget.",
-    icon: "school",
+    next: { label: "Drop it off", href: "/contact?i=dropoff" },
   },
   {
     name: "Law and finance",
     text: "Client files have to stay private. Every drive is wiped or destroyed, and a certificate says so.",
     icon: "shield",
+    next: { label: "Drive destruction", href: "/services#destruction" },
   },
   {
     name: "Clinics and hospitals",
     text: "For machines that held patient records, we write down who had each one and what became of its drive.",
     icon: "clinic",
+    next: { label: "Data wiping", href: "/services#wiping" },
   },
   {
     name: "Government and nonprofits",
     text: "Old equipment signed off properly, and money back where there is still value in it.",
     icon: "columns",
+    next: { label: "Lists and certificates", href: "/services#business" },
   },
   {
     name: "Property managers",
     text: "A collection bin for your tenants, emptied when it’s full, or a recycling day in the parking lot.",
     icon: "bin",
+    next: { label: "Ask about a bin", href: "/contact?i=bins" },
   },
   {
     name: "Warehouses and data centers",
     text: "Servers, switches and whole racks, from one room or from several sites at once.",
     icon: "server",
+    next: { label: "Book a pickup", href: "/contact?i=pickup" },
   },
 ];
 
