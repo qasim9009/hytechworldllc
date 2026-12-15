@@ -610,6 +610,11 @@
   gap: 0.75rem;
 }
 
+.said {
+  flex: 1;
+  min-width: 0;
+}
+
 .greeter {
   flex: none;
   width: clamp(5.25rem, 4.5rem + 3vw, 7rem);

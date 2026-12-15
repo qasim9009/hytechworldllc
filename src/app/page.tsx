@@ -4,10 +4,12 @@ import Link from "next/link";
 import { ContactRows } from "@/components/ContactRows";
 import { Icon } from "@/components/Icon";
 import { Greeting } from "@/components/mascot/Greeting";
+import { HyChat } from "@/components/mascot/HyChat";
 import { Hy } from "@/components/mascot/Hy";
 import { Scene } from "@/components/mascot/Scene";
 import { Quote } from "@/components/Quote";
 import { accepted, customers, leaders, papers, questions, scenes, steps } from "@/content/recycling";
+import { hello, starters } from "@/content/hy";
 import { dial, local, site, textTo } from "@/content/site";
 import { testimonials } from "@/content/testimonials";
 import box from "@/images/box.jpg";
@@ -111,8 +113,11 @@ export default function HomePage() {
             <h2 id="ways" className="heading">
               Every way to clear out old electronics
             </h2>
-            <Greeting>
-              Hi, I’m Hy. From one phone to a whole data center, here is everything we do.
+            <Greeting
+              after={<HyChat hy={<Hy pose="stand" />} hello={hello} starters={starters} />}
+            >
+              Hi, I’m Hy. From one phone to a whole data center, here is everything we do. Got a
+              question? Just ask.
             </Greeting>
           </div>
           <ul className={styles.scenes}>
