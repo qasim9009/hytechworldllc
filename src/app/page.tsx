@@ -4,19 +4,16 @@ import Link from "next/link";
 import { ContactRows } from "@/components/ContactRows";
 import { Icon } from "@/components/Icon";
 import { Greeting } from "@/components/mascot/Greeting";
+import { Hy } from "@/components/mascot/Hy";
 import { Scene } from "@/components/mascot/Scene";
 import { Quote } from "@/components/Quote";
 import { accepted, customers, leaders, papers, questions, scenes, steps } from "@/content/recycling";
-import { dial, site, textTo } from "@/content/site";
+import { dial, local, site, textTo } from "@/content/site";
 import { testimonials } from "@/content/testimonials";
 import box from "@/images/box.jpg";
-import ipads from "@/images/ipads.jpg";
-import label from "@/images/label.jpg";
-import older from "@/images/older.jpg";
 import rows from "@/images/rows.jpg";
 import stacks from "@/images/stacks.jpg";
 import upright from "@/images/upright.jpg";
-import wall from "@/images/wall.jpg";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -31,15 +28,13 @@ export default function HomePage() {
 
   return (
     <div>
-      <div className={styles.wall} data-photo-top>
-        <Image src={wall} alt="" sizes="100vw" loading="eager" />
-      </div>
+      <div className={styles.wall} data-photo-top />
 
       <section className={`wrap ${styles.hero}`}>
         <div className={styles.words}>
           <p className={styles.badge}>
-            <Icon name="pin" />
-            {site.place}
+            <Icon name="recycle" />
+            Electronics recycling in {site.place}
           </p>
           <h1>
             Recycle old tech. <br />
@@ -50,7 +45,7 @@ export default function HomePage() {
             for what still has value, and free recycling for the rest.
           </p>
           <div className={styles.actions}>
-            <Link className={`button light ${styles.go}`} href="/contact?i=pickup">
+            <Link className={`button ${styles.bright} ${styles.go}`} href="/contact?i=pickup">
               Book a free pickup
               <Icon name="arrow" />
             </Link>
@@ -72,49 +67,41 @@ export default function HomePage() {
           </ul>
         </div>
 
-        <div className={styles.collage}>
-          <div className={styles.tiles}>
-            <div>
-              <Image
-                className={styles.box}
-                src={box}
-                alt="A white cardboard box packed with used laptops"
-                sizes="(max-width: 64rem) 46vw, 24vw"
-                loading="eager"
-                fetchPriority="high"
-              />
-              <Image
-                src={label}
-                alt=""
-                style={{ objectPosition: "56% 50%" }}
-                sizes="(max-width: 64rem) 77vw, 40vw"
-              />
-            </div>
-            <div>
-              <Image src={ipads} alt="" sizes="(max-width: 64rem) 46vw, 24vw" loading="eager" />
-              <Image src={older} alt="" sizes="(max-width: 64rem) 46vw, 24vw" />
-            </div>
+        <div className={styles.side}>
+          <Image
+            className={styles.photo}
+            src={box}
+            alt="A white cardboard box packed with used laptops"
+            sizes="(max-width: 64rem) 44vw, 26vw"
+          />
+          <div className={styles.ask}>
+            <Hy pose="wave" className={styles.hy} />
+            {/* Sends the picks on to the contact form, which starts with them ticked. */}
+            <form className={styles.offer} action="/contact" method="get">
+              <input type="hidden" name="i" value="offer" />
+              <h2>Get a cash offer</h2>
+              <p>Pick what you have. We’ll tell you what it’s worth.</p>
+              <fieldset>
+                <legend className="visuallyHidden">What you have</legend>
+                <div className={styles.picks}>
+                  {accepted.map(({ id, short, icon }) => (
+                    <label key={id}>
+                      <input type="checkbox" name="item" value={id} />
+                      <Icon name={icon} />
+                      {short}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+              <button className={`button ${styles.go}`} type="submit">
+                Get my offer
+                <Icon name="arrow" />
+              </button>
+              <p className={styles.or}>
+                Or text a photo to <a href={textTo(number)}>{local(number)}</a>
+              </p>
+            </form>
           </div>
-          <ul className={styles.chips}>
-            <li>
-              <Icon name="truck" />
-              <span>
-                <strong>Free pickup</strong> Or drop it off
-              </span>
-            </li>
-            <li>
-              <Icon name="lock" />
-              <span>
-                <strong>Data destroyed</strong> Every drive, every time
-              </span>
-            </li>
-            <li>
-              <Icon name="money" />
-              <span>
-                <strong>Cash offers</strong> For what still has value
-              </span>
-            </li>
-          </ul>
         </div>
       </section>
 
