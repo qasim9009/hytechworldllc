@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, type ComponentProps } from "react";
 
 /** The two arrows, as the four ribbons they fold into and the greens of each. */
 const ribbons = [
@@ -37,12 +37,12 @@ const letters =
  * The letters are silver, as in the original. That would vanish on white, so a
  * light background sets `--letters` to a color that can be read there.
  */
-export function Logo({ className }: { className?: string }) {
+export function Logo(props: ComponentProps<"svg">) {
   // The header and the flyer can be on one page, so each needs its own names.
   const id = useId();
 
   return (
-    <svg viewBox="0 0 972 602" className={className} aria-hidden="true">
+    <svg viewBox="0 0 972 602" aria-hidden="true" {...props}>
       <defs>
         {ribbons.map(({ from, to, greens }, index) => (
           <linearGradient

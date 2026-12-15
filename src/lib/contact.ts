@@ -7,7 +7,7 @@ import { site } from "@/content/site";
  * the server (which never trusts the browser).
  */
 
-export type Intent = "pickup" | "estimate" | "dropoff" | "question";
+export type Intent = "pickup" | "dropoff" | "offer" | "bins" | "question";
 export type ItemId = AcceptedId | "other";
 
 export type Message = {
@@ -22,15 +22,20 @@ export type Message = {
 export type Field = "intent" | "details" | "name" | "email";
 export type Errors = Partial<Record<Field, string>>;
 
-export const intents: { id: Intent; label: string }[] = [
-  { id: "pickup", label: "Book a pickup" },
-  { id: "estimate", label: "Get an estimate" },
-  { id: "dropoff", label: "Drop it off" },
-  { id: "question", label: "Ask a question" },
+export const intents: { id: Intent; label: string; subject: string }[] = [
+  { id: "pickup", label: "Book a pickup", subject: "Pickup" },
+  { id: "dropoff", label: "Drop it off", subject: "Drop-off" },
+  { id: "offer", label: "Get an offer", subject: "Offer" },
+  { id: "bins", label: "Bin or recycling day", subject: "Bin or recycling day" },
+  { id: "question", label: "Ask a question", subject: "Question" },
 ];
 
-/** Everything but a plain question starts with a list of equipment. */
-export const needsList = (intent: Intent | "") => intent !== "" && intent !== "question";
+/** Pickups, drop-offs and offers start with a list of equipment. */
+export const needsList = (intent: Intent | "") =>
+  intent === "pickup" || intent === "dropoff" || intent === "offer";
+
+/** The equipment chips, for everything but bins, events and plain questions. */
+export const showsItems = (intent: Intent | "") => intent !== "question" && intent !== "bins";
 
 export const items: { id: ItemId; label: string; icon: IconName }[] = [
   ...accepted.map(({ id, name, icon }) => ({ id, label: name, icon })),
@@ -45,12 +50,14 @@ export function readMessage(input: unknown): Message {
   const text = (key: keyof typeof limits) =>
     typeof raw[key] === "string" ? raw[key].trim().slice(0, limits[key]) : "";
   const oneLine = (key: keyof typeof limits) => text(key).replace(/\s+/g, " ");
+  const intent = intents.find(({ id }) => id === raw.intent)?.id ?? "";
 
   return {
-    intent: intents.find(({ id }) => id === raw.intent)?.id ?? "",
-    items: Array.isArray(raw.items)
-      ? items.map(({ id }) => id).filter((id) => (raw.items as unknown[]).includes(id))
-      : [],
+    intent,
+    items:
+      showsItems(intent) && Array.isArray(raw.items)
+        ? items.map(({ id }) => id).filter((id) => (raw.items as unknown[]).includes(id))
+        : [],
     details: text("details"),
     name: oneLine("name"),
     email: oneLine("email"),
@@ -80,22 +87,13 @@ export function subjectOf(message: Message): string {
     .map((id) => items.find((item) => item.id === id)?.label)
     .filter(Boolean)
     .join(", ");
-  const kinds = { pickup: "Pickup", estimate: "Estimate", dropoff: "Drop-off", question: "Question" };
-  const kind = kinds[message.intent || "question"];
+  const kind = intents.find(({ id }) => id === (message.intent || "question"))?.subject;
 
   return `${kind}${what ? `: ${what}` : ""}${message.name ? ` (${message.name})` : ""}`;
 }
 
 export function bodyOf(message: Message): string {
-  return [
-    message.details,
-    "",
-    message.name,
-    message.email,
-    message.phone,
-  ]
-    .join("\n")
-    .trim();
+  return [message.details, "", message.name, message.email, message.phone].join("\n").trim();
 }
 
 /** Opens the visitor's own email app with everything already filled in. */

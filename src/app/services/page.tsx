@@ -2,51 +2,79 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icon";
+import { Greeting } from "@/components/mascot/Greeting";
+import { Scene } from "@/components/mascot/Scene";
 import { accepted, refused, services, type Service } from "@/content/recycling";
+import { local, site, textTo } from "@/content/site";
 import styles from "./services.module.css";
 
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Pickup, data destruction, buyback and recycling for old laptops, servers, iPads and network gear, with the full list of what we take.",
+    "Free drop-off and pickup, collection bins, recycling days, data wiping, hard drive destruction and cash for old electronics in Springfield, Virginia.",
   alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {
+  const { number } = site.phones[0];
+
   return (
     <div className="wrap page">
       <div className={styles.intro}>
-        <h1 className="title">What we do with old electronics</h1>
-        <p className="lead muted">
-          We collect it, destroy the data, and pay you for what still has value. The rest is
-          recycled, free of charge.
-        </p>
+        <div>
+          <h1 className="title">Everything we do with old electronics</h1>
+          <p className="lead muted">
+            Drop it off, have it picked up, or fill one of our bins. We clear the data, pay you for
+            what still has value, and recycle the rest.
+          </p>
+        </div>
+        <Greeting>Hi, I’m Hy. Scroll down, and I’ll show you how each one works.</Greeting>
       </div>
 
+      <nav className={styles.jump} aria-label="Services on this page">
+        <ul>
+          {services.map(({ id, name }) => (
+            <li key={id}>
+              <a href={`#${id}`}>{name}</a>
+            </li>
+          ))}
+          <li>
+            <a href="#take">What we buy</a>
+          </li>
+        </ul>
+      </nav>
+
       <div className={styles.list}>
-        {services.map((service, index) => (
-          <ServicePanel key={service.id} service={service} first={index === 0} />
+        {services.map((service) => (
+          <ServicePanel key={service.id} service={service} />
         ))}
       </div>
 
       <section id="take" className={styles.take} aria-labelledby="take-name">
         <div className={styles.head}>
           <h2 id="take-name" className="heading">
-            What we take
+            What we buy
           </h2>
           <p className="muted">
-            Working or broken, any brand. If it isn’t on the list, <Link href="/contact?i=question">ask us</Link>.
+            Any brand, any age. We’ll make you an offer, and every hard drive is wiped or destroyed.
           </p>
         </div>
         <ul className={styles.accepted}>
-          {accepted.map(({ id, name, examples, icon }) => (
+          {accepted.map(({ id, name, examples, note, icon }) => (
             <li key={id}>
               <span className="disc">
                 <Icon name={icon} />
               </span>
               <div>
                 <h3>{name}</h3>
-                <p className="muted">{examples}</p>
+                <p className="muted">
+                  {examples}
+                  {note && (
+                    <>
+                      . <strong>{note}</strong>
+                    </>
+                  )}
+                </p>
               </div>
             </li>
           ))}
@@ -54,13 +82,14 @@ export default function ServicesPage() {
 
         <div className={styles.refused}>
           <div>
-            <h2 className={styles.small}>What we can’t take</h2>
+            <h2 className={styles.small}>What we don’t buy</h2>
             <p className="muted">
-              These need a specialist. Your city or county can tell you who collects them.
+              Not sure about something? <a href={textTo(number)}>Text us a photo</a> at{" "}
+              <span className={styles.phone}>{local(number)}</span>.
             </p>
           </div>
           <ul>
-            {refused.map(({ name, icon }) => (
+            {refused.map(({ name, examples, icon }) => (
               <li key={name}>
                 <span className={`disc ${styles.no}`}>
                   <Icon name={icon} />
@@ -68,7 +97,10 @@ export default function ServicesPage() {
                     <Icon name="plus" />
                   </span>
                 </span>
-                {name}
+                <div>
+                  <h3>{name}</h3>
+                  <p className="muted">{examples}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -90,31 +122,29 @@ export default function ServicesPage() {
   );
 }
 
-function ServicePanel({ service, first }: { service: Service; first: boolean }) {
-  const { id, name, icon, text, listTitle, list, photo, photoAlt, focus, link } = service;
+function ServicePanel({ service }: { service: Service }) {
+  const { id, name, text, listTitle, list, link } = service;
 
   return (
     <section id={id} className={styles.panel} aria-labelledby={`${id}-name`}>
-      <div className={styles.photo}>
-        <Image
-          src={photo}
-          alt={photoAlt}
-          sizes="(max-width: 64rem) 94vw, 40vw"
-          style={{ objectPosition: focus }}
-          loading={first ? "eager" : "lazy"}
-        />
+      <div className={styles.art}>
+        {"scene" in service ? (
+          <Scene id={service.scene} />
+        ) : (
+          <Image
+            src={service.photo}
+            alt={service.photoAlt}
+            sizes="(max-width: 64rem) 94vw, 40vw"
+            style={{ objectPosition: service.focus }}
+          />
+        )}
       </div>
 
       <div className={styles.body}>
         <div>
-          <div className={styles.name}>
-            <span className="disc">
-              <Icon name={icon} />
-            </span>
-            <h2 id={`${id}-name`} className="heading">
-              {name}
-            </h2>
-          </div>
+          <h2 id={`${id}-name`} className="heading">
+            {name}
+          </h2>
           <p className={styles.text}>{text}</p>
         </div>
 

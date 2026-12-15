@@ -10,6 +10,7 @@ import {
   items,
   mailtoFor,
   needsList,
+  showsItems,
   readMessage,
   type Errors,
   type Field,
@@ -98,9 +99,7 @@ export function ContactForm({
           <Icon name="check" />
         </span>
         <h2 className="heading">Sent</h2>
-        <p className="lead muted">
-          Your message is with us. We will reply to {progress.replyTo}.
-        </p>
+        <p className="lead muted">Your message is with us. We will reply to {progress.replyTo}.</p>
       </div>
     );
   }
@@ -135,7 +134,7 @@ export function ContactForm({
         <FieldError field="intent" errors={errors} />
       </fieldset>
 
-      {intent !== "question" && (
+      {showsItems(intent) && (
         <fieldset>
           <legend className={styles.label}>What is it?</legend>
           <div className={styles.choices}>
@@ -167,13 +166,16 @@ export function ContactForm({
               any stairs.
             </p>
           )}
-          {intent === "estimate" && (
+          {intent === "offer" && (
             <p>
               Make, model and how many, as far as you know. Say if anything is cracked or won’t
               switch on.
             </p>
           )}
           {intent === "dropoff" && <p>A rough list is fine: what it is, and how many.</p>}
+          {intent === "bins" && (
+            <p>Where it is, roughly how many people would use it, and the dates that suit you.</p>
+          )}
         </div>
         <textarea
           id="details"
@@ -245,7 +247,8 @@ export function ContactForm({
             <div className={styles.failed}>
               <p>
                 That didn’t send. Nothing you wrote is lost: email it to us instead and it will
-                already be filled in, or call <a href={dial(site.phones[0].number)}>{site.phones[0].number}</a>.
+                already be filled in, or call{" "}
+                <a href={dial(site.phones[0].number)}>{site.phones[0].number}</a>.
               </p>
               <a className="button light" href={progress.mailto}>
                 Email it instead

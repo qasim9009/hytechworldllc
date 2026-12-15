@@ -1,11 +1,59 @@
-.intro > * + * {
+.intro {
+  display: grid;
+  gap: 2rem;
+}
+
+.intro :global(.lead) {
   margin-top: 1.25rem;
+}
+
+/* ------------------------------------------------------------ jump links */
+
+/* On phones, one row to swipe, out to the edges of the screen. */
+.jump ul {
+  display: flex;
+  gap: 0.5rem;
+  margin: 2rem calc(var(--margin) * -1) 0;
+  padding-inline: var(--margin);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.jump ul::-webkit-scrollbar {
+  display: none;
+}
+
+.jump li {
+  flex: none;
+}
+
+.jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.jump a:active {
+  background: var(--soft);
+}
+
+@media (hover: hover) {
+  .jump a:hover {
+    background: var(--soft);
+  }
 }
 
 .list {
   display: grid;
   gap: clamp(1rem, 2vw, 1.75rem);
-  margin-top: clamp(2.25rem, 5vw, 4.5rem);
+  margin-top: clamp(2rem, 4vw, 3.5rem);
 }
 
 /* The photograph sits just inside the panel, its corners drawn to match. */
@@ -16,17 +64,27 @@
   padding: var(--inset);
   border-radius: var(--round-card);
   background: var(--soft);
+  scroll-margin-top: 1rem;
 }
 
-.photo {
+/* Hy's scene, or a photograph, on white. Off screen, it isn't drawn at all. */
+.art {
   position: relative;
-  aspect-ratio: 16 / 10;
+  display: grid;
+  align-items: end;
+  aspect-ratio: 3 / 2;
   overflow: hidden;
   border-radius: calc(var(--round-card) - var(--inset));
-  background: var(--shade);
+  background: var(--white);
+  content-visibility: auto;
 }
 
-.photo img {
+.art svg {
+  width: 100%;
+  height: auto;
+}
+
+.art img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -50,12 +108,6 @@
   display: flex;
   align-items: center;
   gap: 1rem;
-}
-
-.panel :global(.disc) {
-  width: 3.5rem;
-  height: 3.5rem;
-  background: var(--white);
 }
 
 .text {
@@ -121,9 +173,15 @@
   line-height: 1.3;
 }
 
-.accepted p {
+.accepted p,
+.refused li p {
   font-size: 0.9375rem;
   line-height: 1.4;
+}
+
+.accepted strong {
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .refused {
@@ -143,18 +201,28 @@
   font-size: 0.9375rem;
 }
 
+.small + p a {
+  text-underline-offset: 0.2em;
+}
+
+.phone {
+  white-space: nowrap;
+}
+
 .refused ul {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.25rem 1rem;
+  gap: 1.25rem;
 }
 
 .refused li {
-  display: grid;
-  align-content: start;
-  gap: 0.625rem;
-  font-size: 0.9375rem;
-  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.refused h3 {
+  font-size: 1.0625rem;
+  line-height: 1.3;
 }
 
 .no {
@@ -210,6 +278,13 @@
 }
 
 @media (min-width: 48rem) {
+  .jump ul {
+    flex-wrap: wrap;
+    margin-inline: 0;
+    padding-inline: 0;
+    overflow: visible;
+  }
+
   .body {
     padding: 2.25rem 2rem 2rem;
   }
@@ -233,7 +308,12 @@
   }
 
   .refused ul {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .refused li {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
   .flyer {
@@ -249,8 +329,18 @@
     grid-template-columns: 5fr 7fr;
   }
 
-  .photo {
-    min-height: 28rem;
+  .intro {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: end;
+    gap: 3rem;
+  }
+
+  .panel {
+    scroll-margin-top: 6.5rem;
+  }
+
+  .art {
+    min-height: 22rem;
     aspect-ratio: auto;
   }
 
@@ -272,7 +362,7 @@
 
 @media (min-width: 80rem) {
   .accepted {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .accepted li {

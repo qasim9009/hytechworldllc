@@ -3,9 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ContactRows } from "@/components/ContactRows";
 import { Icon } from "@/components/Icon";
+import { Greeting } from "@/components/mascot/Greeting";
+import { Scene } from "@/components/mascot/Scene";
 import { Quote } from "@/components/Quote";
-import { accepted, customers, papers, questions, steps } from "@/content/recycling";
-import { dial, site } from "@/content/site";
+import { accepted, customers, papers, questions, scenes, steps } from "@/content/recycling";
+import { dial, site, textTo } from "@/content/site";
 import { testimonials } from "@/content/testimonials";
 import box from "@/images/box.jpg";
 import ipads from "@/images/ipads.jpg";
@@ -44,8 +46,8 @@ export default function HomePage() {
             Get money back.
           </h1>
           <p className={styles.lead}>
-            New equipment leaves a closet full of the old. We collect it, destroy the data, list
-            every item by serial number, and pay you for what still has value.
+            Drop it off, have us pick it up, or fill one of our collection bins. We destroy the
+            data, and pay you for what still has value.
           </p>
           <div className={styles.actions}>
             <Link className="button light" href="/contact?i=pickup">
@@ -77,17 +79,8 @@ export default function HomePage() {
               />
             </div>
             <div>
-              <Image
-                src={ipads}
-                alt=""
-                sizes="(max-width: 64rem) 46vw, 24vw"
-                loading="eager"
-              />
-              <Image
-                src={older}
-                alt=""
-                sizes="(max-width: 64rem) 46vw, 24vw"
-              />
+              <Image src={ipads} alt="" sizes="(max-width: 64rem) 46vw, 24vw" loading="eager" />
+              <Image src={older} alt="" sizes="(max-width: 64rem) 46vw, 24vw" />
             </div>
           </div>
           <ul className={styles.chips}>
@@ -108,19 +101,46 @@ export default function HomePage() {
       </section>
 
       <div className={styles.sheet}>
+        <section className="wrap" aria-labelledby="ways">
+          <div className={styles.ways}>
+            <h2 id="ways" className="heading">
+              Every way to clear out old electronics
+            </h2>
+            <Greeting>
+              Hi, I’m Hy. From one phone to a whole data center, here is everything we do.
+            </Greeting>
+          </div>
+          <ul className={styles.scenes}>
+            {scenes.map(({ id, scene, name, short }) => (
+              <li key={id}>
+                <div className={styles.stage}>
+                  <Scene id={scene} decorative />
+                </div>
+                <h3>
+                  <Link href={`/services#${id}`}>{name}</Link>
+                </h3>
+                <p className="muted">{short}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section className="wrap" aria-labelledby="take">
           <div className={styles.row}>
             <h2 id="take" className={styles.small}>
-              What we take
+              What we buy
             </h2>
             <Link className={styles.more} href="/services#take">
               See the full list
             </Link>
           </div>
+          <p className={styles.any}>
+            Any brand, any age, working or broken. We’ll make you an offer.
+          </p>
           <ul className={styles.grid}>
             {accepted.map(({ id, short, icon }) => (
               <li key={id}>
-                <Link href={`/contact?i=pickup&item=${id}`}>
+                <Link href={`/contact?i=offer&item=${id}`}>
                   <span className={`disc ${styles.round}`}>
                     <Icon name={icon} />
                   </span>
@@ -129,6 +149,13 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+          <p className={styles.not}>
+            <Icon name="hazard" />
+            <span>
+              We don’t buy TVs, large appliances or hazardous waste. Not sure?{" "}
+              <a href={textTo(number)}>Text us a photo</a>.
+            </span>
+          </p>
         </section>
 
         <section className="wrap" aria-labelledby="how">
@@ -159,9 +186,7 @@ export default function HomePage() {
             <h2 id="who" className="heading">
               From one office to a whole district
             </h2>
-            <p className="muted">
-              Ten laptops or ten pallets, it starts with the same message.
-            </p>
+            <p className="muted">Ten laptops or ten pallets, it starts with the same message.</p>
           </div>
           <ul className={styles.customers}>
             {customers.map(({ name, text, icon }) => (

@@ -11,9 +11,9 @@ export const site = {
   /** The small line under the name at the top of every page. */
   tagline: "Electronics recycling",
   description:
-    "HyTechWorldLLC collects old laptops, iPads, servers and other IT equipment in Springfield, Virginia. We destroy the data, pay for what still has value and recycle the rest.",
+    "HyTechWorldLLC recycles old electronics in Springfield, Virginia: free drop-off and pickup, collection bins, recycling days, data wiping and hard drive destruction. We pay for what still has value and recycle the rest.",
 
-  /** The live address. Shared links and the flyer's QR code point here. */
+  /** The live address. Shared links point here. */
   url: "https://www.hytechworldllc.com",
 
   /** The round call button and the flyer use the first number. */
@@ -40,5 +40,10 @@ export const nav: { href: string; label: string; icon: IconName }[] = [
 
 /** Drops the spaces from a number so phones can dial it. */
 export const dial = (number: string) => `tel:${number.replace(/[^\d+]/g, "")}`;
+/** Opens a text message to the number, for sending a photo. */
+export const textTo = (number: string) => `sms:${number.replace(/[^\d+]/g, "")}`;
+/** A US number the way people at home write it: +1 703 927 8354 becomes (703) 927-8354. */
+export const local = (number: string) =>
+  number.replace(/^\+1\D*(\d{3})\D*(\d{3})\D*(\d{4})$/, "($1) $2-$3");
 export const emailHref = `mailto:${site.email}`;
 export const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(site.address.join(", "))}`;
