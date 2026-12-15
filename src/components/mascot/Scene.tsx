@@ -114,7 +114,7 @@ function Pickup() {
       />
       <rect x="151" y="66" width="9" height="108" fill="#cdd8d1" />
       <g style={{ "--letters": tone.ink } as CSSProperties}>
-        <Logo x={190} y={90} width={84} height={52} />
+        <Logo name="truck" x={190} y={90} width={84} height={52} />
       </g>
       <path d="M300 92H330C338 92 344 98 347 106L354 126V178H300Z" fill={tone.green} />
       <path d="M308 100H328C333 100 336 104 338 109L342 124H308Z" fill="#cfe6d6" />

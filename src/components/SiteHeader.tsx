@@ -11,7 +11,7 @@ export function SiteHeader() {
   return (
     <header className={`wrap ${styles.header}`}>
       <Link href="/" className={styles.brand}>
-        <Logo className={styles.logo} />
+        <Logo name="header" className={styles.logo} />
         <span>
           <span className={styles.name}>{site.name}</span>{" "}
           <span className={styles.tagline}>{site.tagline}</span>

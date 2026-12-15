@@ -110,7 +110,7 @@ export default function FlyerPage() {
 
             <div className={styles.foot}>
               <div className={styles.company}>
-                <Logo />
+                <Logo name="flyer" />
                 <p>
                   HyTech World <span>LLC</span>
                 </p>

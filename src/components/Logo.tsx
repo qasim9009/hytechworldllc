@@ -37,9 +37,12 @@ const letters =
  * The letters are silver, as in the original. That would vanish on white, so a
  * light background sets `--letters` to a color that can be read there.
  */
-export function Logo(props: ComponentProps<"svg">) {
-  // The header and the flyer can be on one page, so each needs its own names.
-  const id = useId();
+export function Logo({ name, ...props }: ComponentProps<"svg"> & { name: string }) {
+  // Every copy needs gradients of its own. `name` keeps them apart even after a
+  // move between pages, where React can give two copies the same useId. If the
+  // flyer borrowed the header's, it would print blank, since printing hides the
+  // header and everything in it.
+  const id = name + useId();
 
   return (
     <svg viewBox="0 0 972 602" aria-hidden="true" {...props}>
