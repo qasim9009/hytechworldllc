@@ -54,8 +54,9 @@ export default function HomePage() {
             Electronics recycling in {site.place}
           </p>
           <h1>
-            Recycle old tech. <br />
-            <span className={styles.lime}>Get cash for it.</span>
+            When It Comes to <br />
+            Cash for Tech, <br />
+            <span className={styles.lime}>We Mean Business.</span>
           </h1>
           <p className={styles.lead}>
             We pick it up for free, and wipe or destroy every hard drive. Cash for what still has
