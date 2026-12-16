@@ -7,7 +7,7 @@ import { site } from "@/content/site";
  * the server (which never trusts the browser).
  */
 
-export type Intent = "pickup" | "dropoff" | "offer" | "bins" | "question";
+export type Intent = "pickup" | "offer" | "question";
 export type ItemId = AcceptedId | "other";
 
 export type Message = {
@@ -24,18 +24,15 @@ export type Errors = Partial<Record<Field, string>>;
 
 export const intents: { id: Intent; label: string; subject: string }[] = [
   { id: "pickup", label: "Book a pickup", subject: "Pickup" },
-  { id: "dropoff", label: "Drop it off", subject: "Drop-off" },
   { id: "offer", label: "Get an offer", subject: "Offer" },
-  { id: "bins", label: "Bin or recycling day", subject: "Bin or recycling day" },
   { id: "question", label: "Ask a question", subject: "Question" },
 ];
 
-/** Pickups, drop-offs and offers start with a list of equipment. */
-export const needsList = (intent: Intent | "") =>
-  intent === "pickup" || intent === "dropoff" || intent === "offer";
+/** Pickups and offers start with a list of equipment. */
+export const needsList = (intent: Intent | "") => intent === "pickup" || intent === "offer";
 
-/** The equipment chips, for everything but bins, events and plain questions. */
-export const showsItems = (intent: Intent | "") => intent !== "question" && intent !== "bins";
+/** The equipment chips, for everything but plain questions. */
+export const showsItems = (intent: Intent | "") => intent !== "question";
 
 export const items: { id: ItemId; label: string; icon: IconName }[] = [
   ...accepted.map(({ id, name, icon }) => ({ id, label: name, icon })),

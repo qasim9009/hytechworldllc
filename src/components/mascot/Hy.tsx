@@ -26,8 +26,8 @@ export const tone = {
   line: "#d5ded8",
 };
 
-export type Pose = "stand" | "wave" | "carry" | "hold" | "point" | "thumb" | "lift";
-export type Item = "box" | "bills" | "clipboard" | "flag";
+export type Pose = "stand" | "wave" | "hold" | "point" | "thumb" | "lift";
+export type Item = "bills" | "clipboard";
 type Side = "left" | "right";
 type Arm = { d: string; hand: [number, number] };
 
@@ -40,10 +40,6 @@ const down: Record<Side, Arm> = {
 const arms: Record<Pose, Record<Side, Arm>> = {
   stand: down,
   wave: { left: down.left, right: { d: "M83 90C94 86 99 76 99 64", hand: [99, 60] } },
-  carry: {
-    left: { d: "M37 90C30 96 31 104 38 109", hand: [39, 110] },
-    right: { d: "M83 90C90 96 89 104 82 109", hand: [81, 110] },
-  },
   hold: {
     left: { d: "M37 90C30 95 31 101 39 104", hand: [41, 104] },
     right: { d: "M83 90C90 95 89 101 81 104", hand: [79, 104] },
@@ -73,7 +69,6 @@ const digits: Partial<Record<Pose, { side: Side; d: string }>> = {
 type Props = {
   pose?: Pose;
   item?: Item;
-  walk?: boolean;
   /** Inside a scene: the middle of Hy's feet, the ground he stands on, and his width. */
   cx?: number;
   ground?: number;
@@ -91,7 +86,6 @@ type Props = {
 export function Hy({
   pose = "stand",
   item,
-  walk,
   cx,
   ground,
   size = 120,
@@ -105,7 +99,6 @@ export function Hy({
       ? {}
       : { x: cx - size / 2, y: ground - 150 * k, width: size, height: 160 * k };
   const set = arms[pose];
-  const shared = pose === "carry" || pose === "hold";
 
   const hand = (side: Side) => {
     const digit = digits[pose];
@@ -136,12 +129,12 @@ export function Hy({
       {...(label ? { role: "img", "aria-label": label } : { "aria-hidden": true })}
     >
       <ellipse cx="60" cy="152" rx="28" ry="4" opacity="0.1" />
-      <g className={walk ? styles.walking : undefined}>
-        <g className={styles.legL}>
+      <g>
+        <g>
           <rect x="47" y="120" width="10" height="22" rx="5" fill={tone.limb} />
           <rect x="40" y="138" width="19" height="11" rx="5.5" fill={tone.deep} />
         </g>
-        <g className={styles.legR}>
+        <g>
           <rect x="63" y="120" width="10" height="22" rx="5" fill={tone.limb} />
           <rect x="61" y="138" width="19" height="11" rx="5.5" fill={tone.deep} />
         </g>
@@ -190,7 +183,7 @@ export function Hy({
             strokeLinecap="round"
           />
 
-          {shared ? (
+          {pose === "hold" ? (
             <>
               {line("left")}
               {line("right")}
@@ -205,7 +198,6 @@ export function Hy({
                 className={moving[pose]?.side === side ? moving[pose].className : undefined}
               >
                 {line(side)}
-                {item && pose === "lift" && side === "right" && <Thing item={item} />}
                 {hand(side)}
               </g>
             ))
@@ -219,16 +211,6 @@ export function Hy({
 /** What Hy carries, drawn where his hands are. */
 function Thing({ item }: { item: Item }) {
   switch (item) {
-    case "box":
-      return (
-        <g>
-          <rect x="45" y="89" width="22" height="12" rx="2" fill="#8ea3ad" />
-          <rect x="47.5" y="91.5" width="17" height="9" rx="1" fill="#cfe1e9" />
-          <rect x="36" y="98" width="48" height="28" rx="3" fill={tone.card} />
-          <rect x="36" y="98" width="48" height="7" rx="3" fill={tone.cardShade} />
-          <rect x="57" y="98" width="6" height="28" fill={tone.tape} />
-        </g>
-      );
     case "bills":
       return (
         <g>
@@ -275,18 +257,6 @@ function Thing({ item }: { item: Item }) {
               />
             </g>
           ))}
-        </g>
-      );
-    case "flag":
-      return (
-        <g>
-          <path d="M92 66V5" stroke="#8b6a47" strokeWidth="2.5" strokeLinecap="round" />
-          <g className={styles.flag}>
-            <path d="M93 6H123L117 14.5 123 23H93Z" fill={tone.face} />
-            <text x="106" y="17.6" className={styles.flagText}>
-              FREE
-            </text>
-          </g>
         </g>
       );
   }

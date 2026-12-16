@@ -51,3 +51,17 @@
   line-height: 1.2;
   letter-spacing: -0.026em;
 }
+
+/* The one that leads the homepage's three. */
+.dark {
+  background: var(--dark);
+  color: var(--white);
+}
+
+.dark .detail {
+  color: rgb(255 255 255 / 0.8);
+}
+
+.dark .sample {
+  color: var(--ink);
+}

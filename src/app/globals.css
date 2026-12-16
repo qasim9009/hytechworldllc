@@ -11,7 +11,7 @@
   --alert: #a12d1c;
   --shade: #5f8a72; /* behind photographs while they load */
   --dark: #1d4a33; /* the deep green of the dark panels */
-  --lime: #a8ec2d; /* the bright green of the logo, only ever on dark green */
+  --lime: #a8ec2d; /* the bright green of the logo: on dark green, and the moving banner */
 
   --sans: var(--font-aileron), "Helvetica Neue", Helvetica, Arial, sans-serif;
 
@@ -23,7 +23,6 @@
   --size-small: 0.875rem;
 
   --margin: clamp(1.25rem, 3.2vw, 3rem);
-  --round-sheet: clamp(2.125rem, 1.7rem + 1.7vw, 3.25rem);
   --round-card: clamp(1.25rem, 1rem + 0.9vw, 2rem);
   --section: clamp(4.5rem, 3rem + 5vw, 8rem);
 
@@ -67,14 +66,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   overflow-wrap: break-word;
-}
-
-/* Everything below the flyer strip. The header is placed against its top. */
-.site {
-  position: relative;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
 }
 
 main {

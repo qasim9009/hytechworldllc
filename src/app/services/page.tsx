@@ -11,12 +11,12 @@ import styles from "./services.module.css";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Free drop-off and pickup, collection bins, recycling days, data wiping, hard drive destruction and cash for old electronics in Springfield, Virginia.",
+    "Free pickup, data wiping, hard drive destruction and cash for old electronics in Springfield, Virginia.",
   alternates: { canonical: "/services" },
 };
 
 export default function ServicesPage() {
-  const { number } = site.phones[0];
+  const number = site.phone;
 
   return (
     <div className="wrap page">
@@ -24,8 +24,7 @@ export default function ServicesPage() {
         <div>
           <h1 className="title">Everything we do with old electronics</h1>
           <p className="lead muted">
-            Drop it off, have it picked up, or fill one of our bins. We clear the data, pay you for
-            what still has value, and recycle the rest.
+            We pick it up, clear the data, pay you for what still has value, and recycle the rest.
           </p>
         </div>
         <Greeting>Hi, I’m Hy. Scroll down, and I’ll show you how each one works.</Greeting>

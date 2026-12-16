@@ -9,7 +9,7 @@ import styles from "./contact.module.css";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Book a pickup for your old IT equipment, ask what it is worth, or arrange a drop-off with HyTechWorldLLC.",
+    "Book a free pickup for your old IT equipment, or ask HyTechWorldLLC what it is worth.",
   alternates: { canonical: "/contact" },
 };
 

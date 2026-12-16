@@ -2,22 +2,20 @@ import { dial, emailHref, mapHref, site } from "@/content/site";
 import { Icon } from "./Icon";
 import styles from "./ContactRows.module.css";
 
-/** Phone numbers, email and address, plus the hours once they are filled in. */
+/** Phone, email and address, plus the hours once they are filled in. */
 export function ContactRows() {
   return (
     <ul className={styles.rows}>
-      {site.phones.map(({ where, number }) => (
-        <li key={number}>
-          <a className={styles.row} href={dial(number)}>
-            <span className="disc">
-              <Icon name="call" />
-            </span>
-            <span>
-              <span className={styles.label}>{where} number</span> {number}
-            </span>
-          </a>
-        </li>
-      ))}
+      <li>
+        <a className={styles.row} href={dial(site.phone)}>
+          <span className="disc">
+            <Icon name="call" />
+          </span>
+          <span>
+            <span className={styles.label}>Phone</span> {site.phone}
+          </span>
+        </a>
+      </li>
       <li>
         <a className={styles.row} href={emailHref}>
           <span className="disc">

@@ -6,8 +6,6 @@ import { NavLinks } from "./NavLinks";
 import styles from "./SiteHeader.module.css";
 
 export function SiteHeader() {
-  const { number } = site.phones[0];
-
   return (
     <header className={`wrap ${styles.header}`}>
       <Link href="/" className={styles.brand}>
@@ -25,9 +23,9 @@ export function SiteHeader() {
       <Link href="/contact?i=pickup" className={`button ${styles.book}`}>
         Book a pickup
       </Link>
-      <a href={dial(number)} className={`disc ${styles.call}`}>
+      <a href={dial(site.phone)} className={`disc ${styles.call}`}>
         <Icon name="call" />
-        <span className="visuallyHidden">Call {number}</span>
+        <span className="visuallyHidden">Call {site.phone}</span>
       </a>
     </header>
   );

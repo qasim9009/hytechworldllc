@@ -3,15 +3,11 @@ import { Logo } from "@/components/Logo";
 import { Hy, tone } from "./Hy";
 import styles from "./mascot.module.css";
 
-export type SceneId =
-  "dropoff" | "pickup" | "bins" | "event" | "wipe" | "shred" | "cash" | "papers";
+export type SceneId = "pickup" | "wipe" | "shred" | "cash" | "papers";
 
 /** What each scene shows, for screen readers. */
 const labels: Record<SceneId, string> = {
-  dropoff: "Hy, our robot, carries a box of old electronics from a car to our door.",
-  pickup: "Hy gives a thumbs-up while boxes roll up a ramp into our truck.",
-  bins: "Old phones and laptops drop into a collection bin while Hy points at it.",
-  event: "Hy waves a flag at a recycling day tent while boxes pile up on the table.",
+  pickup: "Hy, our robot, gives a thumbs-up while boxes roll up a ramp into our truck.",
   wipe: "A laptop wipes its drive and shows a tick, while Hy points at it.",
   shred: "Hy drops a hard drive into a shredder, and shreds fall out below.",
   cash: "Hy holds banknotes beside a stack of old laptops, with more notes floating up.",
@@ -63,42 +59,6 @@ function Box({ x, y, w = 22, h = 18 }: { x: number; y: number; w?: number; h?: n
   );
 }
 
-function Dropoff() {
-  return (
-    <>
-      <rect x="262" y="36" width="98" height="170" fill="#dce8df" />
-      <rect x="270" y="60" width="84" height="22" rx="11" fill={tone.deep} />
-      <text x="312" y="75" className={styles.sign}>
-        DROP-OFF
-      </text>
-      <rect x="284" y="96" width="56" height="110" rx="4" fill={tone.green} />
-      <rect x="294" y="108" width="36" height="26" rx="3" fill="#bfe0c9" />
-      <circle cx="330" cy="158" r="3" fill={tone.shell} />
-      <circle cx="274" cy="150" r="4" fill={tone.face} stroke={tone.deep} strokeWidth="1.5" />
-
-      <path d="M139 127 176 104 181 110 146 133Z" fill="#93a8b3" />
-      <path
-        d="M14 192V172C14 164 19 159 27 157L54 152 74 130C78 126 83 124 89 124H128C135 124 140 127 143 133L152 151C158 153 162 158 162 165V192Z"
-        fill="#a9bcc6"
-      />
-      <path
-        d="M62 151 78 132H104V151ZM110 132H127C131 132 134 134 136 138L142 151H110Z"
-        fill="#e3eef3"
-      />
-      <Box x={132} y={139} w={22} h={16} />
-      <rect x="10" y="186" width="156" height="8" rx="4" fill="#8299a5" />
-      <rect x="14" y="166" width="8" height="6" rx="2" fill="#f6e7a1" />
-      <rect x="155" y="160" width="7" height="10" rx="2" fill="#e88a7d" />
-      <Wheel cx={46} cy={196} />
-      <Wheel cx={128} cy={196} />
-
-      <g className={styles.across}>
-        <Hy pose="carry" item="box" walk cx={198} ground={210} size={92} />
-      </g>
-    </>
-  );
-}
-
 function Pickup() {
   return (
     <>
@@ -128,155 +88,6 @@ function Pickup() {
         </g>
       ))}
       <Hy pose="thumb" cx={58} ground={210} size={96} />
-    </>
-  );
-}
-
-function Bins() {
-  const id = useId();
-  return (
-    <>
-      <path d="M24 206 20 180H52L48 206Z" fill={tone.metal} />
-      <path
-        d="M36 180C31 164 23 156 13 151 26 150 34 159 36 170 37 155 43 144 54 138 50 152 43 164 38 180Z"
-        fill={tone.greenSoft}
-      />
-
-      <rect x="134" y="86" width="82" height="120" rx="12" fill={tone.green} />
-      <rect x="141" y="96" width="6" height="100" rx="3" fill="#fff" opacity="0.14" />
-      <rect x="128" y="74" width="94" height="16" rx="8" fill={tone.deep} />
-      <rect x="150" y="79" width="50" height="6" rx="3" fill="#0d2418" />
-      <rect x="150" y="98" width="50" height="20" rx="4" fill={tone.shell} />
-      <text x="175" y="111.5" className={styles.label}>
-        E-WASTE
-      </text>
-      <clipPath id={`${id}window`}>
-        <rect x="148" y="128" width="54" height="64" rx="6" />
-      </clipPath>
-      <rect x="148" y="128" width="54" height="64" rx="6" fill="#0d2418" />
-      <g clipPath={`url(#${id}window)`}>
-        <g className={styles.fill}>
-          <rect x="150" y="182" width="28" height="7" rx="2" fill={tone.metal} />
-          <rect
-            x="173"
-            y="175"
-            width="26"
-            height="7"
-            rx="2"
-            fill="#8ea3ad"
-            transform="rotate(-8 186 178)"
-          />
-          <rect
-            x="154"
-            y="163"
-            width="9"
-            height="15"
-            rx="2"
-            fill="#4a5a52"
-            transform="rotate(-14 158 170)"
-          />
-          <rect
-            x="184"
-            y="158"
-            width="9"
-            height="15"
-            rx="2"
-            fill="#33413a"
-            transform="rotate(10 188 165)"
-          />
-          <path
-            d="M163 160c5-7 11 5 17-2"
-            fill="none"
-            stroke="#e88a7d"
-            strokeWidth="2.2"
-            strokeLinecap="round"
-          />
-          <rect
-            x="166"
-            y="146"
-            width="22"
-            height="7"
-            rx="2"
-            fill={tone.metal}
-            transform="rotate(6 177 150)"
-          />
-        </g>
-      </g>
-
-      <g className={styles.drop} style={n(0)}>
-        <rect x="170" y="8" width="10" height="17" rx="2" fill="#33413a" />
-        <rect x="171.5" y="10" width="7" height="12" rx="1" fill="#86b6c9" />
-      </g>
-      <g className={styles.drop} style={n(1)}>
-        <rect x="163" y="12" width="24" height="15" rx="2" fill="#8ea3ad" />
-        <rect x="165.5" y="14.5" width="19" height="10" rx="1" fill="#cfe1e9" />
-      </g>
-      <g className={styles.drop} style={n(2)}>
-        <path
-          d="M166 18c4-8 12-8 14 0s-10 8-6 0 12-8 14 0"
-          fill="none"
-          stroke="#e88a7d"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-        />
-      </g>
-
-      <Hy pose="point" cx={288} ground={210} size={96} />
-    </>
-  );
-}
-
-function Event() {
-  return (
-    <>
-      <rect y="206" width="360" height="34" fill="#d9e3dc" />
-      {[52, 142, 232, 322].map((x) => (
-        <rect key={x} x={x} y="214" width="3" height="20" rx="1.5" fill="#fff" opacity="0.85" />
-      ))}
-      <path d="M40 104V206M196 104V206" stroke={tone.steel} strokeWidth="3" />
-      <path d="M28 98 118 58 208 98Z" fill={tone.green} />
-      <path d="M118 58 58 98H88ZM118 58 148 98H178Z" fill={tone.greenSoft} />
-      <rect x="28" y="96" width="180" height="15" fill={tone.shell} />
-      <path
-        d="M28 111a7.5 7.5 0 0 0 15 0 7.5 7.5 0 0 0 15 0 7.5 7.5 0 0 0 15 0 7.5 7.5 0 0 0 15 0 7.5 7.5 0 0 0 15 0 7.5 7.5 0 0 0 15 0 7.5 7.5 0 0 0 15 0 7.5 7.5 0 0 0 15 0 7.5 7.5 0 0 0 15 0 7.5 7.5 0 0 0 15 0 7.5 7.5 0 0 0 15 0 7.5 7.5 0 0 0 15 0Z"
-        fill={tone.shell}
-      />
-      <text x="118" y="107" className={styles.label}>
-        RECYCLING DAY
-      </text>
-
-      <rect x="56" y="166" width="124" height="7" rx="2" fill={tone.metal} />
-      <path d="M64 173V206M172 173V206" stroke={tone.steel} strokeWidth="3" />
-      <g className={styles.pop} style={n(0)}>
-        <Box x={64} y={144} w={28} h={22} />
-      </g>
-      <g className={styles.pop} style={n(1)}>
-        <rect x="100" y="134" width="36" height="25" rx="3" fill="#3d4a44" />
-        <rect x="103" y="137" width="30" height="19" rx="1" fill="#86b6c9" />
-        <rect x="114" y="159" width="8" height="7" fill="#3d4a44" />
-      </g>
-      <g className={styles.pop} style={n(2)}>
-        <rect x="142" y="158" width="30" height="8" rx="2" fill="#8ea3ad" />
-        <rect x="145" y="152" width="24" height="6" rx="2" fill={tone.metal} />
-      </g>
-
-      <path d="M222 206 232 158H262L272 206" fill="none" stroke={tone.steel} strokeWidth="3" />
-      <rect
-        x="226"
-        y="154"
-        width="42"
-        height="36"
-        rx="4"
-        fill={tone.shell}
-        stroke={tone.line}
-        strokeWidth="1.5"
-      />
-      <rect x="226" y="154" width="42" height="11" rx="4" fill={tone.green} />
-      <text x="247" y="184" className={styles.big}>
-        SAT
-      </text>
-
-      <Hy pose="lift" item="flag" cx={306} ground={210} size={92} />
     </>
   );
 }
@@ -510,10 +321,7 @@ function Papers() {
 }
 
 const drawings: Record<SceneId, () => React.JSX.Element> = {
-  dropoff: Dropoff,
   pickup: Pickup,
-  bins: Bins,
-  event: Event,
   wipe: Wipe,
   shred: Shred,
   cash: Cash,

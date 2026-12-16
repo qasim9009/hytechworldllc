@@ -10,11 +10,11 @@ import shelves from "@/images/shelves.jpg";
  * Everything the website and the flyer say about the recycling itself.
  *
  * CHECK WITH THE COMPANY: every line has to be something it really does, above
- * all free drop-off and pickup, collection bins, recycling days, hard drive
- * destruction, the certificates, and paying for equipment.
+ * all free pickup, hard drive destruction, the certificates, and paying for
+ * equipment.
  */
 
-const phone = local(site.phones[0].number);
+const phone = local(site.phone);
 
 export type AcceptedId =
   | "computers"
@@ -108,6 +108,26 @@ export const accepted: {
   },
 ];
 
+/** What rolls past in the banner on the homepage. All of it is on the list above. */
+export const rolling = [
+  "Laptops",
+  "iPhones",
+  "Servers",
+  "iPads",
+  "Switches & routers",
+  "MacBooks",
+  "SSDs & RAM",
+  "Chromebooks",
+  "Game consoles",
+  "Desktops",
+  "Printers",
+  "Cameras",
+  "Firewalls",
+  "VR headsets",
+  "Tablets",
+  "Smart speakers",
+];
+
 /** What we don't buy, also from the flyer. */
 export const refused: { name: string; examples: string; icon: IconName }[] = [
   { name: "All TVs", examples: "Flat-screen, CRT, plasma, any size or age", icon: "tube" },
@@ -126,8 +146,8 @@ export const steps: { title: string; text: string; icon: IconName }[] = [
     icon: "list",
   },
   {
-    title: "We collect it, or you bring it",
-    text: "Pickup is free: we come to you, load it and take it away. Or drop it off with us in Springfield.",
+    title: "We come and get it",
+    text: "Pickup is free. We come to you, load it and take it away.",
     icon: "truck",
   },
   {
@@ -159,11 +179,7 @@ export const leaders: (Customer & { photo: StaticImageData; photoAlt: string; po
       icon: "office",
       photo: shelves,
       photoAlt: "Warehouse shelves stacked with closed business laptops",
-      points: [
-        "Free pickup from your office",
-        "Every drive wiped or destroyed",
-        "A certificate for your records",
-      ],
+      points: ["Free pickup from your office", "Every drive wiped or destroyed"],
       next: { label: "Get an offer", href: "/contact?i=offer" },
     },
     {
@@ -180,9 +196,9 @@ export const leaders: (Customer & { photo: StaticImageData; photoAlt: string; po
 export const customers: Customer[] = [
   {
     name: "Homes",
-    text: "A drawer of old phones, or a garage full of computers. Drop it off, or we come and get it.",
+    text: "A drawer of old phones, or a garage full of computers. We come and get it, and pay for what still has value.",
     icon: "home",
-    next: { label: "Drop it off", href: "/contact?i=dropoff" },
+    next: { label: "Get a cash offer", href: "/contact?i=offer" },
   },
   {
     name: "Law and finance",
@@ -204,9 +220,9 @@ export const customers: Customer[] = [
   },
   {
     name: "Property managers",
-    text: "A collection bin for your tenants, emptied when it’s full, or a recycling day in the parking lot.",
-    icon: "bin",
-    next: { label: "Ask about a bin", href: "/contact?i=bins" },
+    text: "Old electronics your tenants leave behind, from one storage room or a whole building. We come and get them.",
+    icon: "key",
+    next: { label: "Plan a pickup", href: "/contact?i=pickup" },
   },
   {
     name: "Warehouses and data centers",
@@ -216,34 +232,11 @@ export const customers: Customer[] = [
   },
 ];
 
-export const papers: { name: string; text: string; icon: IconName }[] = [
-  {
-    name: "A list of every item",
-    text: "Make, model and serial number.",
-    icon: "list",
-  },
-  {
-    name: "Certificates",
-    text: "For the data destroyed and the equipment recycled.",
-    icon: "certificate",
-  },
-  {
-    name: "What it sold for",
-    text: "Which items had value, and what you were paid.",
-    icon: "money",
-  },
-  {
-    name: "Who had it, and when",
-    text: "Each step from your door to the end.",
-    icon: "truck",
-  },
-];
-
 export const questions: { ask: string; answer: string }[] = [
   {
     ask: "What does it cost?",
     answer:
-      "Pickup is free, and so is dropping off. If your equipment still has value, we pay you for it. We don’t buy TVs, large appliances or hazardous waste.",
+      "Pickup is free. If your equipment still has value, we pay you for it. We don’t buy TVs, large appliances or hazardous waste.",
   },
   {
     ask: "How much will I get for it?",
@@ -258,12 +251,7 @@ export const questions: { ask: string; answer: string }[] = [
   {
     ask: "Is there a minimum?",
     answer:
-      "Not for drop-off: bring even a single phone. Call or text first, so someone is there to meet you. For a pickup, tell us roughly what you have, and we will plan it with you.",
-  },
-  {
-    ask: "Can we have a collection bin, or a recycling day?",
-    answer:
-      "Yes. Tell us where you are, roughly how many people would use it, and the dates that suit you. We bring the bin or the truck, and a flyer to spread the word.",
+      "Tell us roughly what you have and where it is, and we will plan the pickup with you. Not sure it is enough? Ask us anyway.",
   },
   {
     ask: "Not sure if you take something?",
@@ -304,21 +292,6 @@ export type Service = Art & {
 
 export const services: Service[] = [
   {
-    id: "dropoff",
-    scene: "dropoff",
-    name: "Free drop-off",
-    short: "Bring it to us in Springfield, from one phone to a full car.",
-    text: "Bring your old electronics to us in Springfield, Virginia, from a single phone to a car full of computers. Call or text before you come, so someone is ready to meet you and help you unload.",
-    listTitle: "Good to know",
-    list: [
-      "No minimum: even one phone",
-      "We help you unload",
-      "Every drive wiped or destroyed",
-      "We pay for what still has value",
-    ],
-    link: { label: "Plan a drop-off", href: "/contact?i=dropoff" },
-  },
-  {
     id: "pickup",
     scene: "pickup",
     name: "Free pickup",
@@ -332,36 +305,6 @@ export const services: Service[] = [
       "Any days that don’t suit you",
     ],
     link: { label: "Book a pickup", href: "/contact?i=pickup" },
-  },
-  {
-    id: "bins",
-    scene: "bins",
-    name: "Collection bins",
-    short: "A bin in your lobby. Everyone fills it, and we empty it.",
-    text: "For offices, schools and apartment buildings. We put a collection bin in your lobby or break room, everyone drops their old devices in, and we empty it when it’s full.",
-    listTitle: "How it works",
-    list: [
-      "We bring the bin and set it up",
-      "Phones, laptops, cables, chargers and more",
-      "We empty it when it’s full",
-      "Drives inside are wiped or destroyed",
-    ],
-    link: { label: "Ask about a bin", href: "/contact?i=bins" },
-  },
-  {
-    id: "events",
-    scene: "event",
-    name: "Recycling days",
-    short: "Host a recycling day, and we bring the truck.",
-    text: "Host a recycling day for your school, church, office park or neighborhood. People drive up with their old electronics, and our team loads it all onto the truck.",
-    listTitle: "What we bring",
-    list: [
-      "A truck, and people to load it",
-      "A flyer to spread the word",
-      "A list of what was collected",
-      "Data destruction for every drive",
-    ],
-    link: { label: "Plan a recycling day", href: "/contact?i=bins" },
   },
   {
     id: "wiping",
@@ -441,7 +384,7 @@ export const services: Service[] = [
   },
 ];
 
-/** The eight that Hy acts out, for the homepage. */
+/** The ones that Hy acts out, for the homepage. */
 export const scenes = services.flatMap((service) =>
   "scene" in service ? [{ ...service, scene: service.scene }] : [],
 );

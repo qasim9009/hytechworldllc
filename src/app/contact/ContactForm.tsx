@@ -172,10 +172,6 @@ export function ContactForm({
               switch on.
             </p>
           )}
-          {intent === "dropoff" && <p>A rough list is fine: what it is, and how many.</p>}
-          {intent === "bins" && (
-            <p>Where it is, roughly how many people would use it, and the dates that suit you.</p>
-          )}
         </div>
         <textarea
           id="details"
@@ -248,7 +244,7 @@ export function ContactForm({
               <p>
                 That didn’t send. Nothing you wrote is lost: email it to us instead and it will
                 already be filled in, or call{" "}
-                <a href={dial(site.phones[0].number)}>{site.phones[0].number}</a>.
+                <a href={dial(site.phone)}>{site.phone}</a>.
               </p>
               <a className="button light" href={progress.mailto}>
                 Email it instead

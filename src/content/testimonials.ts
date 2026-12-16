@@ -4,8 +4,11 @@
  * BEFORE LAUNCH: every entry below is a made-up sample that shows how the page
  * will look. Each one carries `sample: true`, which prints a "Sample" tag next
  * to it on the site. Replace them with words your customers really said (and
- * agreed to have published), then delete the `sample: true` line. The first real
- * one also appears on the homepage.
+ * agreed to have published), then delete the `sample: true` line.
+ *
+ * The first three real ones also appear on the homepage, above "How it works".
+ * Until there is one, that section shows the samples on your own computer only:
+ * the live homepage leaves it out.
  */
 export type Testimonial = {
   quote: string;
@@ -31,9 +34,9 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      "I brought in a box of phones and cables I had moved from house to house for ten years.",
+      "They picked up a box of phones and cables I had moved from house to house for ten years.",
     name: "Customer name",
-    detail: "Home drop-off",
+    detail: "Home pickup",
     sample: true,
   },
   {
@@ -46,7 +49,7 @@ export const testimonials: Testimonial[] = [
     quote:
       "They said straight away what they could not take, so I did not carry an old TV down three floors for nothing.",
     name: "Customer name",
-    detail: "Home drop-off",
+    detail: "Home pickup",
     sample: true,
   },
 ];

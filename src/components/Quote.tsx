@@ -1,11 +1,15 @@
 import type { Testimonial } from "@/content/testimonials";
 import styles from "./Quote.module.css";
 
-export function Quote({ testimonial, large }: { testimonial: Testimonial; large?: boolean }) {
+type Props = { testimonial: Testimonial; large?: boolean; dark?: boolean };
+
+export function Quote({ testimonial, large, dark }: Props) {
   const { quote, name, detail, sample } = testimonial;
 
   return (
-    <figure className={`${styles.quote} ${large ? styles.large : ""}`}>
+    <figure
+      className={`${styles.quote} ${large ? styles.large : ""} ${dark ? styles.dark : ""}`}
+    >
       <blockquote>
         <p>{quote}</p>
       </blockquote>

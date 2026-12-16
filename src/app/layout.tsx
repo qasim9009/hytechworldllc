@@ -1,7 +1,6 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { FlyerBar } from "@/components/FlyerBar";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/content/site";
@@ -31,7 +30,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f1f6f2",
+  themeColor: "#ffffff",
   colorScheme: "light",
 };
 
@@ -42,14 +41,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a className="button skip" href="#main">
           Skip to content
         </a>
-        <FlyerBar />
-        <div className="site">
-          <SiteHeader />
-          <main id="main" tabIndex={-1}>
-            {children}
-          </main>
-          <SiteFooter />
-        </div>
+        <SiteHeader />
+        <main id="main" tabIndex={-1}>
+          {children}
+        </main>
+        <SiteFooter />
       </body>
     </html>
   );

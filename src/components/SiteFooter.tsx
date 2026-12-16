@@ -7,11 +7,9 @@ export function SiteFooter() {
     <footer className={styles.footer}>
       <div className={`wrap ${styles.inner}`}>
         <ul className={styles.contact}>
-          {site.phones.map(({ number }) => (
-            <li key={number}>
-              <a href={dial(number)}>{number}</a>
-            </li>
-          ))}
+          <li>
+            <a href={dial(site.phone)}>{site.phone}</a>
+          </li>
           <li>
             <a href={emailHref}>{site.email}</a>
           </li>

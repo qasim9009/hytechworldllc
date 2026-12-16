@@ -2,7 +2,6 @@ import {
   accepted,
   customers,
   leaders,
-  papers,
   questions,
   refused,
   services,
@@ -22,15 +21,15 @@ import { dial, emailHref, local, mapHref, site, textTo } from "@/content/site";
  * changes, Hy changes with it.
  *
  * TO TEACH HY SOMETHING NEW, add a topic to `extra`: the words people might
- * use, and the answer. A phrase of several words ("drop off") counts for more
- * than a single word ("drop"). Another name for something we buy goes in
+ * use, and the answer. A phrase of several words ("hard drive") counts for more
+ * than a single word ("drive"). Another name for something we buy goes in
  * `buys`, further down.
  */
 export const extra: Topic[] = [
   // {
   //   keys: ["parking", "where do i park"],
   //   answer: "The answer, in plain words.",
-  //   links: [{ label: "Plan a drop-off", href: "/contact?i=dropoff" }],
+  //   links: [{ label: "Write to us", href: "/contact?i=question" }],
   // },
 ];
 
@@ -57,7 +56,7 @@ export type Thing = {
   note?: string;
 };
 
-const phone = site.phones[0].number;
+const { phone } = site;
 const us = local(phone);
 
 const call: Link = { label: `Call ${us}`, href: dial(phone) };
@@ -65,7 +64,6 @@ const photo: Link = { label: "Text us a photo", href: textTo(phone) };
 const email: Link = { label: "Email us", href: emailHref };
 const write: Link = { label: "Write to us", href: "/contact?i=question" };
 const pickup: Link = { label: "Book a free pickup", href: "/contact?i=pickup" };
-const dropoff: Link = { label: "Plan a drop-off", href: "/contact?i=dropoff" };
 const offer: Link = { label: "Get a cash offer", href: "/contact?i=offer" };
 
 /** "All TVs" becomes "TVs", and "Large appliances" "large appliances". */
@@ -94,7 +92,7 @@ const service = (id: string, keys: string[], next?: string[]): Topic[] =>
 
 /** Hy's first words in the chat window. */
 export const hello =
-  "Hi, I’m Hy! Ask me about pickups, drop-off, what we buy, or how we keep your data safe.";
+  "Hi, I’m Hy! Ask me about pickups, what we buy, what it’s worth, or how we keep your data safe.";
 
 /** The questions Hy suggests when nothing better comes to mind. */
 export const starters = [
@@ -121,7 +119,7 @@ export const unknown = (what: string): Topic => ({
 
 /** "Do you take laptops?", about things on our lists. */
 export function verdict(yes: Thing[], no: Thing[]): Topic {
-  const paid = "Pickup and drop-off are free, and if it still has value, we pay you for it.";
+  const paid = "Pickup is free, and if it still has value, we pay you for it.";
   const [one] = yes;
   const take = !one
     ? ""
@@ -176,7 +174,7 @@ export const topics: Topic[] = [
   // ------------------------------------------------------------ small talk
   {
     keys: ["hi", "hello", "hey", "hiya", "howdy", "yo", "good morning", "good afternoon", "good evening", "salam", "assalamualaikum"],
-    answer: "Hi there! Ask me about pickups, drop-off, what we buy, or how your data is destroyed.",
+    answer: "Hi there! Ask me about pickups, what we buy, what it’s worth, or how your data is destroyed.",
   },
   {
     keys: ["how are you", "how r u", "how is it going", "how are things", "whats up", "sup"],
@@ -220,26 +218,24 @@ export const topics: Topic[] = [
   // -------------------------------------------------------- where and when
   {
     keys: ["where", "address", "located", "location", "directions", "map", "find you", "where are you", "where is it", "where can i", "where do i", "your office", "your shop", "your warehouse", "your location", "your address", "springfield", "visit", "shop", "store"],
-    answer: `We’re at ${site.address.slice(0, 2).join(", ")}. Call or text ${us} before you come, so someone is ready to meet you.`,
-    links: [{ label: "Open the map", href: mapHref }, dropoff],
-    next: ["Is there a minimum?", "What do you buy?"],
+    answer: `We’re at ${site.address.slice(0, 2).join(", ")}. You don’t have to bring us anything, though: we come to you, and pickup is free.`,
+    links: [pickup, { label: "Open the map", href: mapHref }],
+    next: ["Where do you collect?", "What do you buy?"],
   },
   {
     keys: ["hours", "open", "opening", "closing", "closed", "when", "today", "tomorrow", "weekend", "weekday", "saturday", "sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "what time", "time"],
-    answer: site.hours
-      ? `We’re open ${site.hours}. Call or text ${us} before you come, so someone is ready to meet you.`
-      : `Call or text ${us} before you come, and we’ll tell you when someone can meet you.`,
-    links: [call, dropoff],
+    answer: `${site.hours ? `We’re open ${site.hours}. ` : ""}Tell us which days suit you when you book, or call or text ${us}, and we’ll find a day for your pickup.`,
+    links: [pickup, call],
   },
   {
-    keys: ["contact", "phone number", "your number", "number", "call", "email", "e mail", "mail", "reach", "get in touch", "whatsapp", "text you", "uae"],
-    answer: `Call or text ${us}, or email ${site.email}.${site.phones[1] ? ` From the UAE: ${site.phones[1].number}.` : ""}`,
+    keys: ["contact", "phone number", "your number", "number", "call", "email", "e mail", "mail", "reach", "get in touch", "whatsapp", "text you"],
+    answer: `Call or text ${us}, or email ${site.email}.`,
     links: [call, email, write],
   },
 
   // ----------------------------------------------------- prices and money
   {
-    keys: ["cost", "pricing", "fee", "charge", "free", "expensive", "cheap", "do i have to pay", "do i pay", "have to pay", "pay anything", "is it free", "is pickup free", "how much does it cost", "how much do you charge", "do you charge", "charge for", "is there a fee", "how much is pickup", "how much for pickup", "how much does pickup", "how much to recycle", "how much to drop", "how much to pick"],
+    keys: ["cost", "pricing", "fee", "charge", "free", "expensive", "cheap", "do i have to pay", "do i pay", "have to pay", "pay anything", "is it free", "is pickup free", "how much does it cost", "how much do you charge", "do you charge", "charge for", "is there a fee", "how much is pickup", "how much for pickup", "how much does pickup", "how much to recycle", "how much to pick"],
     answer: faq("What does it cost?"),
     links: [pickup],
     next: ["How much will I get?", "What do you buy?", "What don’t you buy?"],
@@ -270,32 +266,33 @@ export const topics: Topic[] = [
     "Is pickup free?",
     "Where do you collect?",
   ]),
-  ...service("dropoff", ["drop", "drop off", "dropoff", "drop it off", "bring", "bring it", "come by", "walk in", "deliver", "drop by"], [
-    "Where are you?",
-    "Is there a minimum?",
-  ]),
+  {
+    keys: ["drop", "drop off", "dropoff", "can i drop", "drop it off", "drop them off", "bring", "can i bring", "bring it", "bring them", "come by", "walk in", "deliver", "ship", "mail it", "drop by"],
+    answer: "No need: we come to you. Pickup is free, so just tell us what you have and where it is.",
+    links: [pickup],
+    next: ["Where do you collect?", "How much will I get?"],
+  },
   {
     keys: ["minimum", "just one", "only one", "single", "one phone", "one item", "one laptop", "small amount", "few items", "how many", "too small", "too few"],
     answer: faq("Is there a minimum?"),
-    links: [dropoff, pickup],
+    links: [pickup, photo],
   },
   {
     keys: ["where do you collect", "area", "service area", "cover", "how far", "come to", ...places, ...places.flatMap((place) => [`in ${place}`, `to ${place}`]), "travel", "near me", "nearby", "my area", "zip", "outside", "local"],
     answer: faq("Where do you collect?"),
     links: [pickup],
   },
-  ...service("bins", ["bin", "collection bin", "lobby", "break room", "apartment building", "employees"], [
-    "Can we host a recycling day?",
-    "Is pickup free?",
-  ]),
-  ...service("events", ["recycling day", "recycling event", "event", "collection day", "collection drive", "recycling drive", "community", "church", "neighborhood", "host", "fundraiser"], [
-    "Can we have a collection bin?",
-    "Where do you collect?",
-  ]),
+  {
+    // Two things we don't do, and people still ask for.
+    keys: ["bin", "a bin", "collection bin", "recycling bin", "recycling day", "recycling event", "event", "collection day", "collection drive", "recycling drive", "host", "host a", "host an", "can we host", "waste event", "fundraiser"],
+    answer: "We don’t do that one. What we do is free pickup: tell us what you have and where it is, and we come and get it.",
+    links: [pickup],
+    next: ["Where do you collect?", "What do you buy?"],
+  },
   {
     keys: ["book", "booking", "schedule", "appointment", "arrange", "request", "sign up", "set up", "get started", "start", "how do i start", "next step"],
     answer: `Just tell us what you have. ${steps[0]?.text ?? ""}`,
-    links: [pickup, dropoff, offer],
+    links: [pickup, offer],
   },
   {
     keys: ["how does it work", "how does this work", "how it works", "process", "steps", "what happens", "procedure", "how do i recycle", "how to recycle", "how can i recycle", "want to recycle", "need to recycle", "get rid of", "dispose", "disposal", "throw away", "clear out", "clean out", "cleanout"],
@@ -320,9 +317,8 @@ export const topics: Topic[] = [
   ]),
   {
     keys: ["certificate", "certificate of destruction", "proof", "paperwork", "documentation", "document", "report", "records", "audit", "auditor", "serial number", "chain of custody", "list of items"],
-    answer:
-      "Auditors want to know where every machine went. It is free for businesses: ask when you book, and we will have it ready.",
-    list: papers.map(({ name, text }) => `${name}: ${text}`),
+    answer: "You can have a certificate that lists every drive we wiped or destroyed. Offices and data centers get all of these:",
+    list: services.find(({ id }) => id === "business")?.list,
     links: [{ label: "Offices and data centers", href: "/services#business" }],
   },
   {

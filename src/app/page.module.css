@@ -1,12 +1,21 @@
 /*
- * The deep green stays put, the words and the offer scroll over it, and the
- * white sheet slides up over both, like the opening screen of an app.
+ * The deep green stays put and the words and the offer scroll over it. Then the
+ * moving banner slides up over both, with the rest of the page behind it.
  */
+.home {
+  position: relative;
+}
+
+/* As tall as the page, so the green stops with it and never covers the footer. */
+.behind {
+  position: absolute;
+  inset: 0;
+}
+
 .wall {
   position: sticky;
   top: 0;
   height: 100lvh;
-  margin-bottom: -100lvh;
   overflow: hidden;
   background:
     radial-gradient(56rem 38rem at 88% -6%, rgb(168 236 45 / 0.2), transparent 62%),
@@ -28,7 +37,7 @@
   position: relative;
   display: grid;
   gap: 2.75rem;
-  padding-block: 6rem calc(var(--round-sheet) + 2.5rem);
+  padding-block: 6rem 3.5rem;
   color: var(--white);
 }
 
@@ -363,7 +372,7 @@
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: clamp(2.5rem, 5vw, 6rem);
-    padding-block: clamp(7rem, 5.5rem + 2.4vw, 9rem) calc(var(--round-sheet) + 3rem);
+    padding-block: clamp(7rem, 5.5rem + 2.4vw, 9rem) clamp(3.5rem, 5vw, 5rem);
   }
 
   .words h1 {
@@ -385,14 +394,68 @@
   }
 }
 
+/* ------------------------------------------------------- the moving banner */
+
+.band {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  overflow: hidden;
+  border-block: 2px solid #0a1f13;
+  background: var(--lime);
+  color: #0a1f13;
+  font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.6875rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.band ul {
+  flex: none;
+  display: flex;
+}
+
+.band li {
+  display: flex;
+  align-items: center;
+  padding-block: 0.8em;
+}
+
+/* A diamond after each. */
+.band li::after {
+  content: "";
+  width: 0.46em;
+  height: 0.46em;
+  margin-inline: 1.05em;
+  border-radius: 0.12em;
+  background: currentColor;
+  rotate: 45deg;
+}
+
+/* Each copy moves by its own width, and then the first is where the second was. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .band ul {
+    animation: pass 48s linear infinite;
+  }
+
+  .band:hover ul {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes pass {
+  to {
+    translate: -100% 0;
+  }
+}
+
 /* ------------------------------------------------------------------- sheet */
 
 .sheet {
   position: relative;
   z-index: 2;
-  margin-top: calc(var(--round-sheet) * -1);
-  padding-top: 1.75rem;
-  border-radius: var(--round-sheet) var(--round-sheet) 0 0;
+  padding-top: clamp(3rem, 2.25rem + 2.4vw, 4.75rem);
   background: var(--white);
 }
 
@@ -408,6 +471,37 @@
 .head p {
   max-width: 30em;
   text-wrap: pretty;
+}
+
+/* --------------------------------------------------------------- the flyer */
+
+.handout {
+  display: grid;
+  gap: 2rem;
+  padding: clamp(1.75rem, 1rem + 3.4vw, 4.5rem) clamp(1.25rem, 0.5rem + 3.4vw, 4.5rem);
+  border-radius: var(--round-card);
+  background: #e6f2df;
+}
+
+.handout > div p {
+  max-width: 26em;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* The flyer fits itself to the width of this. */
+.pinned {
+  display: block;
+  container-type: inline-size;
+  text-decoration: none;
+  transition:
+    rotate 0.5s var(--ease),
+    scale 0.5s var(--ease);
+}
+
+.pinned > article {
+  box-shadow: 0 1rem 2rem -0.5rem rgb(10 38 24 / 0.28);
 }
 
 /* ------------------------------------------------------------ what we take */
@@ -592,6 +686,51 @@
   }
 }
 
+/* ------------------------------------------------------- what customers say */
+
+/* On phones, a row to swipe through, like the scenes. One alone takes it all. */
+.said {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(86%, 24rem);
+  gap: 0.75rem;
+  margin: 1.75rem calc(var(--margin) * -1) 0;
+  padding-inline: var(--margin);
+  scroll-padding-inline: var(--margin);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.said::-webkit-scrollbar {
+  display: none;
+}
+
+.said li {
+  scroll-snap-align: start;
+}
+
+.said:has(> :only-child) {
+  grid-auto-columns: 100%;
+}
+
+/* A quotation mark over each, only for show. */
+.said blockquote::before {
+  content: "“";
+  content: "“" / "";
+  display: block;
+  height: 0.45em;
+  font-size: 3.5em;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--green);
+}
+
+.said li:first-child blockquote::before {
+  color: var(--lime);
+}
+
 /* ------------------------------------------------------------ how it works */
 
 .steps {
@@ -607,15 +746,25 @@
   gap: 0.875rem;
 }
 
-/* The line that joins the numbers. */
-.steps li:not(:last-child)::before {
+/*
+ * The line that joins the numbers, and over it the same line in green, as long as
+ * the page has been scrolled. `--at` is how many steps along it is: see Road.tsx.
+ */
+.steps li:not(:last-child)::before,
+.steps li:not(:last-child)::after {
   content: "";
   position: absolute;
   top: 2.75rem;
   bottom: -0.75rem;
-  left: 1.375rem;
-  width: 1px;
-  background: #bcd0c3;
+  left: calc(1.375rem - 1.5px);
+  width: 3px;
+  background: #d3e0d8;
+}
+
+.steps li:not(:last-child)::after {
+  background: var(--green);
+  scale: 1 clamp(0, var(--at, 0) - var(--i), 1);
+  transform-origin: top;
 }
 
 .step {
@@ -624,7 +773,8 @@
   background: var(--white);
 }
 
-.steps li:first-child .step {
+.steps li:first-child .step,
+.steps li[data-on] .step {
   border-color: var(--green);
   background: var(--green);
   color: var(--white);
@@ -647,16 +797,14 @@
 }
 
 .card h3,
-.tile h3,
-.papers h3 {
+.tile h3 {
   font-size: clamp(1.125rem, 1.05rem + 0.3vw, 1.3125rem);
   line-height: 1.25;
   letter-spacing: -0.016em;
 }
 
 .card p,
-.tile p,
-.papers li p {
+.tile p {
   margin-top: 0.3rem;
   font-size: 0.9375rem;
   line-height: 1.45;
@@ -946,64 +1094,6 @@
   color: rgb(255 255 255 / 0.88);
 }
 
-/* --------------------------------------------------------------- paperwork */
-
-.papers {
-  padding: clamp(1.75rem, 1rem + 3.4vw, 4.5rem) clamp(1.25rem, 0.5rem + 3.4vw, 4.5rem);
-  border-radius: var(--round-card);
-  background: var(--dark);
-  color: var(--white);
-}
-
-.papers .head p {
-  color: rgb(255 255 255 / 0.88);
-}
-
-.papers ul {
-  display: grid;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-
-/* Sheets of paper with the corner turned down. */
-.papers li {
-  --fold: 1.75rem;
-
-  position: relative;
-  padding: 1.375rem 1.5rem 2rem;
-  background:
-    linear-gradient(to top right, #cfddd3 50%, transparent 50%) 100% 0 / var(--fold) var(--fold)
-      no-repeat,
-    repeating-linear-gradient(transparent 0 1.6875rem, rgb(42 125 80 / 0.09) 1.6875rem 1.75rem) 0
-      0.5rem,
-    var(--white);
-  clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
-  color: var(--ink);
-  rotate: -1.2deg;
-}
-
-.papers li:nth-child(2) {
-  rotate: 1deg;
-}
-
-.papers li:nth-child(3) {
-  rotate: -0.5deg;
-}
-
-.papers li:nth-child(4) {
-  rotate: 0.8deg;
-}
-
-.papers svg {
-  width: 1.75rem;
-  height: 1.75rem;
-  color: var(--icon);
-}
-
-.papers h3 {
-  margin-top: 1.25rem;
-}
-
 /* ------------------------------------------------------------ two decades */
 
 .years {
@@ -1021,10 +1111,6 @@
 
 .years p {
   margin-block: 1.125rem 1.75rem;
-}
-
-.said > :global(.button) {
-  margin-top: 1rem;
 }
 
 /* --------------------------------------------------------------- questions */
@@ -1157,13 +1243,21 @@
 }
 
 @media (min-width: 48rem) {
-  .sheet {
-    padding-top: 2.25rem;
-  }
-
   .grid {
     grid-template-columns: repeat(9, minmax(0, 1fr));
     margin-top: 1.75rem;
+  }
+
+  .handout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5.5rem);
+  }
+
+  .pinned {
+    width: min(100%, 36rem);
+    justify-self: center;
+    rotate: 1.6deg;
   }
 
   .round {
@@ -1210,16 +1304,6 @@
     margin-top: 2.25rem;
   }
 
-  .papers ul {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1rem, 2vw, 1.75rem);
-    margin-top: 3rem;
-  }
-
-  .papers li {
-    padding-bottom: 3.5rem;
-  }
-
   .close {
     justify-items: center;
     text-align: center;
@@ -1246,8 +1330,8 @@
 
   .scenes {
     grid-auto-flow: row;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(0.625rem, 1.1vw, 1rem);
     margin-inline: 0;
     padding-inline: 0;
     overflow: visible;
@@ -1255,6 +1339,15 @@
 
   .actions {
     margin-top: 2rem;
+  }
+
+  /* Side by side, however many there are. */
+  .said {
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 1rem;
+    margin: 2.25rem 0 0;
+    padding: 0;
+    overflow: visible;
   }
 
   .head {
@@ -1281,13 +1374,19 @@
     gap: 1.125rem;
   }
 
-  .steps li:not(:last-child)::before {
-    top: 1.375rem;
+  .steps li:not(:last-child)::before,
+  .steps li:not(:last-child)::after {
+    top: calc(1.375rem - 1.5px);
     right: calc(clamp(1rem, 1.6vw, 1.5rem) * -1);
     bottom: auto;
     left: 2.75rem;
     width: auto;
-    height: 1px;
+    height: 3px;
+  }
+
+  .steps li:not(:last-child)::after {
+    scale: clamp(0, var(--at, 0) - var(--i), 1) 1;
+    transform-origin: left;
   }
 
   .card {
@@ -1343,10 +1442,6 @@
     padding: 1.75rem 1.75rem 1.5rem;
   }
 
-  .papers ul {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-
   .fates article {
     --inset: 0.75rem;
 
@@ -1372,7 +1467,14 @@
 
 @media (min-width: 80rem) {
   .close > ul {
-    grid-template-columns: repeat(4, auto);
+    grid-template-columns: repeat(3, auto);
     justify-content: center;
+  }
+}
+
+@media (hover: hover) {
+  .pinned:hover {
+    rotate: 0deg;
+    scale: 1.012;
   }
 }

@@ -1,14 +1,19 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 import { ContactRows } from "@/components/ContactRows";
+import { Flyer } from "@/components/Flyer";
 import { Icon } from "@/components/Icon";
+import { Logo } from "@/components/Logo";
 import { Greeting } from "@/components/mascot/Greeting";
 import { HyChat } from "@/components/mascot/HyChat";
 import { Hy } from "@/components/mascot/Hy";
 import { Scene } from "@/components/mascot/Scene";
+import { MessageUs } from "@/components/MessageUs";
 import { Quote } from "@/components/Quote";
-import { accepted, customers, leaders, papers, questions, scenes, steps } from "@/content/recycling";
+import { Road } from "@/components/Road";
+import { accepted, customers, leaders, questions, rolling, scenes, steps } from "@/content/recycling";
 import { hello, starters } from "@/content/hy";
 import { dial, local, site, textTo } from "@/content/site";
 import { testimonials } from "@/content/testimonials";
@@ -22,15 +27,25 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-/** Sample quotes stay on their own page. A real one also appears here. */
-const quote = testimonials.find(({ sample }) => !sample);
+/** The top of this page is dark green, and a phone's status bar follows it. */
+export const viewport: Viewport = { themeColor: "#1f5037" };
+
+/**
+ * The first three real quotes. The samples only fill in while you work on the
+ * site on your own computer, to show what the section looks like.
+ */
+const best = testimonials
+  .filter(({ sample }) => !sample || process.env.NODE_ENV === "development")
+  .slice(0, 3);
 
 export default function HomePage() {
-  const { number } = site.phones[0];
+  const number = site.phone;
 
   return (
-    <div>
-      <div className={styles.wall} data-photo-top />
+    <div className={styles.home}>
+      <div className={styles.behind}>
+        <div className={styles.wall} data-photo-top />
+      </div>
 
       <section className={`wrap ${styles.hero}`}>
         <div className={styles.words}>
@@ -43,8 +58,8 @@ export default function HomePage() {
             <span className={styles.lime}>Get cash for it.</span>
           </h1>
           <p className={styles.lead}>
-            Free pickup, or drop it off in Springfield. Every hard drive wiped or destroyed. Cash
-            for what still has value, and free recycling for the rest.
+            We pick it up for free, and wipe or destroy every hard drive. Cash for what still has
+            value, and free recycling for the rest.
           </p>
           <div className={styles.actions}>
             <Link className={`button ${styles.bright} ${styles.go}`} href="/contact?i=pickup">
@@ -61,7 +76,7 @@ export default function HomePage() {
               <strong>20+</strong> years in electronics
             </li>
             <li>
-              <strong>$0</strong> to pick up or drop off
+              <strong>$0</strong> for pickup at your door
             </li>
             <li>
               <strong>100%</strong> of drives wiped or destroyed
@@ -107,6 +122,17 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* What we buy, rolling past. Two copies, so there is never a gap. */}
+      <div className={styles.band} aria-hidden="true">
+        {[1, 2].map((copy) => (
+          <ul key={copy}>
+            {rolling.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        ))}
+      </div>
+
       <div className={styles.sheet}>
         <section className="wrap" aria-labelledby="ways">
           <div className={styles.ways}>
@@ -133,6 +159,33 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="wrap" aria-labelledby="flyer">
+          <div className={styles.handout}>
+            <div>
+              <h2 id="flyer" className="heading">
+                Our flyer, on one page
+              </h2>
+              <p>
+                What we buy, what we don’t, and how to reach us. Put it up in your break room, front
+                desk or school.
+              </p>
+              <div className={styles.actions}>
+                <Link className={`button ${styles.go}`} href="/flyer">
+                  Open the flyer
+                  <Icon name="arrow" />
+                </Link>
+                <Link className="button light" href="/flyer?print=1">
+                  Print it
+                </Link>
+              </div>
+            </div>
+            {/* The button beside it goes to the same place, so this one is only for a mouse or a finger. */}
+            <Link className={styles.pinned} href="/flyer" tabIndex={-1} aria-hidden="true">
+              <Flyer />
+            </Link>
+          </div>
         </section>
 
         <section className="wrap" aria-labelledby="take">
@@ -168,16 +221,36 @@ export default function HomePage() {
           </p>
         </section>
 
+        {best.length > 0 && (
+          <section className="wrap" aria-labelledby="said">
+            <div className={styles.row}>
+              <h2 id="said" className="heading">
+                What customers say
+              </h2>
+              <Link className={styles.more} href="/testimonials">
+                See them all
+              </Link>
+            </div>
+            <ul className={styles.said}>
+              {best.map((testimonial, index) => (
+                <li key={testimonial.quote}>
+                  <Quote testimonial={testimonial} dark={index === 0} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section className="wrap" aria-labelledby="how">
           <div className={styles.head}>
             <h2 id="how" className="heading">
               How it works
             </h2>
-            <p className="muted">You send one message. The lifting and the paperwork are ours.</p>
+            <p className="muted">You send one message. We do the lifting.</p>
           </div>
-          <ol className={styles.steps}>
+          <Road className={styles.steps}>
             {steps.map(({ title, text, icon }, index) => (
-              <li key={title}>
+              <li key={title} style={{ "--i": index } as CSSProperties}>
                 <span className={`disc ${styles.step}`} aria-hidden="true">
                   {index + 1}
                 </span>
@@ -188,7 +261,7 @@ export default function HomePage() {
                 </div>
               </li>
             ))}
-          </ol>
+          </Road>
         </section>
 
         <section className="wrap" aria-labelledby="who">
@@ -290,34 +363,9 @@ export default function HomePage() {
               </span>
               <h3>Recycled free</h3>
               <p>
-                Older, damaged or home-use equipment rarely sells again. We take it on the same trip
-                anyway. It is sorted and taken apart, so its metal, glass and plastic can be used
-                again.
+                Older or damaged equipment rarely sells again. We take it on the same trip anyway.
               </p>
             </article>
-          </div>
-        </section>
-
-        <section className="wrap" aria-labelledby="papers">
-          <div className={styles.papers}>
-            <div className={styles.head}>
-              <h2 id="papers" className="heading">
-                Paperwork for your records
-              </h2>
-              <p>
-                Auditors want to know where every machine went. It is free for businesses: ask when
-                you book, and we will have it ready.
-              </p>
-            </div>
-            <ul>
-              {papers.map(({ name, text, icon }) => (
-                <li key={name}>
-                  <Icon name={icon} />
-                  <h3>{name}</h3>
-                  <p className="muted">{text}</p>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
@@ -340,15 +388,6 @@ export default function HomePage() {
             </Link>
           </div>
         </section>
-
-        {quote && (
-          <section className={`wrap ${styles.said}`} aria-label="Testimonials">
-            <Quote testimonial={quote} large />
-            <Link className="button quiet" href="/testimonials">
-              More testimonials
-            </Link>
-          </section>
-        )}
 
         <section className={`wrap ${styles.questions}`} aria-labelledby="questions">
           <div>
@@ -393,14 +432,16 @@ export default function HomePage() {
               <Link className="button" href="/contact?i=pickup">
                 Book a pickup
               </Link>
-              <Link className="button light" href="/contact?i=dropoff">
-                Drop it off
+              <Link className="button light" href="/contact?i=offer">
+                Get a cash offer
               </Link>
             </div>
             <ContactRows />
           </div>
         </section>
       </div>
+
+      <MessageUs logo={<Logo name="message" />} />
     </div>
   );
 }

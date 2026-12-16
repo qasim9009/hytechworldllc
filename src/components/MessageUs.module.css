@@ -1,0 +1,257 @@
+/* The messages app's own look: a green square with a white speech bubble. */
+.icon {
+  --side: max(0.875rem, env(safe-area-inset-right));
+
+  position: fixed;
+  z-index: 11;
+  right: var(--side);
+  bottom: calc(5.75rem + env(safe-area-inset-bottom)); /* above the floating menu */
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 1rem;
+  background: linear-gradient(#62ee78, #0cbf2c);
+  box-shadow: 0 0.75rem 1.75rem -0.375rem rgb(6 70 24 / 0.45);
+  cursor: pointer;
+  transition: scale 0.25s var(--ease);
+}
+
+.icon svg {
+  width: 2.375rem;
+  height: 2.375rem;
+  fill: var(--white);
+}
+
+.icon:active {
+  scale: 0.94;
+}
+
+.mouse {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .touch {
+    display: none;
+  }
+
+  .mouse {
+    display: grid;
+  }
+
+  .icon:hover {
+    scale: 1.06;
+  }
+}
+
+/* Browsers too old for the small window go straight to the messages app. */
+@supports not selector(:popover-open) {
+  .mouse,
+  .window {
+    display: none;
+  }
+
+  .touch {
+    display: grid;
+  }
+}
+
+/* -------------------------------------------------------------- the window */
+
+.window {
+  inset: auto max(0.875rem, env(safe-area-inset-right)) 10rem auto;
+  width: min(21rem, 100vw - 1.75rem);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 1.75rem;
+  background: var(--white);
+  box-shadow:
+    0 0 0 1px rgb(19 35 26 / 0.06),
+    0 1.75rem 4rem -0.75rem rgb(10 38 24 / 0.4);
+  color: var(--ink);
+}
+
+.top {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.375rem;
+  padding: 1rem 1rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--soft);
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.face {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  background: var(--dark);
+}
+
+.face svg {
+  width: 2.25rem;
+  height: auto;
+}
+
+.close {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.close svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  rotate: 45deg;
+}
+
+.said {
+  position: relative;
+  width: fit-content;
+  max-width: 84%;
+  margin: 1.125rem 1rem 1.25rem 1.125rem;
+  padding: 0.5625rem 0.875rem;
+  border-radius: 1.125rem 1.125rem 1.125rem 0.25rem;
+  background: #e9ebea;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.write {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-inline: 0.875rem;
+  padding: 0.1875rem;
+  border: 1px solid #c6d2ca;
+  border-radius: 999px;
+}
+
+.write input {
+  flex: 1;
+  min-width: 0;
+  height: 2.25rem;
+  padding: 0 0.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font-size: 1rem;
+}
+
+.write input::placeholder {
+  color: var(--muted);
+}
+
+/* The whole pill lights up, not the field inside it. */
+.write:has(input:focus-visible) {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px var(--green);
+}
+
+.write input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.write button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--white);
+  cursor: pointer;
+}
+
+.write button svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  rotate: -90deg;
+}
+
+.note {
+  padding: 0.75rem 1.25rem 1.125rem;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--muted);
+  text-wrap: balance;
+}
+
+.note b {
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  .close:hover {
+    background: var(--line);
+    color: var(--ink);
+  }
+
+  .write button:hover {
+    background: var(--dark);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .window:popover-open {
+    animation: open 0.28s var(--ease);
+  }
+}
+
+@keyframes open {
+  from {
+    translate: 0 0.75rem;
+    scale: 0.96;
+  }
+}
+
+/* The menu moves to the top of the page, and the button down to the corner. */
+@media (min-width: 48rem) {
+  /* The footer ends above the button, so it never covers a link there. */
+  main:has(.icon) + footer {
+    padding-bottom: 6.5rem;
+  }
+
+  .icon {
+    right: max(1.5rem, env(safe-area-inset-right));
+    bottom: calc(1.5rem + env(safe-area-inset-bottom));
+    width: 3.875rem;
+    height: 3.875rem;
+    border-radius: 1.125rem;
+  }
+
+  .icon svg {
+    width: 2.625rem;
+    height: 2.625rem;
+  }
+
+  .window {
+    right: max(1.5rem, env(safe-area-inset-right));
+    bottom: 6.25rem;
+  }
+}

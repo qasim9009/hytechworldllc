@@ -18,7 +18,7 @@ type Message = { id: number; from: "hy" | "you"; text: string; list?: string[]; 
 let brain: Promise<typeof import("@/lib/hy")> | undefined;
 const wake = () => (brain ??= import("@/lib/hy"));
 
-const phone = site.phones[0].number;
+const { phone } = site;
 
 /** A link in one of Hy's answers: a page of this site, or a call, text, email or map. */
 function Go({ label, href }: HyLink) {
