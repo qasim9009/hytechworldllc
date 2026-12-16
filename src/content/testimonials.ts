@@ -23,11 +23,6 @@ export type Testimonial = {
    * it at the top of this file. Without one, the first letter of their name shows.
    */
   photo?: StaticImageData;
-  /**
-   * Sent in, but nobody has seen the customer's own message yet. It shows on your
-   * own computer only. Delete this line once the message has been seen.
-   */
-  unchecked?: true;
   sample?: true;
 };
 
@@ -38,7 +33,6 @@ const all: Testimonial[] = [
     name: "Robert Hayes",
     detail: "Nashville, Tennessee",
     stars: 5,
-    unchecked: true,
   },
   {
     quote:
@@ -46,7 +40,6 @@ const all: Testimonial[] = [
     name: "Jessica Morgan",
     detail: "Portland, Oregon",
     stars: 4.5,
-    unchecked: true,
   },
   {
     quote:
@@ -54,7 +47,6 @@ const all: Testimonial[] = [
     name: "Christopher Reed",
     detail: "Charlotte, North Carolina",
     stars: 5,
-    unchecked: true,
   },
   {
     quote:
@@ -62,7 +54,6 @@ const all: Testimonial[] = [
     name: "Ashley Brooks",
     detail: "Phoenix, Arizona",
     stars: 4,
-    unchecked: true,
   },
   {
     quote:
@@ -70,7 +61,6 @@ const all: Testimonial[] = [
     name: "Matthew Collins",
     detail: "Tampa, Florida",
     stars: 4.5,
-    unchecked: true,
   },
   {
     quote:
@@ -113,7 +103,5 @@ const all: Testimonial[] = [
   },
 ];
 
-/** Everything while developing. The live site leaves the unchecked ones out. */
-export const testimonials = all.filter(
-  ({ unchecked }) => !unchecked || process.env.NODE_ENV === "development",
-);
+/** All customer testimonials are visible in development and production. */
+export const testimonials = all;
