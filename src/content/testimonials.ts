@@ -1,3 +1,5 @@
+import type { StaticImageData } from "next/image";
+
 /**
  * Testimonials.
  *
@@ -14,6 +16,13 @@ export type Testimonial = {
   quote: string;
   name: string;
   detail: string;
+  /** What they gave, out of 5. Halves are fine: 4.5. */
+  stars?: number;
+  /**
+   * Their own photo, if they sent one for this: put it in `src/images` and import
+   * it at the top of this file. Without one, the first letter of their name shows.
+   */
+  photo?: StaticImageData;
   sample?: true;
 };
 
@@ -23,6 +32,7 @@ export const testimonials: Testimonial[] = [
       "We were closing an office and had a room full of old laptops. One list, one pickup, and the room was empty.",
     name: "Customer name",
     detail: "Office clear-out",
+    stars: 5,
     sample: true,
   },
   {
@@ -30,6 +40,7 @@ export const testimonials: Testimonial[] = [
       "They asked about the hard drives before I did. That told me what I needed to know.",
     name: "Customer name",
     detail: "Clinic, old computers",
+    stars: 4.5,
     sample: true,
   },
   {
@@ -37,12 +48,14 @@ export const testimonials: Testimonial[] = [
       "They picked up a box of phones and cables I had moved from house to house for ten years.",
     name: "Customer name",
     detail: "Home pickup",
+    stars: 4,
     sample: true,
   },
   {
     quote: "We had forty tablets in a closet. Now we have a closet.",
     name: "Customer name",
     detail: "School, retired tablets",
+    stars: 5,
     sample: true,
   },
   {
@@ -50,6 +63,7 @@ export const testimonials: Testimonial[] = [
       "They said straight away what they could not take, so I did not carry an old TV down three floors for nothing.",
     name: "Customer name",
     detail: "Home pickup",
+    stars: 4.5,
     sample: true,
   },
 ];

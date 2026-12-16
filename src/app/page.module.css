@@ -401,9 +401,8 @@
   z-index: 2;
   display: flex;
   overflow: hidden;
-  border-block: 2px solid #0a1f13;
-  background: var(--lime);
-  color: #0a1f13;
+  background: #e6f2df;
+  color: var(--dark);
   font-size: clamp(1.1875rem, 1rem + 0.8vw, 1.6875rem);
   font-weight: 600;
   line-height: 1;
@@ -429,7 +428,7 @@
   height: 0.46em;
   margin-inline: 1.05em;
   border-radius: 0.12em;
-  background: currentColor;
+  background: var(--green);
   rotate: 45deg;
 }
 
@@ -715,8 +714,8 @@
   grid-auto-columns: 100%;
 }
 
-/* A quotation mark over each, only for show. */
-.said blockquote::before {
+/* A quotation mark over each that has no stars, only for show. */
+.said blockquote:first-child::before {
   content: "“";
   content: "“" / "";
   display: block;
@@ -727,7 +726,7 @@
   color: var(--green);
 }
 
-.said li:first-child blockquote::before {
+.said li:first-child blockquote:first-child::before {
   color: var(--lime);
 }
 

@@ -16,9 +16,10 @@ Then open http://localhost:3000
    paying for equipment. The services follow what electronics recyclers usually offer, so every line
    has to be true for this company. The lists of what we buy and don't buy come from the company's
    own flyer.
-2. `src/content/testimonials.ts`: the quotes are samples. Replace them with real ones. The homepage
-   has a section for the first three, above "How it works". It shows the samples on your own
-   computer, and stays hidden on the live site until there is a real one.
+2. `src/content/testimonials.ts`: the quotes are samples. Replace them with real ones. Each can have
+   stars (halves too) and the customer's own photo. The homepage has a section for the first three,
+   above "How it works". It shows the samples on your own computer, and stays hidden on the live site
+   until there is a real one.
 
 ## Change things
 
