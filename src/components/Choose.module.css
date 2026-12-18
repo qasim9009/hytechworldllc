@@ -1,0 +1,185 @@
+/* The field, which says what has been picked. */
+.choose {
+  min-width: 0;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.125rem;
+  padding: 0.5rem 0.875rem 0.5rem 1.25rem;
+  border-radius: 999px;
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px #c3d4c9;
+  font-size: 1rem;
+  line-height: 1.2;
+  cursor: pointer;
+  list-style: none;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.field::-webkit-details-marker {
+  display: none;
+}
+
+.field > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.field[data-picked] > span {
+  color: var(--ink);
+}
+
+.field svg {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+  color: var(--green);
+  stroke-width: 1.8;
+  transition: rotate 0.25s var(--ease);
+}
+
+.choose[open] .field {
+  background: var(--white);
+  box-shadow: inset 0 0 0 1.5px var(--green);
+}
+
+.choose[open] .field svg {
+  rotate: 180deg;
+}
+
+.field:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .field:hover {
+    box-shadow: inset 0 0 0 1px var(--green);
+  }
+
+  .choose[open] .field:hover {
+    box-shadow: inset 0 0 0 1.5px var(--green);
+  }
+}
+
+/* On phones the choices open inside the card, and push the button down. */
+.panel {
+  scroll-margin-bottom: 4.5rem; /* leaves the button in sight too */
+  margin-top: 0.5rem;
+  animation: drop 0.3s var(--ease);
+}
+
+/* With a mouse's worth of room they hang over what is below instead. */
+@media (min-width: 48rem) {
+  .panel {
+    position: absolute;
+    z-index: 3;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    scroll-margin-bottom: 0;
+    margin: 0;
+    padding: 0.625rem;
+    border-radius: 1.5rem;
+    background: var(--white);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 1.5rem 3rem -0.75rem rgb(4 22 12 / 0.45);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    translate: 0 -0.5rem;
+  }
+}
+
+.picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.picks label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.375rem;
+  min-height: 4.5rem;
+  padding: 0.625rem 0.25rem;
+  border-radius: 1rem;
+  background: var(--soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-size: 0.8125rem;
+  line-height: 1.15;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s;
+}
+
+/* The box itself is invisible, laid over the whole button it belongs to. */
+.picks input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.picks svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--icon);
+  transition: color 0.2s;
+}
+
+.picks label:has(:checked) {
+  background: var(--green);
+  box-shadow: none;
+  color: var(--white);
+}
+
+.picks label:has(:checked) svg {
+  color: var(--lime);
+}
+
+/* A lime dot in the corner of each one picked. */
+.picks label:has(:checked)::after {
+  content: "";
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--lime);
+}
+
+.picks label:has(:focus-visible) {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .picks label:hover {
+    box-shadow: inset 0 0 0 1px var(--green);
+  }
+
+  .picks label:has(:checked):hover {
+    box-shadow: none;
+  }
+}

@@ -27,11 +27,15 @@ Then open http://localhost:3000
 - The banner that rolls past on the homepage: `rolling`, in `src/content/recycling.ts`.
 - The green message button on the homepage: `src/components/MessageUs.tsx`. It opens the visitor's
   own messages app, so it needs no service and costs nothing.
+- The "Get a cash offer" card: `src/components/Choose.tsx` is its dropdown, with the same nine things
+  as `accepted` in `src/content/recycling.ts`, and `src/components/Swap.tsx` the "Me / Also me"
+  picture above it.
 - Logo: `src/components/Logo.tsx`. It appears in the header and on the flyer. The
   browser tab, the phone icon and the share picture have their own copies, in
   `src/app/icon.svg`, `apple-icon.png` and `opengraph-image.jpg`.
 - Hy, the robot who acts out each service: `src/components/mascot`. `Hy.tsx` draws him in his
-  poses, `Scene.tsx` the little scenes, and `mascot.module.css` moves them. Nothing moves for
+  poses, `Scene.tsx` the little scenes, `Haul.tsx` him with his arms full on the homepage, and
+  `mascot.module.css` moves them. Nothing moves for
   visitors who have asked their phone or computer for less motion, or on paper.
 - Photos: `src/images`. To swap one, save the new one there under the same file name.
 - Colours: the list at the top of `src/app/globals.css`.

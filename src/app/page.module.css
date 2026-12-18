@@ -198,113 +198,42 @@
 .offer {
   position: relative;
   display: grid;
-  gap: 1rem;
-  padding: 1.375rem 1.125rem 1.125rem;
+  gap: 0.875rem;
+  padding: 0.5rem 0.5rem 1.125rem;
   border-radius: var(--round-card);
   background: var(--white);
   color: var(--ink);
   box-shadow: 0 2rem 4rem -1.5rem rgb(4 22 12 / 0.6);
 }
 
+/* Only the picture goes out to the edges of the card. */
+.offer > :not(ul) {
+  margin-inline: 0.75rem;
+}
+
 .offer h2 {
-  padding-inline: 0.25rem;
+  margin-top: 0.375rem;
   font-size: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
   line-height: 1.15;
   letter-spacing: -0.022em;
 }
 
 .offer h2 + p {
-  margin-top: -0.625rem;
-  padding-inline: 0.25rem;
+  margin-top: -0.5rem;
   font-size: 0.9375rem;
   color: var(--muted);
 }
 
-.offer fieldset {
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
+/* On a narrow screen the second sentence goes to the next line whole. */
+.offer h2 + p span {
+  display: inline-block;
 }
 
-.picks {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.5rem;
-}
-
-.picks label {
+/* The dropdown, and the button that sends it. */
+.ready {
   position: relative;
   display: grid;
-  justify-items: center;
-  align-content: center;
-  gap: 0.375rem;
-  min-height: 4.5rem;
-  padding: 0.625rem 0.25rem;
-  border-radius: 1rem;
-  background: var(--soft);
-  box-shadow: inset 0 0 0 1px var(--line);
-  font-size: 0.8125rem;
-  line-height: 1.15;
-  text-align: center;
-  cursor: pointer;
-  transition:
-    background-color 0.2s,
-    color 0.2s,
-    box-shadow 0.2s;
-}
-
-/* The box itself is invisible, laid over the whole button it belongs to. */
-.picks input {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.picks svg {
-  width: 1.5rem;
-  height: 1.5rem;
-  color: var(--icon);
-  transition: color 0.2s;
-}
-
-.picks label:has(:checked) {
-  background: var(--green);
-  box-shadow: none;
-  color: var(--white);
-}
-
-.picks label:has(:checked) svg {
-  color: var(--lime);
-}
-
-/* A lime dot in the corner of each one picked. */
-.picks label:has(:checked)::after {
-  content: "";
-  position: absolute;
-  top: 0.5rem;
-  right: 0.5rem;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--lime);
-}
-
-.picks label:has(:focus-visible) {
-  outline: 2px solid var(--green);
-  outline-offset: 2px;
-}
-
-@media (hover: hover) {
-  .picks label:hover {
-    box-shadow: inset 0 0 0 1px var(--green);
-  }
-
-  .picks label:has(:checked):hover {
-    box-shadow: none;
-  }
+  gap: 0.5rem;
 }
 
 .offer .button {
@@ -340,7 +269,7 @@
   }
 
   .ask {
-    max-width: 26rem;
+    max-width: 29rem;
   }
 
   /* Hy moves to the side of the card that the photo leaves clear. */
@@ -350,7 +279,21 @@
   }
 
   .offer {
-    padding: 1.75rem 1.5rem 1.375rem;
+    gap: 1rem;
+    padding-bottom: 1.375rem;
+  }
+
+  /* The open list hangs out of the card, over the moving banner. */
+  .hero:has(details[open]) {
+    z-index: 3;
+  }
+
+  .offer > :not(ul) {
+    margin-inline: 1.125rem;
+  }
+
+  .ready {
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 
   .photo {
@@ -512,12 +455,6 @@
   gap: 1rem;
 }
 
-.small {
-  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-}
-
 .more {
   padding-block: 0.75rem;
   margin-block: -0.75rem;
@@ -526,17 +463,86 @@
   text-underline-offset: 0.25em;
 }
 
+/* A bar with the name on it, that opens to show the list. */
+.take {
+  margin-top: clamp(1.75rem, 1.25rem + 1.8vw, 3rem);
+  border-radius: var(--round-card);
+  background: var(--soft);
+  interpolate-size: allow-keywords;
+}
+
+.take summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 1rem;
+  padding: 1.125rem 1.125rem 1.125rem 1.375rem;
+  border-radius: inherit;
+  cursor: pointer;
+  list-style: none;
+}
+
+.take summary::-webkit-details-marker {
+  display: none;
+}
+
+.take h2 {
+  font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.875rem);
+  line-height: 1.2;
+  letter-spacing: -0.022em;
+}
+
 .any {
-  margin-top: 0.5rem;
+  grid-column: 1;
+  margin-top: 0.125rem;
   font-size: 0.9375rem;
+  line-height: 1.4;
+  text-wrap: balance;
   color: var(--muted);
+}
+
+/* The same nine icons, small, as a hint of what is inside. */
+.peek {
+  display: none;
+}
+
+.take summary > :global(.disc) {
+  grid-area: 1 / -2 / span 2;
+  background: var(--white);
+}
+
+.take summary :global(.disc) svg {
+  transition: rotate 0.3s var(--ease);
+}
+
+.take[open] summary > :global(.disc) {
+  border-color: var(--green);
+  background: var(--green);
+  color: var(--white);
+}
+
+.take[open] summary :global(.disc) svg {
+  rotate: 180deg;
+}
+
+@media (hover: hover) {
+  .take summary:hover > :global(.disc) {
+    border-color: var(--green);
+  }
+}
+
+.list {
+  padding: 0.5rem 1.125rem 1.125rem;
 }
 
 .grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem 0.625rem;
-  margin-top: 1.5rem;
+}
+
+.grid .round {
+  background: var(--white);
 }
 
 .grid a {
@@ -576,18 +582,24 @@
 }
 
 .not {
-  display: flex;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 0.75rem;
+  margin-top: 1.5rem;
   padding: 0.875rem 1.125rem;
   border-radius: 1.125rem;
-  background: var(--soft);
+  background: var(--white);
   font-size: 0.9375rem;
   line-height: 1.45;
 }
 
+.not .more {
+  grid-column: 2;
+  justify-self: start;
+  margin-block: 0;
+}
+
 .not svg {
-  flex: none;
   width: 1.375rem;
   height: 1.375rem;
   color: var(--alert);
@@ -595,6 +607,118 @@
 
 .not a {
   text-underline-offset: 0.2em;
+}
+
+/* ---------------------------------------------- easy to sell, good to do */
+
+/* A line over a heading. */
+.over {
+  margin-bottom: 0.625rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--green);
+}
+
+/* A link that leads on, with an arrow that leans that way. */
+.onward {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  margin-top: 0.75rem;
+  color: var(--green);
+  text-underline-offset: 0.25em;
+}
+
+.onward svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: translate 0.25s var(--ease);
+}
+
+@media (hover: hover) {
+  .onward:hover svg {
+    translate: 0.25rem 0;
+  }
+}
+
+.easy {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.easy h2 + p {
+  margin-top: 1rem;
+}
+
+.shown {
+  position: relative;
+}
+
+.shown img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 6 / 5;
+  object-fit: cover;
+  border-radius: var(--round-card);
+}
+
+/* Two text messages, over the corner of the photo. */
+.talk {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  gap: 0.5rem;
+  font-size: clamp(0.9375rem, 0.85rem + 0.4vw, 1.125rem);
+  line-height: 1.3;
+}
+
+.talk p {
+  justify-self: start;
+  padding: 0.625rem 1rem;
+  border-radius: 1.25rem 1.25rem 1.25rem 0.375rem;
+  background: var(--white);
+  box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(10 30 18 / 0.5);
+}
+
+.talk p:first-child {
+  justify-self: end;
+  border-radius: 1.25rem 1.25rem 0.375rem;
+  background: var(--green);
+  color: var(--white);
+}
+
+.good {
+  display: grid;
+  overflow: hidden;
+  border-radius: var(--round-card);
+  background: #e6f2df;
+}
+
+.good > div {
+  padding: clamp(1.75rem, 1rem + 3.4vw, 4.5rem) clamp(1.375rem, 0.5rem + 3.4vw, 4.5rem) 1rem;
+}
+
+/* The usual green is too faint to read easily on this one. */
+.good .over,
+.good .onward {
+  color: var(--dark);
+}
+
+.good h2 + p {
+  max-width: 26em;
+  margin-top: 0.75rem;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+/* It stands on the bottom of the card, and the notes come in from its side. */
+.good > svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
 /* ------------------------------------------------------------ Hy's scenes */
@@ -687,8 +811,13 @@
 
 /* ------------------------------------------------------- what customers say */
 
-/* On phones, a row to swipe through, like the scenes. One alone takes it all. */
+/*
+ * On phones, a row to swipe through, like the scenes. One alone takes it all.
+ * The position keeps the words that only screen readers hear inside the row:
+ * without it they stick out sideways and make the whole page too wide.
+ */
 .said {
+  position: relative;
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: min(86%, 24rem);
@@ -700,6 +829,11 @@
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
+}
+
+/* The ring goes inside, as the row reaches the edges of the screen. */
+.said:focus-visible {
+  outline-offset: -0.25rem;
 }
 
 .said::-webkit-scrollbar {
@@ -1184,6 +1318,7 @@
 }
 
 /* Opens smoothly where the browser knows how, and at once where it doesn't. */
+.take::details-content,
 .answers details::details-content {
   height: 0;
   overflow: clip;
@@ -1192,6 +1327,7 @@
     content-visibility 0.35s allow-discrete;
 }
 
+.take[open]::details-content,
 .answers details[open]::details-content {
   height: auto;
 }
@@ -1242,9 +1378,61 @@
 }
 
 @media (min-width: 48rem) {
+  .take summary {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    column-gap: 1.75rem;
+    padding: 1.375rem 1.5rem 1.375rem 1.75rem;
+  }
+
+  .peek {
+    grid-area: 1 / 2 / span 2;
+    display: flex;
+    gap: clamp(0.5rem, 1.6vw, 1.5rem);
+    color: var(--green);
+    transition: opacity 0.25s;
+  }
+
+  .take[open] .peek {
+    opacity: 0;
+  }
+
+  .list {
+    padding: 0.75rem 1.5rem 1.5rem;
+  }
+
   .grid {
     grid-template-columns: repeat(9, minmax(0, 1fr));
-    margin-top: 1.75rem;
+  }
+
+  .not {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    padding: 0.625rem 1.25rem;
+  }
+
+  .not .more {
+    grid-column: 3;
+  }
+
+  .shown img {
+    aspect-ratio: 8 / 5;
+  }
+
+  .talk {
+    left: auto;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    width: min(60%, 24rem);
+  }
+
+  .good {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 7fr);
+    align-items: end;
+  }
+
+  .good > div {
+    align-self: center;
+    padding-block: 2.5rem;
   }
 
   .handout {
@@ -1439,6 +1627,12 @@
 
   .tile {
     padding: 1.75rem 1.75rem 1.5rem;
+  }
+
+  .easy {
+    grid-template-columns: 5fr 7fr;
+    align-items: center;
+    gap: clamp(2.5rem, 5vw, 5.5rem);
   }
 
   .fates article {

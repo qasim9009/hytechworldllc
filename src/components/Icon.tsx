@@ -147,6 +147,7 @@ const shapes = {
   more: <path strokeWidth="2.2" d="M6 12h.01M12 12h.01M18 12h.01" />,
 
   plus: <path d="M12 5.5v13M5.5 12h13" />,
+  down: <path d="m6 9.3 6 6 6-6" />,
   arrow: <path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5" />,
   check: <path d="m5 12.6 4.6 4.6L19 7.2" />,
 } satisfies Record<string, ReactNode>;

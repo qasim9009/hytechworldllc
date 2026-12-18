@@ -26,8 +26,8 @@ export const tone = {
   line: "#d5ded8",
 };
 
-export type Pose = "stand" | "wave" | "hold" | "point" | "thumb" | "lift";
-export type Item = "bills" | "clipboard";
+export type Pose = "stand" | "wave" | "hold" | "carry" | "point" | "thumb" | "lift";
+export type Item = "bills" | "clipboard" | "box";
 type Side = "left" | "right";
 type Arm = { d: string; hand: [number, number] };
 
@@ -43,6 +43,10 @@ const arms: Record<Pose, Record<Side, Arm>> = {
   hold: {
     left: { d: "M37 90C30 95 31 101 39 104", hand: [41, 104] },
     right: { d: "M83 90C90 95 89 101 81 104", hand: [79, 104] },
+  },
+  carry: {
+    left: { d: "M37 90C26 95 22 106 25 115", hand: [27, 118] },
+    right: { d: "M83 90C94 95 98 106 95 115", hand: [93, 118] },
   },
   point: {
     left: { d: "M37 90C27 90 18 85 12 78", hand: [10, 76] },
@@ -183,7 +187,7 @@ export function Hy({
             strokeLinecap="round"
           />
 
-          {pose === "hold" ? (
+          {pose === "hold" || pose === "carry" ? (
             <>
               {line("left")}
               {line("right")}
@@ -229,6 +233,22 @@ function Thing({ item }: { item: Item }) {
               <circle cx="60" cy="94.5" r="4.4" fill="none" stroke="#5e9f3d" strokeWidth="1.2" />
             </g>
           ))}
+        </g>
+      );
+    case "box":
+      return (
+        <g>
+          <g transform="rotate(-9 48 92)">
+            <rect x="36" y="83" width="27" height="26" rx="2.5" fill="#23302a" />
+            <rect x="38.5" y="85.5" width="22" height="17" rx="1" fill="#3d9b67" />
+          </g>
+          <g transform="rotate(11 76 92)">
+            <rect x="69" y="82" width="13" height="26" rx="2.5" fill="#1b2621" />
+            <rect x="70.6" y="85" width="9.8" height="18" rx="0.8" fill="#8ea3ad" />
+          </g>
+          <rect x="30" y="103" width="60" height="33" rx="2" fill={tone.card} />
+          <path d="M30 105a2 2 0 0 1 2-2H88a2 2 0 0 1 2 2V108H30Z" fill={tone.cardShade} />
+          <rect x="55" y="103" width="10" height="14" fill={tone.tape} />
         </g>
       );
     case "clipboard":

@@ -2,22 +2,34 @@ import type { Metadata, Viewport } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
+import { Choose } from "@/components/Choose";
 import { ContactRows } from "@/components/ContactRows";
 import { Flyer } from "@/components/Flyer";
 import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
 import { Greeting } from "@/components/mascot/Greeting";
 import { HyChat } from "@/components/mascot/HyChat";
+import { Haul } from "@/components/mascot/Haul";
 import { Hy } from "@/components/mascot/Hy";
 import { Scene } from "@/components/mascot/Scene";
 import { MessageUs } from "@/components/MessageUs";
 import { Quote } from "@/components/Quote";
 import { Road } from "@/components/Road";
-import { accepted, customers, leaders, questions, rolling, scenes, steps } from "@/content/recycling";
+import { Swap } from "@/components/Swap";
+import {
+  accepted,
+  customers,
+  leaders,
+  questions,
+  rolling,
+  scenes,
+  steps,
+} from "@/content/recycling";
 import { hello, starters } from "@/content/hy";
 import { dial, local, site, textTo } from "@/content/site";
 import { testimonials } from "@/content/testimonials";
 import box from "@/images/box.jpg";
+import handover from "@/images/handover.jpg";
 import rows from "@/images/rows.jpg";
 import stacks from "@/images/stacks.jpg";
 import upright from "@/images/upright.jpg";
@@ -95,26 +107,24 @@ export default function HomePage() {
           <div className={styles.ask}>
             <Hy pose="wave" className={styles.hy} />
             {/* Sends the picks on to the contact form, which starts with them ticked. */}
-            <form className={styles.offer} action="/contact" method="get">
+            <form className={styles.offer} action="/contact" method="get" autoComplete="off">
               <input type="hidden" name="i" value="offer" />
+              <Swap />
               <h2>Get a cash offer</h2>
-              <p>Pick what you have. We’ll tell you what it’s worth.</p>
-              <fieldset>
-                <legend className="visuallyHidden">What you have</legend>
-                <div className={styles.picks}>
-                  {accepted.map(({ id, short, icon }) => (
-                    <label key={id}>
-                      <input type="checkbox" name="item" value={id} />
-                      <Icon name={icon} />
-                      {short}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-              <button className={`button ${styles.go}`} type="submit">
-                Get my offer
-                <Icon name="arrow" />
-              </button>
+              <p>
+                Pick what you have. <span>We’ll tell you what it’s worth.</span>
+              </p>
+              <div className={styles.ready}>
+                <Choose
+                  name="item"
+                  prompt="What do you have?"
+                  options={accepted.map(({ id, short, icon }) => ({ id, label: short, icon }))}
+                />
+                <button className={`button ${styles.go}`} type="submit">
+                  Get my offer
+                  <Icon name="arrow" />
+                </button>
+              </div>
               <p className={styles.or}>
                 Or text a photo to <a href={textTo(number)}>{local(number)}</a>
               </p>
@@ -140,9 +150,7 @@ export default function HomePage() {
             <h2 id="ways" className="heading">
               Every way to clear out old electronics
             </h2>
-            <Greeting
-              after={<HyChat hy={<Hy pose="stand" />} hello={hello} starters={starters} />}
-            >
+            <Greeting after={<HyChat hy={<Hy pose="stand" />} hello={hello} starters={starters} />}>
               Hi, I’m Hy. From one phone to a whole data center, here is everything we do. Got a
               question? Just ask.
             </Greeting>
@@ -189,37 +197,97 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="wrap" aria-labelledby="take">
-          <div className={styles.row}>
-            <h2 id="take" className={styles.small}>
-              What we buy
-            </h2>
-            <Link className={styles.more} href="/services#take">
-              See the full list
-            </Link>
+        <section className="wrap" aria-labelledby="easy">
+          <div className={styles.easy}>
+            <div>
+              <p className={styles.over}>Cash for your old tech</p>
+              <h2 id="easy" className="heading">
+                Easy for you. <br />
+                Safe for your data.
+              </h2>
+              <p className="prose muted">
+                Old, scuffed or broken, it’s worth asking. Send us a list or text us a photo, and
+                we’ll make you an offer before anything moves. Then we pick it up for free, pay you
+                for what still has value, and wipe or destroy every drive.
+              </p>
+              <a className={styles.onward} href="#how">
+                See how it works
+                <Icon name="arrow" />
+              </a>
+            </div>
+            <div className={styles.shown}>
+              <Image
+                src={handover}
+                alt="Two hands pass over a cardboard box full of old laptops, with a keyboard, headphones, a mouse and cables on top"
+                style={{ objectPosition: "50% 60%" }}
+                sizes="(max-width: 64rem) 94vw, 56vw"
+              />
+              {/* The same thing the words say, as two text messages. */}
+              <div className={styles.talk} aria-hidden="true">
+                <p>This whole box. Worth anything?</p>
+                <p>Yes. Here’s our offer.</p>
+              </div>
+            </div>
           </div>
-          <p className={styles.any}>
-            Any brand, any age, working or broken. We’ll make you an offer.
-          </p>
-          <ul className={styles.grid}>
-            {accepted.map(({ id, short, icon }) => (
-              <li key={id}>
-                <Link href={`/contact?i=offer&item=${id}`}>
-                  <span className={`disc ${styles.round}`}>
-                    <Icon name={icon} />
-                  </span>
-                  {short}
+
+          <details className={styles.take}>
+            <summary>
+              <h2 id="take">What we buy</h2>
+              <span className={styles.any}>Any brand, any age, working or broken.</span>
+              <span className={styles.peek}>
+                {accepted.map(({ id, icon }) => (
+                  <Icon key={id} name={icon} />
+                ))}
+              </span>
+              <span className="disc">
+                <Icon name="down" />
+              </span>
+            </summary>
+            <div className={styles.list}>
+              <ul className={styles.grid}>
+                {accepted.map(({ id, short, icon }) => (
+                  <li key={id}>
+                    <Link href={`/contact?i=offer&item=${id}`}>
+                      <span className={`disc ${styles.round}`}>
+                        <Icon name={icon} />
+                      </span>
+                      {short}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <div className={styles.not}>
+                <Icon name="hazard" />
+                <p>
+                  We don’t buy TVs, large appliances or hazardous waste. Not sure?{" "}
+                  <a href={textTo(number)}>Text us a photo</a>.
+                </p>
+                <Link className={styles.more} href="/services#take">
+                  See the full list
                 </Link>
-              </li>
-            ))}
-          </ul>
-          <p className={styles.not}>
-            <Icon name="hazard" />
-            <span>
-              We don’t buy TVs, large appliances or hazardous waste. Not sure?{" "}
-              <a href={textTo(number)}>Text us a photo</a>.
-            </span>
-          </p>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section className="wrap" aria-labelledby="good">
+          <div className={styles.good}>
+            <div>
+              <p className={styles.over}>Nothing left in a drawer</p>
+              <h2 id="good" className="heading">
+                Get paid to go green
+              </h2>
+              <p>
+                What still works gets used again. What nobody can use is recycled, free of charge.
+                Either way, it stays out of the trash.
+              </p>
+              <Link className={styles.onward} href="/services#recycling">
+                What happens to it
+                <Icon name="arrow" />
+              </Link>
+            </div>
+            <Haul />
+          </div>
         </section>
 
         {best.length > 0 && (
@@ -232,7 +300,8 @@ export default function HomePage() {
                 See them all
               </Link>
             </div>
-            <ul className={styles.said}>
+            {/* It can be reached with the keyboard, as on phones it is a row that scrolls. */}
+            <ul className={styles.said} tabIndex={0} aria-labelledby="said">
               {best.map((testimonial, index) => (
                 <li key={testimonial.quote}>
                   <Quote testimonial={testimonial} dark={index === 0} />
