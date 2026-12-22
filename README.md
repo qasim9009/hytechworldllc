@@ -24,6 +24,8 @@ Then open http://localhost:3000
 ## Change things
 
 - Phone number, email, address and opening hours: `src/content/site.ts`.
+- The social apps at the bottom of every page: `socials`, in the same file. Paste the address of a
+  page between the quotes and its icon becomes a link to it. Until then the icon only shows.
 - The banner that rolls past on the homepage: `rolling`, in `src/content/recycling.ts`.
 - The green message button on the homepage: `src/components/MessageUs.tsx`. It opens the visitor's
   own messages app, so it needs no service and costs nothing.

@@ -1,10 +1,12 @@
 import Link from "next/link";
 import { dial, emailHref, nav, site } from "@/content/site";
+import { Socials } from "./Socials";
 import styles from "./SiteFooter.module.css";
 
 export function SiteFooter() {
   return (
     <footer className={styles.footer}>
+      <Socials />
       <div className={`wrap ${styles.inner}`}>
         <ul className={styles.contact}>
           <li>

@@ -1,4 +1,5 @@
 import type { IconName } from "@/components/Icon";
+import type { SocialApp } from "@/components/Socials";
 
 /**
  * Company details. Everything here appears on the website and on the flyer, so
@@ -26,6 +27,17 @@ export const site = {
   /** e.g. "Monday to Friday, 9 to 5" */
   hours: "",
 };
+
+/**
+ * The apps at the bottom of every page, in this order. Paste the address of our page
+ * between the quotes and the icon becomes a link to it. Until then it only shows.
+ */
+export const socials: { app: SocialApp; href: string }[] = [
+  { app: "Nextdoor", href: "" },
+  { app: "TikTok", href: "" },
+  { app: "Facebook", href: "" },
+  { app: "Instagram", href: "" },
+];
 
 export const nav: { href: string; label: string; icon: IconName }[] = [
   { href: "/", label: "Home", icon: "home" },

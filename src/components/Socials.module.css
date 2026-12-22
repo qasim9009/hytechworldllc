@@ -1,0 +1,71 @@
+/* The last thing on every page before the small print. */
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.125rem;
+  padding-bottom: 1.5rem;
+  font-size: 1.0625rem;
+  color: var(--ink);
+}
+
+.socials ul {
+  display: flex;
+  gap: 0.625rem;
+}
+
+/* The shape of an app on a phone, in the colour each app is known by. */
+.app {
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.75rem;
+}
+
+.app svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.app[data-app="Nextdoor"] {
+  background: #1b8851;
+}
+
+.app[data-app="TikTok"] {
+  background: #000;
+}
+
+.app[data-app="Facebook"] {
+  background: #1877f2;
+}
+
+.app[data-app="Instagram"] {
+  background:
+    radial-gradient(75% 58% at 25% 0, #4354d1, rgb(67 84 209 / 0)),
+    radial-gradient(
+      circle at 30% 107%,
+      #fedc7c 10%,
+      #fec367 18%,
+      #fb882d 26%,
+      #e03368 47%,
+      #d32e8d 67%,
+      #a637bb 90%
+    );
+}
+
+.note + .note {
+  mix-blend-mode: plus-lighter;
+}
+
+a.app {
+  transition: translate 0.25s var(--ease);
+}
+
+@media (hover: hover) {
+  a.app:hover {
+    translate: 0 -0.1875rem;
+  }
+}
