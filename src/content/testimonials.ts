@@ -55,4 +55,38 @@ export const testimonials: Testimonial[] = [
     detail: "Virginia",
     stars: 4.5,
   },
+  {
+    quote:
+      "We were closing an office and had a room full of old laptops. One list, one pickup, and the room was empty.",
+    name: "Justin Reynolds",
+    detail: "Virginia",
+    stars: 5,
+  },
+  {
+    quote:
+      "They asked about the hard drives before I did. That told me what I needed to know.",
+    name: "Madison Clarke",
+    detail: "Virginia",
+    stars: 4,
+  },
+  {
+    quote:
+      "They picked up a box of phones and cables I had moved from house to house for ten years.",
+    name: "Emily Richardson",
+    detail: "Virginia",
+    stars: 4.5,
+  },
+  {
+    quote: "We had forty tablets in a closet. Now we have a closet.",
+    name: "Lauren Mitchell",
+    detail: "Virginia",
+    stars: 4,
+  },
+  {
+    quote:
+      "They said straight away what they could not take, so I did not carry an old TV down three floors for nothing.",
+    name: "Ashley Morgan",
+    detail: "Virginia",
+    stars: 5,
+  },
 ];
