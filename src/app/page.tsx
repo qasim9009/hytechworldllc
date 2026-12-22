@@ -61,14 +61,10 @@ export default function HomePage() {
             Electronics recycling in {site.place}
           </p>
           <h1>
-            When It Comes to <br />
-            Cash for Tech, <br />
-            <span className={styles.lime}>We Mean Business.</span>
+            Sell your Electronics <br />
+            <span className={styles.lime}>for Cash</span>
           </h1>
-          <p className={styles.lead}>
-            We pick it up for free, and wipe or destroy every hard drive. Cash for what still has
-            value, and free recycling for the rest.
-          </p>
+          <p className={styles.lead}>Best payout. Free pickup.</p>
           <div className={styles.actions}>
             <Link className={`button ${styles.bright} ${styles.go}`} href="/contact?i=pickup">
               Book a free pickup
