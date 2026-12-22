@@ -62,9 +62,9 @@ export default function HomePage() {
           </p>
           <h1>
             Sell your Electronics <br />
-            <span className={styles.lime}>for Cash</span>
+            for Cash <br />
+            <span className={styles.lime}>Best payout. Free pickup</span>
           </h1>
-          <p className={styles.lead}>Best payout. Free pickup.</p>
           <div className={styles.actions}>
             <Link className={`button ${styles.bright} ${styles.go}`} href="/contact?i=pickup">
               Book a free pickup
