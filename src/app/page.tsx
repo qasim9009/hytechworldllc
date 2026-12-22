@@ -56,10 +56,6 @@ export default function HomePage() {
 
       <section className={`wrap ${styles.hero}`}>
         <div className={styles.words}>
-          <p className={styles.badge}>
-            <Icon name="recycle" />
-            Electronics recycling in {site.place}
-          </p>
           <h1>
             Sell your Electronics <br />
             for Cash <br />
