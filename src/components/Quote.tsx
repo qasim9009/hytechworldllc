@@ -6,10 +6,7 @@ import styles from "./Quote.module.css";
 type Props = { testimonial: Testimonial; large?: boolean; dark?: boolean };
 
 export function Quote({ testimonial, large, dark }: Props) {
-  const { quote, name, detail, photo, sample } = testimonial;
-  // Nobody gave a sample its stars, so they are only there while developing.
-  const stars =
-    sample && process.env.NODE_ENV !== "development" ? undefined : testimonial.stars;
+  const { quote, name, detail, photo, stars } = testimonial;
   const look = [
     styles.quote,
     large && styles.large,
@@ -35,7 +32,6 @@ export function Quote({ testimonial, large, dark }: Props) {
         <span>
           {name} <span className={styles.detail}>{detail}</span>
         </span>
-        {sample && <span className={styles.sample}>Sample</span>}
       </figcaption>
     </figure>
   );

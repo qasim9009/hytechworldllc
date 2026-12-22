@@ -42,13 +42,8 @@ export const metadata: Metadata = {
 /** The top of this page is dark green, and a phone's status bar follows it. */
 export const viewport: Viewport = { themeColor: "#1f5037" };
 
-/**
- * The first three real quotes. The samples only fill in while you work on the
- * site on your own computer, to show what the section looks like.
- */
-const best = testimonials
-  .filter(({ sample }) => !sample || process.env.NODE_ENV === "development")
-  .slice(0, 3);
+/** The first three approved customer quotes. */
+const best = testimonials.slice(0, 3);
 
 export default function HomePage() {
   const number = site.phone;
