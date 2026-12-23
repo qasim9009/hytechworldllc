@@ -61,10 +61,11 @@ To connect it:
 
 1. Make a project at https://supabase.com, in the region East US (North Virginia), next to where
    Vercel runs the site.
-2. There, under Authentication, Users, choose Add user, Create new user: the admin's email, a
-   password, and Auto Confirm User switched on.
-3. In the SQL Editor, paste `supabase/setup.sql`, put that same email in place of `ADMIN EMAIL` near
-   the top, and run it. Running it again does no harm.
+2. There, under Authentication, Users, choose Add user, Create new user: the admin's email and a
+   password. It has to be the only account there.
+3. In the SQL Editor, paste `supabase/setup.sql` and run it. That account is now the admin's. The
+   editor warns about a destructive operation, because the file replaces its own rules. Running it
+   again does no harm.
 4. In Vercel, under Settings, Environment Variables, add `SUPABASE_URL`, `SUPABASE_ANON_KEY` and
    `SUPABASE_SERVICE_ROLE_KEY`. All three are in Supabase under Project Settings, and its newer
    publishable and secret keys work just as well. Then deploy again. For your own computer they go in
@@ -77,7 +78,7 @@ Good to know:
 
 - The pages are in `src/app/admin`, the database in `src/lib/supabase.ts`, the alerts in
   `src/lib/alerts.ts`, and the part that stays on the phone is `public/admin-sw.js`.
-- Only the account from step 3 gets in. The database checks that by itself too.
+- Only the account from step 2 gets in. The database checks that by itself too.
 - A free Supabase project goes to sleep after a week without use. The website looks in it once an hour
   as long as it has visitors, which keeps it awake.
 

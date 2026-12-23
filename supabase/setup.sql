@@ -1,27 +1,34 @@
 -- The database behind the admin app, at /admin.
 --
 -- Once, in Supabase:
---   1. Authentication, Users, Add user: the email and password the admin will sign in with.
---   2. Put that same email on the line below that says ADMIN EMAIL.
---   3. SQL Editor: paste this whole file and press Run.
+--   1. Authentication, Users, Add user, Create new user: the email and password the admin will sign
+--      in with. It has to be the only account there.
+--   2. SQL Editor: paste this whole file and press Run.
 --
 -- It can be run again at any time. Nothing that has been saved is changed or lost.
 
 
 -- ---------------------------------------------------------------- who gets in
 
+-- Makes the one account of this project the admin's. An account that is added later never becomes
+-- an admin by itself, not even when this is run again.
 do $$
 declare
-  admin_email text := 'ADMIN EMAIL';
+  accounts uuid[] := array(select id from auth.users);
 begin
-  update auth.users
-  set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role": "admin"}'::jsonb
-  where lower(email) = lower(trim(admin_email));
-
-  if not found then
-    raise exception 'There is no account for "%" yet. Add it first, under Authentication, Users.',
-      admin_email;
+  if exists (select 1 from auth.users where raw_app_meta_data ->> 'role' = 'admin') then
+    return;
+  elsif cardinality(accounts) = 0 then
+    raise exception 'There is no account yet. Add the admin''s under Authentication, Users. Then run this again.';
+  elsif cardinality(accounts) > 1 then
+    raise exception 'There are % accounts. Keep only the admin''s under Authentication, Users. Then run this again.',
+      cardinality(accounts);
   end if;
+
+  update auth.users
+  set raw_app_meta_data = coalesce(raw_app_meta_data, '{}'::jsonb) || '{"role": "admin"}'::jsonb,
+      email_confirmed_at = coalesce(email_confirmed_at, now())
+  where id = accounts[1];
 end $$;
 
 -- True for an account marked above, and for nobody else, however they signed up. People can't
