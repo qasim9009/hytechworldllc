@@ -27,12 +27,12 @@ import {
 } from "@/content/recycling";
 import { hello, starters } from "@/content/hy";
 import { dial, local, site, textTo } from "@/content/site";
-import { testimonials } from "@/content/testimonials";
 import box from "@/images/box.jpg";
 import handover from "@/images/handover.jpg";
 import rows from "@/images/rows.jpg";
 import stacks from "@/images/stacks.jpg";
 import upright from "@/images/upright.jpg";
+import { getTestimonials } from "@/lib/testimonials";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -42,11 +42,13 @@ export const metadata: Metadata = {
 /** The top of this page is dark green, and a phone's status bar follows it. */
 export const viewport: Viewport = { themeColor: "#1f5037" };
 
-/** The first three approved customer quotes. */
-const best = testimonials.slice(0, 3);
+/** Made again as soon as the admin changes a testimonial, and once an hour to be sure. */
+export const revalidate = 3600;
 
-export default function HomePage() {
+export default async function HomePage() {
   const number = site.phone;
+  /** The first three approved customer quotes. */
+  const best = (await getTestimonials()).slice(0, 3);
 
   return (
     <div className={styles.home}>
@@ -290,7 +292,7 @@ export default function HomePage() {
             {/* It can be reached with the keyboard, as on phones it is a row that scrolls. */}
             <ul className={styles.said} tabIndex={0} aria-labelledby="said">
               {best.map((testimonial, index) => (
-                <li key={testimonial.quote}>
+                <li key={testimonial.id}>
                   <Quote testimonial={testimonial} dark={index === 0} />
                 </li>
               ))}

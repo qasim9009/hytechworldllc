@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { OnSite } from "@/components/OnSite";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { site } from "@/content/site";
@@ -38,14 +39,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={aileron.variable}>
       <body>
-        <a className="button skip" href="#main">
-          Skip to content
-        </a>
-        <SiteHeader />
+        <OnSite>
+          <a className="button skip" href="#main">
+            Skip to content
+          </a>
+          <SiteHeader />
+        </OnSite>
         <main id="main" tabIndex={-1}>
           {children}
         </main>
-        <SiteFooter />
+        <OnSite>
+          <SiteFooter />
+        </OnSite>
       </body>
     </html>
   );

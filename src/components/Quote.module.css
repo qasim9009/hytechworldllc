@@ -11,7 +11,7 @@
 
 /*
  * One strip cut into five stars, green as far as the score: 4.5 fills half of the
- * last one. The number is beside it.
+ * last one. The number is beside it. `--star` sets how big they are.
  */
 .stars {
   display: flex;
@@ -25,8 +25,9 @@
 
 .stars::before {
   content: "";
-  width: 6.25rem;
-  height: 1.25rem;
+  flex: none;
+  width: calc(5 * var(--star, 1.25rem));
+  height: var(--star, 1.25rem);
   margin-left: -0.125rem; /* lines the first point up with the words */
   background: linear-gradient(
     90deg,
@@ -34,7 +35,7 @@
     var(--off, #c6d7cb) 0
   );
   mask: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path stroke="black" stroke-width="1.6" stroke-linejoin="round" d="M12 3.4l2.65 5.37 5.93.86-4.29 4.18 1.01 5.9L12 16.92l-5.3 2.79 1.01-5.9-4.29-4.18 5.93-.86z"/></svg>')
-    0 0 / 1.25rem 1.25rem;
+    0 0 / var(--star, 1.25rem) var(--star, 1.25rem);
 }
 
 .quote blockquote {

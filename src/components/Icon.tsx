@@ -146,7 +146,30 @@ const shapes = {
   ),
   more: <path strokeWidth="2.2" d="M6 12h.01M12 12h.01M18 12h.01" />,
 
+  bell: (
+    <path d="M6 16.4h12c-1.3-1.3-1.8-2.9-1.8-5v-1.2a4.2 4.2 0 0 0-8.4 0v1.2c0 2.1-.5 3.7-1.8 5zM10.2 19.2a1.9 1.9 0 0 0 3.6 0M12 6V4.4" />
+  ),
+  settings: (
+    <>
+      <path d="M4 8h8.2M16.8 8H20M4 16h3.2M11.8 16H20" />
+      <circle cx="14.5" cy="8" r="2.3" />
+      <circle cx="9.5" cy="16" r="2.3" />
+    </>
+  ),
+  /* As on an iPhone, so people recognise the one they have to tap. */
+  share: (
+    <path d="M12 14.6V3.6M8.4 7 12 3.4 15.6 7M8.4 10H7a1.8 1.8 0 0 0-1.8 1.8v6.6A1.8 1.8 0 0 0 7 20.2h10a1.8 1.8 0 0 0 1.8-1.8v-6.6A1.8 1.8 0 0 0 17 10h-1.4" />
+  ),
+  add: (
+    <>
+      <rect x="4.2" y="4.2" width="15.6" height="15.6" rx="3.8" />
+      <path d="M12 8.4v7.2M8.4 12h7.2" />
+    </>
+  ),
+
   plus: <path d="M12 5.5v13M5.5 12h13" />,
+  close: <path d="m6.5 6.5 11 11M17.5 6.5l-11 11" />,
+  back: <path d="m14.7 6-6 6 6 6" />,
   down: <path d="m6 9.3 6 6 6-6" />,
   arrow: <path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5" />,
   check: <path d="m5 12.6 4.6 4.6L19 7.2" />,

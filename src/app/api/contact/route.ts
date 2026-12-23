@@ -1,11 +1,13 @@
+import { after } from "next/server";
 import { site } from "@/content/site";
-import { bodyOf, checkMessage, readMessage, subjectOf } from "@/lib/contact";
+import { bodyOf, checkMessage, readMessage, subjectOf, type Message } from "@/lib/contact";
+import { announceLead, saveLead } from "@/lib/leads";
 
 /**
- * Receives the contact form and emails it to the company through Resend
- * (https://resend.com). See the README for the three environment variables.
+ * Receives the contact form. It saves the message for the admin app, which then gets an alert, and
+ * emails it to the company as well if Resend (https://resend.com) is set up. See the README.
  *
- * It only ever answers `sent: true` when Resend has accepted the email.
+ * It only ever answers `sent: true` when the message has been saved or Resend has accepted it.
  */
 export async function POST(request: Request) {
   let input: unknown;
@@ -26,14 +28,22 @@ export async function POST(request: Request) {
     return Response.json({ sent: false }, { status: 400 });
   }
 
+  const [lead, emailed] = await Promise.all([saveLead(message), emailLead(message)]);
+  if (!lead && !emailed) {
+    console.error("Contact form: a message was neither saved nor emailed. See README.md.");
+    return Response.json({ sent: false }, { status: 502 });
+  }
+
+  // The visitor doesn't have to wait for the admin's phone.
+  if (lead) after(() => announceLead(lead, message));
+
+  return Response.json({ sent: true });
+}
+
+async function emailLead(message: Message): Promise<boolean> {
   const key = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_TO_EMAIL || site.email;
-  if (!key || to.endsWith("@example.com")) {
-    console.error(
-      "Contact form: a message could not be delivered because RESEND_API_KEY or CONTACT_TO_EMAIL is not set. See README.md.",
-    );
-    return Response.json({ sent: false }, { status: 503 });
-  }
+  if (!key || to.endsWith("@example.com")) return false;
 
   try {
     const response = await fetch("https://api.resend.com/emails", {
@@ -48,15 +58,13 @@ export async function POST(request: Request) {
       }),
       signal: AbortSignal.timeout(10_000),
     });
-
     if (!response.ok) {
       console.error(`Contact form: Resend answered ${response.status}.`, await response.text());
-      return Response.json({ sent: false }, { status: 502 });
     }
+
+    return response.ok;
   } catch (error) {
     console.error("Contact form: Resend could not be reached.", error);
-    return Response.json({ sent: false }, { status: 502 });
+    return false;
   }
-
-  return Response.json({ sent: true });
 }

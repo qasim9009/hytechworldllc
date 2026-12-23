@@ -12,17 +12,14 @@ Then open http://localhost:3000
 
 ## Check with the company
 
-1. `src/content/recycling.ts`: free pickup, data wiping, hard drive destruction, certificates and
-   paying for equipment. The services follow what electronics recyclers usually offer, so every line
-   has to be true for this company. The lists of what we buy and don't buy come from the company's
-   own flyer.
-2. `src/content/testimonials.ts`: the quotes are samples. Replace them with real ones. Each can have
-   stars (halves too) and the customer's own photo. The homepage has a section for the first three,
-   above "How it works". It shows the samples on your own computer, and stays hidden on the live site
-   until there is a real one.
+`src/content/recycling.ts`: free pickup, data wiping, hard drive destruction, certificates and paying
+for equipment. The services follow what electronics recyclers usually offer, so every line has to be
+true for this company. The lists of what we buy and don't buy come from the company's own flyer.
 
 ## Change things
 
+- Testimonials: in the admin app, below. `src/content/testimonials.ts` only shows as long as that app
+  isn't connected.
 - Phone number, email, address and opening hours: `src/content/site.ts`.
 - The social apps at the bottom of every page: `socials`, in the same file. Paste the address of a
   page between the quotes and its icon becomes a link to it. Until then the icon only shows.
@@ -51,11 +48,43 @@ opens the print window by itself.
 
 ## Put changes online
 
-The site runs on Vercel. No settings are needed beyond the contact form below.
+The site runs on Vercel. The only settings it needs are the ones for the admin app and the contact
+form, below.
+
+## The admin app
+
+https://www.hytechworldllc.com/admin is for the company itself. It holds every message sent through
+the contact form, tells the admin's phone about each new one, and is where testimonials are added,
+rated, given photos, hidden and removed. It runs on the free plan of Supabase.
+
+To connect it:
+
+1. Make a project at https://supabase.com, in the region East US (North Virginia), next to where
+   Vercel runs the site.
+2. There, under Authentication, Users, choose Add user, Create new user: the admin's email, a
+   password, and Auto Confirm User switched on.
+3. In the SQL Editor, paste `supabase/setup.sql`, put that same email in place of `ADMIN EMAIL` near
+   the top, and run it. Running it again does no harm.
+4. In Vercel, under Settings, Environment Variables, add `SUPABASE_URL`, `SUPABASE_ANON_KEY` and
+   `SUPABASE_SERVICE_ROLE_KEY`. All three are in Supabase under Project Settings, and its newer
+   publishable and secret keys work just as well. Then deploy again. For your own computer they go in
+   `.env.local`. The last one opens everything, so it never belongs in the code, on GitHub or in a
+   message.
+5. On an iPhone with iOS 16.4 or newer, open the address above in Safari, tap Share, then Add to Home
+   Screen. Open the app from there, sign in and turn on alerts.
+
+Good to know:
+
+- The pages are in `src/app/admin`, the database in `src/lib/supabase.ts`, the alerts in
+  `src/lib/alerts.ts`, and the part that stays on the phone is `public/admin-sw.js`.
+- Only the account from step 3 gets in. The database checks that by itself too.
+- A free Supabase project goes to sleep after a week without use. The website looks in it once an hour
+  as long as it has visitors, which keeps it awake.
 
 ## Contact form
 
-Messages go to the email in `src/content/site.ts`. To switch delivery on:
+Once the admin app is connected, every message is saved there. To get them by email too, at the
+address in `src/content/site.ts`:
 
 1. Sign up at https://resend.com with that same email address. Until you verify your own domain
    there, Resend only delivers to the address you signed up with.
@@ -65,4 +94,5 @@ Messages go to the email in `src/content/site.ts`. To switch delivery on:
 Optional: `CONTACT_TO_EMAIL` sends messages to a different inbox, and `CONTACT_FROM_EMAIL` sets a
 sender address on your own domain once Resend has verified it.
 
-Without a key, the form tells visitors it didn't send and offers a ready-filled email instead.
+When a message can be neither saved nor emailed, the form says that it didn't send and offers a
+ready-filled email instead.
