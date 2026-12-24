@@ -171,6 +171,13 @@ const power = accepted.find(({ id }) => id === "power");
 const places = ["virginia", "northern virginia", "nova", "dc", "d c", "washington", "maryland", "fairfax", "alexandria", "arlington"];
 
 export const topics: Topic[] = [
+  // First, so that “do you buy batteries” gets this answer and not the list of what we do buy.
+  {
+    keys: ["battery"],
+    answer: `Rechargeables are on our list, under “${power?.name ?? ""}”. For any other battery, text us a photo first and we will tell you.`,
+    links: [offer, photo],
+  },
+
   // ------------------------------------------------------------ small talk
   {
     keys: ["hi", "hello", "hey", "hiya", "howdy", "yo", "good morning", "good afternoon", "good evening", "salam", "assalamualaikum"],
@@ -346,11 +353,6 @@ export const topics: Topic[] = [
     answer: faq("Not sure if you take something?"),
     links: [photo],
   },
-  {
-    keys: ["battery"],
-    answer: `Batteries from electronics, yes: rechargeables are on our list, under “${power?.name ?? ""}”. Leaking batteries count as hazardous waste, which we don’t buy.`,
-    links: [offer, photo],
-  },
 
   // ---------------------------------------------------- who we work with
   ...[...leaders, ...customers].map(({ name, text, next }) => ({
@@ -392,7 +394,7 @@ const buys: Record<AcceptedId, string[]> = {
 const refuses: Record<string, string[]> = {
   "All TVs": ["tv", "television", "flat screen", "flatscreen", "crt", "plasma", "smart tv", "tv set"],
   "Large appliances": ["fridge", "refrigerator", "freezer", "washer", "washing machine", "dryer", "stove", "oven", "dishwasher", "large appliance", "big appliance", "major appliance"],
-  "Hazardous waste": ["paint", "chemical", "bulb", "light bulb", "fluorescent", "leaking battery", "hazardous", "toxic"],
+  "Hazardous waste": ["paint", "chemical", "bulb", "light bulb", "fluorescent", "hazardous", "toxic"],
 };
 
 export const things = {

@@ -59,7 +59,7 @@ export const accepted: {
   {
     id: "phones",
     name: "Phones & tablets",
-    short: "Phones",
+    short: "Phones & iPads",
     examples: "Cell phones, iPhones, iPads, tablets, e‑readers",
     note: "Working or broken",
     icon: "tablet",
@@ -80,7 +80,7 @@ export const accepted: {
   },
   {
     id: "power",
-    name: "Cables, power & batteries",
+    name: "Cables",
     short: "Cables",
     examples: "Cords, chargers, power strips, UPS units, rechargeables",
     icon: "plug",
@@ -134,7 +134,7 @@ export const refused: { name: string; examples: string; icon: IconName }[] = [
   { name: "Large appliances", examples: "Fridges, washers, dryers, stoves", icon: "fridge" },
   {
     name: "Hazardous waste",
-    examples: "Paint, chemicals, bulbs, leaking batteries",
+    examples: "Paint, chemicals, bulbs",
     icon: "hazard",
   },
 ];
@@ -196,7 +196,7 @@ export const leaders: (Customer & { photo: StaticImageData; photoAlt: string; po
 export const customers: Customer[] = [
   {
     name: "Homes",
-    text: "A drawer of old phones, or a garage full of computers. We come and get it, and pay for what still has value.",
+    text: "A drawer of old phones and iPads, or a garage full of computers. We come and get it, and pay for what still has value.",
     icon: "home",
     next: { label: "Get a cash offer", href: "/contact?i=offer" },
   },
@@ -241,7 +241,7 @@ export const questions: { ask: string; answer: string }[] = [
   {
     ask: "How much will I get for it?",
     answer:
-      "That depends on the make, the age and the condition. Recent laptops, phones and network gear do best. Send us a list or text us a photo, and we will make you an offer before anything moves.",
+      "That depends on the make, the age and the condition. Recent laptops, phones, iPads and network gear do best. Send us a list or text us a photo, and we will make you an offer before anything moves.",
   },
   {
     ask: "How is the data destroyed?",

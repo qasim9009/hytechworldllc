@@ -107,6 +107,7 @@
 .picks {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 1fr; /* one name may need two lines: the others stay just as tall */
   gap: 0.5rem;
 }
 

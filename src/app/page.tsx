@@ -140,8 +140,8 @@ export default async function HomePage() {
               Every way to clear out old electronics
             </h2>
             <Greeting after={<HyChat hy={<Hy pose="stand" />} hello={hello} starters={starters} />}>
-              Hi, I’m Hy. From one phone to a whole data center, here is everything we do. Got a
-              question? Just ask.
+              Hi, I’m Hy. From one phone or iPad to a whole data center, here is everything we do.
+              Got a question? Just ask.
             </Greeting>
           </div>
           <ul className={styles.scenes}>
