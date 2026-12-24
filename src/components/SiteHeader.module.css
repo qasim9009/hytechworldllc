@@ -27,18 +27,8 @@
   height: clamp(2.5rem, 12vw, 3rem);
 }
 
-.name,
-.tagline {
-  display: block;
-}
-
 .name {
   letter-spacing: -0.012em;
-}
-
-.tagline {
-  font-size: 0.8125rem;
-  color: var(--muted);
 }
 
 /* On the homepage the header lies on the photograph. */
@@ -48,10 +38,6 @@
 
 :global(body:has([data-photo-top])) .brand {
   --letters: initial; /* back to silver */
-}
-
-:global(body:has([data-photo-top])) .tagline {
-  color: rgb(255 255 255 / 0.86);
 }
 
 :global(body:has([data-photo-top])) .call {

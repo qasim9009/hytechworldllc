@@ -9,8 +9,6 @@ import type { SocialApp } from "@/components/Socials";
  */
 export const site = {
   name: "HyTechWorldLLC",
-  /** The small line under the name at the top of every page. */
-  tagline: "Electronics recycling",
   description:
     "HyTechWorldLLC recycles old electronics in Springfield, Virginia: free pickup, data wiping and hard drive destruction. We pay for what still has value and recycle the rest.",
 

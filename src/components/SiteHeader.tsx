@@ -10,10 +10,7 @@ export function SiteHeader() {
     <header className={`wrap ${styles.header}`}>
       <Link href="/" className={styles.brand}>
         <Logo name="header" className={styles.logo} />
-        <span>
-          <span className={styles.name}>{site.name}</span>{" "}
-          <span className={styles.tagline}>{site.tagline}</span>
-        </span>
+        <span className={styles.name}>{site.name}</span>
       </Link>
 
       <nav aria-label="Main" className={styles.nav}>

@@ -74,6 +74,13 @@
   letter-spacing: -0.038em;
 }
 
+/* The font's boldest cut is a semibold: a thin outline in its own colour makes it a real bold. */
+.words h1 strong {
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  -webkit-text-stroke: 0.028em currentColor;
+}
+
 .lime {
   color: var(--lime);
 }

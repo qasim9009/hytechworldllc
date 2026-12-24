@@ -60,7 +60,7 @@ export default async function HomePage() {
         <div className={styles.words}>
           <h1>
             Sell your Electronics <br />
-            for Cash <br />
+            for <strong>Cash</strong> <br />
             <span className={styles.lime}>Best payout. Free pickup</span>
           </h1>
           <div className={styles.actions}>
