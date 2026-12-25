@@ -51,6 +51,19 @@ opens the print window by itself.
 The site runs on Vercel. The only settings it needs are the ones for the admin app and the contact
 form, below.
 
+## Google
+
+- `google` in `src/content/site.ts` holds two codes, both public: the Measurement ID of Google
+  Analytics, and the code from Search Console's "HTML tag". An empty one switches that part off.
+  Search Console keeps looking for its code, so leave it in after the site is verified.
+- What Analytics counts as getting in touch: `generate_lead` (a message sent through the contact
+  form), `call_click`, `text_click` and `email_click`. See `src/components/Analytics.tsx`. Never send
+  it a name, email address, phone number or message. The admin app isn't counted.
+- The company's details for search engines are in `src/components/CompanyData.tsx`. They come from
+  `site.ts` and the services, so they change along. The sitemap is at `/sitemap.xml`.
+- `/privacy` says what the website does with people's details, and Google asks for it. Its part about
+  Analytics shows as soon as there is a Measurement ID. Change the page when the website changes.
+
 ## The admin app
 
 https://www.hytechworldllc.com/admin is for the company itself. It holds every message sent through

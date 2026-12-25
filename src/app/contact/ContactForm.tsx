@@ -17,6 +17,7 @@ import {
   type Intent,
   type ItemId,
 } from "@/lib/contact";
+import { track } from "@/lib/track";
 import styles from "./contact.module.css";
 
 type Progress =
@@ -82,6 +83,7 @@ export function ContactForm({
       });
       const answer: { sent?: boolean } = await response.json();
 
+      if (answer.sent === true) track("generate_lead", { lead_type: intent });
       setProgress(
         answer.sent === true
           ? { step: "sent", replyTo: message.email }

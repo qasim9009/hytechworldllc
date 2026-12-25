@@ -9,9 +9,9 @@ import { local, site, textTo } from "@/content/site";
 import styles from "./services.module.css";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Free pickup, data wiping & hard drive destruction",
   description:
-    "Free pickup, data wiping, hard drive destruction and cash for old electronics in Springfield, Virginia.",
+    "Free pickup, data wiping, hard drive destruction and cash for old laptops, phones, iPads, servers and more in Springfield, Virginia.",
   alternates: { canonical: "/services" },
 };
 

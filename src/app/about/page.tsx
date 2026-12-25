@@ -6,7 +6,7 @@ import shelves from "@/images/shelves.jpg";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "About us: electronics recycling in Springfield, VA",
   description:
     "HyTechWorldLLC recycles IT equipment in Springfield, Virginia, and pays for what still has value. More than two decades in electronics.",
   alternates: { canonical: "/about" },
@@ -28,8 +28,9 @@ export default function AboutPage() {
       <div className={styles.intro}>
         <h1 className="title">About us</h1>
         <p className="lead">
-          {site.name} recycles IT equipment for businesses, schools and homes. We have worked with
-          it for more than two decades, so we know what is inside and what still has value.
+          {site.name} recycles IT equipment in {site.place}, for businesses, schools and homes. We
+          have worked with it for more than two decades, so we know what is inside and what still
+          has value.
         </p>
       </div>
 

@@ -5,7 +5,7 @@ import { getTestimonials } from "@/lib/testimonials";
 import styles from "./testimonials.module.css";
 
 export const metadata: Metadata = {
-  title: "Testimonials",
+  title: "Customer testimonials",
   description: "What people say after handing their old electronics to HyTechWorldLLC.",
   alternates: { canonical: "/testimonials" },
 };

@@ -1,6 +1,7 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Analytics } from "@/components/Analytics";
 import { OnSite } from "@/components/OnSite";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -18,7 +19,7 @@ const aileron = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Electronics recycling in ${site.place}`,
+    default: `Cash for electronics & recycling in Springfield, VA | ${site.name}`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
     locale: "en_US",
   },
   twitter: { card: "summary_large_image" },
+  verification: { google: site.google.searchConsole || undefined },
 };
 
 export const viewport: Viewport = {
@@ -50,6 +52,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <OnSite>
           <SiteFooter />
+          {process.env.NODE_ENV === "production" && site.google.analytics && (
+            <Analytics id={site.google.analytics} />
+          )}
         </OnSite>
       </body>
     </html>

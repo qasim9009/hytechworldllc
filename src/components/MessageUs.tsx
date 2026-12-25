@@ -2,6 +2,7 @@
 
 import { useRef, useState, type ReactNode } from "react";
 import { local, site, textTo } from "@/content/site";
+import { track } from "@/lib/track";
 import { Icon } from "./Icon";
 import styles from "./MessageUs.module.css";
 
@@ -66,6 +67,7 @@ export function MessageUs({ logo }: { logo: ReactNode }) {
           className={styles.write}
           onSubmit={(event) => {
             event.preventDefault();
+            track("text_click");
             window.location.assign(textTo(site.phone, text.trim()));
           }}
         >

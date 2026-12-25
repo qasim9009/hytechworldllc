@@ -10,7 +10,7 @@ import type { SocialApp } from "@/components/Socials";
 export const site = {
   name: "HyTechWorldLLC",
   description:
-    "HyTechWorldLLC recycles old electronics in Springfield, Virginia: free pickup, data wiping and hard drive destruction. We pay for what still has value and recycle the rest.",
+    "HyTechWorldLLC buys old laptops, phones, iPads and servers in Springfield, Virginia. Free pickup, every drive wiped or destroyed, and the rest is recycled.",
 
   /** The live address. Shared links point here. */
   url: "https://www.hytechworldllc.com",
@@ -24,6 +24,14 @@ export const site = {
   address: ["7044 Brocton Ct", "Springfield, Virginia 22150", "United States of America"],
   /** e.g. "Monday to Friday, 9 to 5" */
   hours: "",
+
+  /** Two codes from Google. They are public. Leave one empty and that part stays off. */
+  google: {
+    /** Analytics: the Measurement ID, like "G-AB12CD34EF". */
+    analytics: "",
+    /** Search Console: what is between the quotes after content= in its "HTML tag". */
+    searchConsole: "",
+  },
 };
 
 /**

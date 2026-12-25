@@ -18,6 +18,9 @@ export function SiteFooter() {
           <li>
             <Link href="/flyer">Flyer to print</Link>
           </li>
+          <li>
+            <Link href="/privacy">Privacy</Link>
+          </li>
         </ul>
         <nav aria-label="Footer">
           <ul>

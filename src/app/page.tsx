@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Choose } from "@/components/Choose";
+import { CompanyData } from "@/components/CompanyData";
 import { ContactRows } from "@/components/ContactRows";
 import { Flyer } from "@/components/Flyer";
 import { Icon } from "@/components/Icon";
@@ -52,6 +53,7 @@ export default async function HomePage() {
 
   return (
     <div className={styles.home}>
+      <CompanyData />
       <div className={styles.behind}>
         <div className={styles.wall} data-photo-top />
       </div>
