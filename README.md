@@ -53,16 +53,21 @@ form, below.
 
 ## Google
 
-- `google` in `src/content/site.ts` holds two codes, both public: the Measurement ID of Google
-  Analytics, and the code from Search Console's "HTML tag". An empty one switches that part off.
-  Search Console keeps looking for its code, so leave it in after the site is verified.
+- `google` in `src/content/site.ts` holds two codes, both public: the ID in the code Google Analytics
+  gives you (it starts with `GTM-`), and the code from Search Console's "HTML tag". An empty one
+  switches that part off. Search Console keeps looking for its code, so leave it in after the site is
+  verified.
+- Only visits to the live address are counted, not those to a copy on a computer or on Vercel. What
+  Analytics counts by itself, such as page views and scrolling, is set in Analytics.
 - What Analytics counts as getting in touch: `generate_lead` (a message sent through the contact
   form), `call_click`, `text_click` and `email_click`. See `src/components/Analytics.tsx`. Never send
   it a name, email address, phone number or message. The admin app isn't counted.
+- Leave "User-provided data collection" off in Analytics. It would send Google the email addresses and
+  phone numbers people fill in, and the privacy page says we don't.
 - The company's details for search engines are in `src/components/CompanyData.tsx`. They come from
   `site.ts` and the services, so they change along. The sitemap is at `/sitemap.xml`.
 - `/privacy` says what the website does with people's details, and Google asks for it. Its part about
-  Analytics shows as soon as there is a Measurement ID. Change the page when the website changes.
+  Analytics shows as soon as Analytics has its ID. Change the page when the website changes.
 
 ## The admin app
 

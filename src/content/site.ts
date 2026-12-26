@@ -27,8 +27,8 @@ export const site = {
 
   /** Two codes from Google. They are public. Leave one empty and that part stays off. */
   google: {
-    /** Analytics: the Measurement ID, like "G-AB12CD34EF". */
-    analytics: "",
+    /** Analytics: the ID in the code Google gives you. It starts with "GTM-". */
+    analytics: "GTM-TKF7T967",
     /** Search Console: what is between the quotes after content= in its "HTML tag". */
     searchConsole: "",
   },

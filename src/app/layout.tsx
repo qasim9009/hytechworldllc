@@ -52,9 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <OnSite>
           <SiteFooter />
-          {process.env.NODE_ENV === "production" && site.google.analytics && (
-            <Analytics id={site.google.analytics} />
-          )}
+          {site.google.analytics && <Analytics id={site.google.analytics} />}
         </OnSite>
       </body>
     </html>

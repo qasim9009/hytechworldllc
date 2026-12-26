@@ -1,7 +1,8 @@
 "use client";
 
 import Script from "next/script";
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { site } from "@/content/site";
 import { track } from "@/lib/track";
 
 /** Taps on a link that count as getting in touch, by how its address starts. */
@@ -18,11 +19,17 @@ const taps: Record<string, string> = {
 const unasked =
   "AT BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MT NL NO PL PT RO SE SI SK";
 
+/** Only the live address counts. Visits to a copy, on a computer or on Vercel, are our own. */
+const isLive = () => location.hostname === new URL(site.url).hostname;
+const never = () => () => {};
+
 /**
  * Google Analytics: how many people visit, and how many of them get in touch. Not used for ads.
  * A message sent through the contact form is counted there, as generate_lead.
  */
 export function Analytics({ id }: { id: string }) {
+  const live = useSyncExternalStore(never, isLive, () => false);
+
   useEffect(() => {
     function onClick({ target }: MouseEvent) {
       const link = target instanceof Element && target.closest<HTMLAnchorElement>("a[href]");
@@ -33,6 +40,8 @@ export function Analytics({ id }: { id: string }) {
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, []);
+
+  if (!live) return null;
 
   return (
     <>
@@ -50,9 +59,8 @@ export function Analytics({ id }: { id: string }) {
           region: ${JSON.stringify(unasked.split(" "))},
         });
         gtag("js", new Date());
-        gtag("config", ${JSON.stringify(id)});
       `}</Script>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${id}`} />
+      <Script src={`https://www.googletagmanager.com/gtm.js?id=${id}`} />
     </>
   );
 }

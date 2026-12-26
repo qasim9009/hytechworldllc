@@ -43,8 +43,8 @@ export default function PrivacyPage() {
           <>
             <h2>How we count visits</h2>
             <p>
-              We use Google Analytics to see how many people visit, which pages they read, and
-              whether they tapped a phone number or email address or sent us a message. For that it
+              We use Google Analytics to see how many people visit, which pages they read and how
+              far down, which links they tap, and whether they fill in and send a form. For that it
               keeps cookies in your browser and tells Google things like your kind of device, your
               browser and roughly where you are. We never give Google your name, email address,
               phone number or message, and we don’t use it for ads.
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
           Email <a href={emailHref}>{site.email}</a> or call{" "}
           <a href={dial(site.phone)}>{local(site.phone)}</a>.
         </p>
-        <p className="muted">Last changed on December 26, 2026.</p>
+        <p className="muted">Last changed on December 27, 2026.</p>
       </div>
     </div>
   );
