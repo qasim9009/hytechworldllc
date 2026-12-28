@@ -53,6 +53,9 @@ export const nav: { href: string; label: string; icon: IconName }[] = [
   { href: "/contact", label: "Contact", icon: "mail" },
 ];
 
+/** What happens at any other address, on a computer or on a copy at Vercel, is our own doing. */
+export const liveHost = new URL(site.url).hostname;
+
 /** Drops the spaces from a number so phones can dial it. */
 export const dial = (number: string) => `tel:${number.replace(/[^\d+]/g, "")}`;
 /**

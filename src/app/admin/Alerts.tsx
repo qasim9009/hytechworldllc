@@ -26,8 +26,8 @@ async function look(publicKey: string): Promise<State> {
 }
 
 /**
- * Alerts for new leads on this phone or computer. On the leads page it only shows as long as
- * there is something left to do. `always` is for the settings.
+ * Alerts for new leads, calls and texts on this phone or computer. On the leads page it only shows
+ * as long as there is something left to do. `always` is for the settings.
  */
 export function Alerts({ publicKey, always }: { publicKey: string; always?: boolean }) {
   const [state, setState] = useState<State>("checking");
@@ -128,13 +128,16 @@ export function Alerts({ publicKey, always }: { publicKey: string; always?: bool
         {state === "off" && (
           <>
             <h2>Get an alert for every new lead</h2>
-            <p>This device will tell you at once, even when the app is closed.</p>
+            <p>
+              This device will tell you at once, even when the app is closed. Also when someone taps
+              Call or Text.
+            </p>
           </>
         )}
         {state === "on" && (
           <>
             <h2>Alerts are on</h2>
-            <p>This device tells you about every new lead.</p>
+            <p>This device tells you about every new lead, and when someone taps Call or Text.</p>
           </>
         )}
 

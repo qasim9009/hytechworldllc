@@ -21,7 +21,7 @@ export const url = origin(process.env.SUPABASE_URL);
 /** Follows the rules in setup.sql. */
 export const publicKey = process.env.SUPABASE_ANON_KEY?.trim() ?? "";
 /** Goes past every rule, so it is only used for what the website does by itself: see asServer. */
-const secretKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ?? "";
+export const secretKey = process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ?? "";
 
 /** The settings that still have to be filled in, by name. */
 export const missing = Object.entries({
@@ -46,6 +46,20 @@ export type Lead = {
   name: string;
   email: string;
   phone: string;
+};
+
+/** Someone who tapped Call or Text on the website. */
+export type Tap = {
+  id: string;
+  created_at: string;
+  kind: "call" | "text";
+  /** Roughly where they were, like "Springfield, VA". Empty if nobody can tell. */
+  place: string;
+  page: string;
+  computer: boolean;
+  /** Stays the same for one person for one day, so they count once. */
+  person: string;
+  seen: boolean;
 };
 
 export type SavedTestimonial = {
@@ -75,6 +89,7 @@ export type Database = {
   public: {
     Tables: {
       leads: Table<Lead, "id" | "created_at" | "status">;
+      taps: Table<Tap, "id" | "created_at" | "seen">;
       testimonials: Table<SavedTestimonial, "id" | "created_at">;
       push_subscriptions: Table<Subscription>;
       server_secrets: Table<{ name: string; value: { publicKey: string; privateKey: string } }>;
@@ -91,7 +106,7 @@ const noSession = { auth: { persistSession: false, autoRefreshToken: false } };
 /** As any visitor: they may read the testimonials that are on the website, and that is all. */
 export const asVisitor = () => createClient<Database>(url, publicKey, noSession);
 
-/** As the website itself, to save a lead and send an alert. Never for what a person asks for. */
+/** As the website itself, to save leads and taps and send alerts. Never for what a person asks. */
 export const asServer = () => createClient<Database>(url, secretKey, noSession);
 
 /** The admin's session cookie. It only goes to the admin app, and no script can read it. */

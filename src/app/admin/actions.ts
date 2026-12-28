@@ -4,7 +4,7 @@ import { refresh, revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { asSignedIn, requireAdmin } from "@/lib/admin";
 import { sendAlert } from "@/lib/alerts";
-import type { LeadStatus, SavedTestimonial, Subscription } from "@/lib/supabase";
+import type { LeadStatus, SavedTestimonial, Subscription, Tap } from "@/lib/supabase";
 
 /*
  * Everything the admin app can do. Anyone on the internet could call these by hand, so each one
@@ -62,6 +62,22 @@ export async function deleteLead(id: string) {
   const { db } = await requireAdmin();
   check(await db.from("leads").delete().eq("id", id));
   redirect("/admin/leads");
+}
+
+/* --------------------------------------------------------- calls and texts */
+
+/** Up to the newest one on the screen, so one that comes in just now stays new. */
+export async function seeTaps(kind: Tap["kind"], upTo: string) {
+  const { db } = await requireAdmin();
+  const unseen = db.from("taps").update({ seen: true }).eq("kind", kind).eq("seen", false);
+  check(await unseen.lte("created_at", upTo));
+  refresh();
+}
+
+export async function deleteTap(id: string) {
+  const { db } = await requireAdmin();
+  check(await db.from("taps").delete().eq("id", id));
+  refresh();
 }
 
 /* ------------------------------------------------------------- testimonials */

@@ -31,6 +31,12 @@ export default function PrivacyPage() {
           That happens in your own phone or email app. This website doesn’t see what you say or
           write there.
         </p>
+        <p>
+          When you tap Call or Text, the website does let us know that somebody did: when, on which
+          page, whether that was on a computer, and roughly where you are, such as your city. It
+          gets the city from your internet address. We don’t keep that address, only a code made
+          from it that is new every day, so we don’t count you twice.
+        </p>
 
         <h2>When you chat with Hy</h2>
         <p>
@@ -71,7 +77,7 @@ export default function PrivacyPage() {
           Email <a href={emailHref}>{site.email}</a> or call{" "}
           <a href={dial(site.phone)}>{local(site.phone)}</a>.
         </p>
-        <p className="muted">Last changed on December 27, 2026.</p>
+        <p className="muted">Last changed on December 29, 2026.</p>
       </div>
     </div>
   );

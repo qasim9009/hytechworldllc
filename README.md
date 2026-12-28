@@ -60,8 +60,8 @@ form, below.
 - Only visits to the live address are counted, not those to a copy on a computer or on Vercel. What
   Analytics counts by itself, such as page views and scrolling, is set in Analytics.
 - What Analytics counts as getting in touch: `generate_lead` (a message sent through the contact
-  form), `call_click`, `text_click` and `email_click`. See `src/components/Analytics.tsx`. Never send
-  it a name, email address, phone number or message. The admin app isn't counted.
+  form), `call_click`, `text_click` and `email_click`. See `src/lib/track.ts`. Never send it a name,
+  email address, phone number or message. The admin app isn't counted.
 - Leave "User-provided data collection" off in Analytics. It would send Google the email addresses and
   phone numbers people fill in, and the privacy page says we don't.
 - The company's details for search engines are in `src/components/CompanyData.tsx`. They come from
@@ -72,8 +72,9 @@ form, below.
 ## The admin app
 
 https://www.hytechworldllc.com/admin is for the company itself. It holds every message sent through
-the contact form, tells the admin's phone about each new one, and is where testimonials are added,
-rated, given photos, hidden and removed. It runs on the free plan of Supabase.
+the contact form, counts the people who tap Call or Text on the website, and tells the admin's phone
+about each new one. It is also where testimonials are added, rated, given photos, hidden and removed.
+It runs on the free plan of Supabase.
 
 To connect it:
 
@@ -83,7 +84,7 @@ To connect it:
    password. It has to be the only account there.
 3. In the SQL Editor, paste `supabase/setup.sql` and run it. That account is now the admin's. The
    editor warns about a destructive operation, because the file replaces its own rules. Running it
-   again does no harm.
+   again does no harm, and is needed whenever that file has changed.
 4. In Vercel, under Settings, Environment Variables, add `SUPABASE_URL`, `SUPABASE_ANON_KEY` and
    `SUPABASE_SERVICE_ROLE_KEY`. All three are in Supabase under Project Settings, and its newer
    publishable and secret keys work just as well. Then deploy again. For your own computer they go in
@@ -97,6 +98,10 @@ Good to know:
 - The pages are in `src/app/admin`, the database in `src/lib/supabase.ts`, the alerts in
   `src/lib/alerts.ts`, and the part that stays on the phone is `public/admin-sw.js`.
 - Only the account from step 2 gets in. The database checks that by itself too.
+- Calls & texts counts every tap on a call or text button of the live website, once a day for each
+  person. The call or text itself goes from phone to phone, so the website can't tell who it was or
+  whether it was really made. The area is what Vercel says about their internet address, which isn't
+  saved. See `src/lib/taps.ts`.
 - A free Supabase project goes to sleep after a week without use. The website looks in it once an hour
   as long as it has visitors, which keeps it awake.
 

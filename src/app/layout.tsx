@@ -5,6 +5,7 @@ import { Analytics } from "@/components/Analytics";
 import { OnSite } from "@/components/OnSite";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { Taps } from "@/components/Taps";
 import { site } from "@/content/site";
 
 const aileron = localFont({
@@ -52,6 +53,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </main>
         <OnSite>
           <SiteFooter />
+          <Taps />
           {site.google.analytics && <Analytics id={site.google.analytics} />}
         </OnSite>
       </body>

@@ -4,10 +4,11 @@ import type { ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import styles from "./admin.module.css";
 
-type Props = { action: () => Promise<void>; question: string; children: ReactNode };
+type Look = { small?: boolean; children: ReactNode };
+type Props = Look & { action: () => Promise<void>; question: string };
 
-/** Asks first, as there is no way back. */
-export function DeleteButton({ action, question, children }: Props) {
+/** Asks first, as there is no way back. `small` is for an icon at the end of a row. */
+export function DeleteButton({ action, question, ...look }: Props) {
   return (
     <form
       action={action}
@@ -15,17 +16,17 @@ export function DeleteButton({ action, question, children }: Props) {
         if (!window.confirm(question)) event.preventDefault();
       }}
     >
-      <Button>{children}</Button>
+      <Button {...look} />
     </form>
   );
 }
 
-function Button({ children }: { children: ReactNode }) {
+function Button({ small, children }: Look) {
   const { pending } = useFormStatus();
 
   return (
-    <button type="submit" className={styles.delete} disabled={pending}>
-      {pending ? "Deleting" : children}
+    <button type="submit" className={small ? styles.remove : styles.delete} disabled={pending}>
+      {pending && !small ? "Deleting" : children}
     </button>
   );
 }

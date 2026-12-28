@@ -79,6 +79,45 @@ create policy "The admin deletes leads" on public.leads
   for delete to authenticated using ((select public.is_admin()));
 
 
+-- --------------------------------------------------------- calls and texts
+
+-- Who tapped Call or Text on the website. The call or the text itself goes from their phone to the
+-- company's, so there is no name or number here. Only the website's own server adds to it.
+create table if not exists public.taps (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  kind text not null check (kind in ('call', 'text')),
+  -- Roughly where they were, like "Springfield, VA". Empty if nobody can tell.
+  place text not null default '' check (char_length(place) <= 120),
+  page text not null default '' check (char_length(page) <= 120),
+  computer boolean not null default false,
+  -- A code that stays the same for one person for one day, so they count once.
+  person text not null check (char_length(person) <= 64),
+  seen boolean not null default false,
+  unique (kind, person)
+);
+
+create index if not exists taps_newest_first on public.taps (kind, created_at desc);
+
+alter table public.taps enable row level security;
+revoke all on public.taps from anon, authenticated;
+grant select, delete, update (seen) on public.taps to authenticated;
+grant all on public.taps to service_role;
+
+drop policy if exists "The admin reads taps" on public.taps;
+create policy "The admin reads taps" on public.taps
+  for select to authenticated using ((select public.is_admin()));
+
+drop policy if exists "The admin has seen taps" on public.taps;
+create policy "The admin has seen taps" on public.taps
+  for update to authenticated
+  using ((select public.is_admin())) with check ((select public.is_admin()));
+
+drop policy if exists "The admin removes taps" on public.taps;
+create policy "The admin removes taps" on public.taps
+  for delete to authenticated using ((select public.is_admin()));
+
+
 -- -------------------------------------------------------------- testimonials
 
 create table if not exists public.testimonials (
@@ -141,7 +180,7 @@ create policy "The admin removes testimonial photos" on storage.objects
 
 -- -------------------------------------------------------------------- alerts
 
--- The phones and computers that asked to be told about new leads.
+-- The phones and computers that asked to be told about new leads, calls and texts.
 create table if not exists public.push_subscriptions (
   endpoint text primary key check (endpoint like 'https://%'),
   keys jsonb not null,

@@ -5,16 +5,17 @@ import { Tabs } from "../Tabs";
 
 export default async function SignedInLayout({ children }: { children: ReactNode }) {
   const { db } = await requireAdmin();
-  const { count } = await db
-    .from("leads")
-    .select("id", { count: "exact", head: true })
-    .eq("status", "new");
+  const [leads, taps] = await Promise.all([
+    db.from("leads").select("id", { count: "exact", head: true }).eq("status", "new"),
+    db.from("taps").select("id", { count: "exact", head: true }).eq("seen", false),
+  ]);
+  const fresh = { leads: leads.count ?? 0, taps: taps.count ?? 0 };
 
   return (
     <>
       {children}
-      <Tabs newLeads={count ?? 0} />
-      <KeepFresh newLeads={count ?? 0} />
+      <Tabs fresh={fresh} />
+      <KeepFresh waiting={fresh.leads + fresh.taps} />
     </>
   );
 }

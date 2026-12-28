@@ -34,15 +34,16 @@ export const getPublicKey = async () => (await getKeys()).publicKey;
 /** Sends one alert to every phone and computer that asked for them, and says how many got it. */
 export async function sendAlert({ title, body, page }: Alert): Promise<number> {
   const db = asServer();
-  const [keys, phones, fresh] = await Promise.all([
+  const [keys, phones, leads, taps] = await Promise.all([
     getKeys(),
     db.from("push_subscriptions").select("endpoint, keys"),
     db.from("leads").select("id", { count: "exact", head: true }).eq("status", "new"),
+    db.from("taps").select("id", { count: "exact", head: true }).eq("seen", false),
   ]);
   if (phones.error) throw new Error(`Alerts: ${phones.error.message}`);
 
   // The form newer iPhones can show by themselves. `public/admin-sw.js` shows it on the others.
-  const badge = fresh.count ?? 0;
+  const badge = (leads.count ?? 0) + (taps.count ?? 0);
   const message = JSON.stringify({
     web_push: 8030,
     app_badge: badge,
